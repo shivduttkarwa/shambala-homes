@@ -119,6 +119,21 @@
     gap 0.35s var(--ease-out);
 }
 
+.ed-chip {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--color-paper) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-night) 30%, transparent);
+  color: var(--color-paper);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
 .ed-foot {
   display: flex;
   flex-wrap: wrap;

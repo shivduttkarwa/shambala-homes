@@ -20,8 +20,8 @@
 /* Mandala Container */
 .mandala-container {
   position: relative;
-  width: 500px;
-  height: 500px;
+  width: 20rem;
+  height: 20rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -103,8 +103,8 @@
 /* ====== COUNTER: bottom-right, BIG, better font ====== */
 .counter-container {
   position: fixed;
-  right: 28px;
-  bottom: 26px;
+  right: var(--gutter);
+  bottom: var(--gutter);
   z-index: 10001;
   text-align: right;
 
@@ -123,11 +123,12 @@
 }
 
 .counter {
-  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  color: rgba(255, 255, 255, 0.88);
-  font-weight: 600;
-  letter-spacing: 1px;
-  font-size: 14px;
+  font-family: var(--font-label);
+  color: var(--color-paper);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: var(--fs-label);
   line-height: 1.15;
   display: flex;
   align-items: baseline;
@@ -137,20 +138,20 @@
 .counter .digit {
   font-family: var(--font-heading);
   font-synthesis: none;
-  font-size: 60px;
+  font-size: 3.125rem;
   font-weight: 400;
-  color: rgba(212, 175, 55, 0.98);
-  width: 42px;
+  color: var(--color-sand);
+  width: 2.2rem;
   text-align: center;
   display: inline-block;
 }
 
 .counter .percent {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  color: rgba(212, 175, 55, 0.85);
-  margin-left: 6px;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  color: var(--color-sand);
+  margin-left: 0.4rem;
 }
 
 /* ============ CURTAIN ============ */
@@ -187,7 +188,7 @@
   right: 0;
   width: 1px;
   height: 80%;
-  background: linear-gradient(180deg, transparent 0%, rgba(212, 175, 55, 0.5) 50%, transparent 100%);
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--color-sand) 50%, transparent) 50%, transparent 100%);
   z-index: 2;
 }
 
@@ -198,24 +199,19 @@
   left: 0;
   width: 1px;
   height: 80%;
-  background: linear-gradient(180deg, transparent 0%, rgba(212, 175, 55, 0.5) 50%, transparent 100%);
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--color-sand) 50%, transparent) 50%, transparent 100%);
   z-index: 2;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+@media (min-width: 768px) {
   .mandala-container {
-    width: 320px;
-    height: 320px;
-  }
-
-  .counter-container {
-    right: 16px;
-    bottom: 16px;
+    width: 31.25rem;
+    height: 31.25rem;
   }
 
   .counter .digit {
-    font-size: 50px;
-    width: 35px;
+    font-size: 3.75rem;
+    width: 2.6rem;
   }
 }
+

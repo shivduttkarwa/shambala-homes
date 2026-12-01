@@ -1,763 +1,182 @@
-/* ============================================
-   FOOTER - Mobile First
-   ============================================ */
-
-/* ============================================
-   BASE STYLES - Mobile (< 480px)
-   ============================================ */
-
-.shambala-footer {
-  background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
-  color: #ffffff;
-  position: relative;
+.ftr.ed {
+  padding-bottom: 0;
   overflow: hidden;
+  border-top: 1px solid var(--ed-line);
 }
 
-.shambala-footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background:
-    radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
-    radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
-  pointer-events: none;
+.ftr-top {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  margin: calc((var(--tap-size) - 1.45em) / -2) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
-.shambala-footer-container {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 2.5rem 1rem 1.25rem;
-  position: relative;
-  z-index: 1;
-}
-
-/* Main Footer Content Grid */
-.shambala-footer-top-section {
+.ftr-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.875rem;
-  margin-bottom: 2.5rem;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-bottom: 3rem;
 }
 
-/* Brand Box */
-.shambala-footer-brand-box {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.shambala-footer-brand-description {
-  font-family: "Nunito", sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.8);
-  margin: 0;
-  max-width: 100%;
-}
-
-/* Section Titles */
-.shambala-footer-section-title {
-  font-family: var(--font-heading);
-  font-synthesis: none;
-
-  font-size: 1.125rem;
-  font-weight: 400;
-  color: #ffffff;
-  margin: 0 0 1rem 0;
-  letter-spacing: -0.01em;
-  position: relative;
+.ftr-logo {
   display: inline-block;
 }
 
-.shambala-footer-section-title::after {
-  content: "";
-  position: absolute;
-  bottom: -0.5rem;
-  left: 0;
-  width: 2.5rem;
-  height: 0.125rem;
-  background: linear-gradient(90deg, #ffffff 0%, transparent 100%);
+.ftr-logo img {
+  display: block;
+  width: auto;
+  height: 10rem;
+  margin: -2.25rem 0 -1.75rem -1.6rem;
 }
 
-/* Navigation Links */
-.shambala-footer-links {
-  display: flex;
-  flex-direction: column;
+.ftr-about {
+  max-width: 22rem;
+  margin: 1rem 0 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-3);
+  line-height: var(--leading-body);
+  color: var(--ed-body);
+}
+
+.ftr-col {
+  display: grid;
+  align-content: start;
   gap: 0.75rem;
 }
 
-.shambala-footer-link {
-  color: rgba(255, 255, 255, 0.8);
-  text-decoration: none;
-  font-family: "Nunito", sans-serif;
-  font-size: 1.01rem;
-  font-weight: 500;
-  transition: color 0.3s ease, border-color 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0;
-  position: relative;
-  overflow: hidden;
+.ftr-col ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.shambala-footer-links .shambala-footer-link::after,
-.shambala-footer-contact-info a.shambala-footer-contact-item::after,
-.shambala-footer-legal .shambala-legal-link::after {
-  content: "→";
-  position: relative;
-  transform: none;
-  margin-left: 0.5rem;
-  color: rgba(255, 255, 255, 0.7);
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.shambala-footer-link:hover { color: #ffffff; }
-
-.shambala-link-arrow {
-  display: none;
-}
-
-.shambala-footer-links .shambala-footer-link:hover::after,
-.shambala-footer-contact-info a.shambala-footer-contact-item:hover::after,
-.shambala-footer-legal .shambala-legal-link:hover::after {
-  transform: translateX(0.2rem);
-  color: #ffffff;
-}
-
-/* Contact Section */
-.shambala-footer-contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.shambala-contact-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.shambala-contact-label {
-  font-family: "Nunito", sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.6);
-  text-transform: uppercase;
-  letter-spacing: 0.0625rem;
-}
-
-.shambala-footer-contact-item {
-  color: rgba(255, 255, 255, 0.9);
-  text-decoration: none;
-  font-family: "Nunito", sans-serif;
-  font-size: 1.01rem;
-  font-weight: 500;
-  line-height: 1.4;
-  transition: color 0.3s ease;
-  overflow: hidden;
-}
-
-.shambala-footer-contact-info a.shambala-footer-contact-item {
+.ftr-link {
   display: inline-flex;
   align-items: center;
-  position: relative;
-  padding-right: 0.75rem;
-  overflow: visible;
+  gap: 0.35rem;
+  min-height: var(--tap-size);
+  font-family: var(--font-heading);
+  font-size: var(--fs-h4);
+  line-height: 1.1;
+  color: var(--ed-fg);
+  transition: color 0.3s ease;
 }
 
-.shambala-footer-links .shambala-footer-link {
-  padding-right: 0;
+.ftr-link--small {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-2);
+  overflow-wrap: anywhere;
 }
 
-.shambala-footer-contact-item:hover { color: #ffffff; }
-
-/* Legal Section */
-.shambala-footer-legal {
-  margin-top: 1.875rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+.ftr-plain {
+  padding-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-3);
+  line-height: var(--leading-body);
+  color: var(--ed-body);
 }
 
-.shambala-legal-link {
-  font-size: 1rem;
-  opacity: 0.7;
-}
-
-.shambala-footer-copyright {
-  font-family: "Nunito", sans-serif;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.5);
-  margin: 0;
-}
-
-/* Follow Us Section */
-.shambala-footer-follow-us-section {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.shambala-footer-follow-links {
+.ftr-base {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--ed-line);
+  color: var(--ed-muted);
 }
 
-.shambala-follow-link {
-  color: rgba(255, 255, 255, 0.85);
-  text-decoration: none;
-  transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease;
-  width: 2.9rem;
-  height: 2.9rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+.ftr-legal {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+}
+
+.ftr-legal-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: 1.05rem;
+  min-height: var(--tap-size);
+  color: var(--ed-muted);
+  transition: color 0.3s ease;
 }
 
-.shambala-follow-link:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
-  transform: translateY(-2px) scale(1.03);
-}
-
-/* Hover slide animation */
-.shambala-link-window {
-  display: inline-block;
-  height: 1.2em;
+.ftr-word {
   overflow: hidden;
+  margin-top: 0.5rem;
 }
 
-.shambala-link-track {
-  display: flex;
-  flex-direction: column;
-  transition: none;
+.ftr-word svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: translate3d(0, 105%, 0);
+  transition: transform 1.6s var(--ease-out);
 }
 
-.shambala-link-text {
-  white-space: nowrap;
-  font-size: 0.875rem;
-  letter-spacing: 0.16em;
-  text-transform: none;
-  font-weight: 500;
-  line-height: 1.2;
-  font-family: "Nunito", sans-serif;
-}
-
-/* Disable slide hover animation */
-.shambala-footer-link:hover .shambala-link-track,
-.shambala-follow-link:hover .shambala-link-track,
-.shambala-footer-contact-item:hover .shambala-link-track {
+.ftr-word.is-in svg {
   transform: none;
 }
 
-/* Large Brand Name at Bottom */
-.shambala-footer-brand-large {
-  width: 100vw;
-  margin-top: 2.5rem;
-  overflow: hidden;
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.shambala-footer-brand-center {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-.shambala-footer-brand-text {
+.ftr-word text {
   font-family: var(--font-heading);
-  font-synthesis: none;
-
-  font-size: 3.6rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.08);
-  margin: 0;
-  line-height: 1;
-  /* ---- THE tracking control for the wordmark. Change this one value. ----
-     It used to be redeclared at 640/768/1024/1280 with a separate paired
-     margin at each, so editing the base did nothing on a desktop — the
-     wider media query always won. Now there is a single source and the
-     centring margin derives from it below. */
-  --brand-tracking: -0.02em;
-  letter-spacing: var(--brand-tracking);
-  text-transform: uppercase;
-  user-select: none;
-  white-space: nowrap;
-  flex-shrink: 0;
+  font-size: 300px;
+  fill: var(--color-paper);
 }
 
-.shambala-footer-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  height: 1em;
-}
-
-/* Negate the trailing letter-space so the wordmark is truly centred.
-   Derived from --brand-tracking, so it can never drift out of sync. */
-.shambala-footer-mask:last-child {
-  margin-right: calc(-1 * var(--brand-tracking));
-}
-
-.shambala-footer-letter {
-  display: inline-block;
-  transition: color 0.3s ease, transform 0.3s ease;
-  cursor: pointer;
-  pointer-events: auto;
-  transform: translateY(0%);
-}
-
-.shambala-footer-letter:hover {
-  transform: translateY(-0.3125rem) scale(1.05);
-}
-
-/* Letter colours.
-
-   Hovering anywhere on the wordmark colours the whole word — the trigger is
-   the parent, not each letter, so all eight light up together rather than one
-   at a time. Each keeps its own hue via nth-child.
-
-   The lift below stays per-letter: the word colours as a unit while the letter
-   actually under the cursor rises, which is what makes it feel responsive. */
-.shambala-footer-brand-text:hover .shambala-footer-mask:nth-child(1) .shambala-footer-letter { color: #ff6b6b; }
-.shambala-footer-brand-text:hover .shambala-footer-mask:nth-child(2) .shambala-footer-letter { color: #4ecdc4; }
-.shambala-footer-brand-text:hover .shambala-footer-mask:nth-child(3) .shambala-footer-letter { color: #ffe66d; }
-.shambala-footer-brand-text:hover .shambala-footer-mask:nth-child(4) .shambala-footer-letter { color: #a8e6cf; }
-.shambala-footer-brand-text:hover .shambala-footer-mask:nth-child(5) .shambala-footer-letter { color: #ff8b94; }
-.shambala-footer-brand-text:hover .shambala-footer-mask:nth-child(6) .shambala-footer-letter { color: #c7ceea; }
-.shambala-footer-brand-text:hover .shambala-footer-mask:nth-child(7) .shambala-footer-letter { color: #ffdac1; }
-.shambala-footer-brand-text:hover .shambala-footer-mask:nth-child(8) .shambala-footer-letter { color: #b5ead7; }
-
-/* ============================================
-   Small phones (≥ 480px)
-   ============================================ */
-@media (min-width: 480px) {
-  .shambala-footer-container {
-    padding: 2.5rem 1.25rem 1.25rem;
+@media (hover: hover) {
+  .ftr-top:hover,
+  .ftr-link:hover {
+    color: var(--ed-hover);
   }
 
-  .shambala-footer-top-section {
-    gap: 2rem;
-  }
-
-  .shambala-footer-brand-description {
-    font-size: 1.125rem;
-  }
-
-  .shambala-footer-section-title {
-    font-size: 1.25rem;
-    margin-bottom: 1.125rem;
-  }
-
-  .shambala-footer-brand-text {
-    font-size: 4.5rem;
+  .ftr-legal-link:hover {
+    color: var(--ed-fg);
   }
 }
 
-/* ============================================
-   Phones / small tablets (≥ 640px)
-   ============================================ */
-@media (min-width: 640px) {
-  .shambala-footer-container {
-    padding: 3rem 1.5rem 1.25rem;
-  }
-
-  .shambala-footer-top-section {
-    gap: 2.25rem;
-  }
-
-  .shambala-footer-brand-description {
-    font-size: 1.375rem;
-  }
-
-  /* Links go horizontal on wider phones */
-  .shambala-footer-links {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-  }
-
-  .shambala-link-text {
-    font-size: 1rem;
-  }
-
-  .shambala-footer-brand-text {
-    font-size: 5.5rem;
-  }
-}
-
-/* ============================================
-   Tablets (≥ 768px)
-   ============================================ */
 @media (min-width: 768px) {
-  .shambala-footer-container {
-    padding: 3.75rem 2rem 1.25rem;
-  }
-
-  .shambala-footer-top-section {
-    gap: 2.5rem;
-    margin-bottom: 3.75rem;
-  }
-
-  .shambala-footer-brand-description {
-    font-size: 1.75rem;
-  }
-
-  .shambala-footer-section-title {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .shambala-footer-contact-info {
-    gap: 1.5rem;
-  }
-
-  .shambala-legal-link {
-    font-size: 1.1875rem;
-  }
-
-  .shambala-footer-brand-text {
-    font-size: 7.2rem;
-  }
-
-  .shambala-footer-brand-large {
-    margin-top: 3.75rem;
+  .ftr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
   }
 }
 
-/* ============================================
-   Small laptops (≥ 1024px)
-   ============================================ */
-@media (min-width: 1024px) {
-  .shambala-footer-container {
-    max-width: 70rem;
-    padding: 4rem 2rem 1rem;
+@media (min-width: 992px) {
+  .ftr-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    margin-top: 5rem;
+    padding-bottom: 5rem;
   }
 
-  /* Four-column layout */
-  .shambala-footer-top-section {
-    grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
-    gap: 2rem;
-    margin-bottom: 4rem;
+  .ftr-brand {
+    grid-column: 1 / 5;
   }
 
-  .shambala-footer-brand-box {
-    grid-column: auto;
-    gap: 1.5rem;
+  .ftr-grid > :nth-child(2) {
+    grid-column: 6 / 8;
   }
 
-  .shambala-footer-brand-description {
-    font-size: 0.85rem;
-    max-width: 14rem;
+  .ftr-grid > :nth-child(3) {
+    grid-column: 8 / 11;
   }
 
-  .shambala-footer-section-title {
-    font-size: 1.2rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .shambala-footer-section-title::after {
-    width: 2rem;
-    height: 0.1rem;
-  }
-
-  /* Back to column for side-by-side sections */
-  .shambala-footer-links {
-    flex-direction: column;
-    gap: 0.8rem;
-  }
-
-  .shambala-footer-link {
-    font-size: 0.81rem;
-    gap: 0.4rem;
-    padding: 0.4rem 0;
-  }
-
-  .shambala-link-arrow {
-    font-size: 0.7rem;
-  }
-
-  .shambala-link-text {
-    font-size: 0.84rem;
-  }
-
-  .shambala-footer-contact-info {
-    gap: 1.2rem;
-  }
-
-  .shambala-contact-item {
-    gap: 0.4rem;
-  }
-
-  .shambala-contact-label {
-    font-size: 0.6rem;
-  }
-
-  .shambala-footer-contact-item {
-    font-size: 0.81rem;
-  }
-
-  .shambala-footer-legal {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    gap: 0.6rem;
-  }
-
-  .shambala-legal-link {
-    font-size: 0.95rem;
-  }
-
-  .shambala-footer-copyright {
-    font-size: 0.6rem;
-  }
-
-  .shambala-footer-follow-us-section {
-    gap: 0.8rem;
-  }
-
-  .shambala-footer-follow-links {
-    gap: 0.6rem;
-  }
-
-  .shambala-follow-link {
-    font-size: 0.7rem;
-    padding: 0.4rem 0;
-  }
-
-  /* logo pinned to center of description */
-  .shambala-footer-logo {
-    left: 7rem !important;
-  }
-
-  .shambala-footer-brand-text {
-    font-size: 10.26rem;
-  }
-
-  .shambala-footer-brand-large {
-    margin-top: 3rem;
+  .ftr-grid > :nth-child(4) {
+    grid-column: 11 / 13;
   }
 }
 
-/* ============================================
-   Desktops (≥ 1280px)
-   ============================================ */
-@media (min-width: 1280px) {
-  /* Full four-column layout — all values ×0.85 for screens below 1536 */
-  .shambala-footer-container {
-    max-width: 74.38rem;
-    padding: 4.25rem 2.13rem 1.06rem;
-  }
-
-  .shambala-footer-top-section {
-    grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
-    gap: 3.19rem;
-    margin-bottom: 4.25rem;
-  }
-
-  .shambala-footer-brand-box {
-    grid-column: auto;
-    gap: 1.59rem;
-  }
-
-  .shambala-footer-brand-description {
-    font-size: 0.9rem;
-    max-width: 14.88rem;
-  }
-
-  .shambala-footer-section-title {
-    font-size: 1.28rem;
-    margin-bottom: 1.59rem;
-  }
-
-  .shambala-footer-section-title::after {
-    width: 2.13rem;
-    height: 0.11rem;
-  }
-
-  .shambala-footer-links {
-    gap: 0.85rem;
-  }
-
-  .shambala-footer-link {
-    font-size: 0.85rem;
-    gap: 0.43rem;
-    padding: 0.43rem 0;
-  }
-
-  .shambala-link-arrow {
-    font-size: 0.74rem;
-  }
-
-  .shambala-footer-contact-info {
-    gap: 1.28rem;
-  }
-
-  .shambala-contact-item {
-    gap: 0.43rem;
-  }
-
-  .shambala-contact-label {
-    font-size: 0.64rem;
-  }
-
-  .shambala-footer-contact-item {
-    font-size: 0.85rem;
-  }
-
-  .shambala-footer-legal {
-    margin-top: 1.59rem;
-    padding-top: 1.06rem;
-    gap: 0.64rem;
-  }
-
-  .shambala-legal-link {
-    font-size: 1.01rem;
-  }
-
-  .shambala-footer-copyright {
-    font-size: 0.64rem;
-  }
-
-  .shambala-footer-follow-us-section {
-    gap: 0.85rem;
-  }
-
-  .shambala-footer-follow-links {
-    gap: 0.64rem;
-  }
-
-  .shambala-follow-link {
-    font-size: 0.74rem;
-    padding: 0.43rem 0;
-  }
-
-  .shambala-link-text {
-    font-size: 0.89rem;
-  }
-
-  .shambala-footer-brand-large {
-    margin-top: 3.19rem;
-  }
-
-  .shambala-footer-brand-text {
-    font-size: 13.56rem;
-  }
-}
-
-/* ============================================
-   Large desktops / 2K (≥ 1536px)
-   ============================================ */
-@media (min-width: 1536px) {
-  /* restore full sizes — 1280px is scaled down for smaller desktops */
-  .shambala-footer-container {
-    max-width: 87.5rem;
-    padding: 5rem 2.5rem 1.25rem;
-  }
-
-  .shambala-footer-top-section {
-    gap: 3.75rem;
-    margin-bottom: 5rem;
-  }
-
-  .shambala-footer-brand-box {
-    gap: 1.875rem;
-  }
-
-  .shambala-footer-brand-description {
-    font-size: 1.0625rem;
-    max-width: 17.5rem;
-  }
-
-  .shambala-footer-section-title {
-    font-size: 1.5rem;
-    margin-bottom: 1.875rem;
-  }
-
-  .shambala-footer-section-title::after {
-    width: 2.5rem;
-    height: 0.125rem;
-  }
-
-  .shambala-footer-links {
-    gap: 1rem;
-  }
-
-  .shambala-footer-link {
-    font-size: 1.01rem;
-    gap: 0.5rem;
-    padding: 0.5rem 0;
-  }
-
-  .shambala-link-arrow {
-    font-size: 0.875rem;
-  }
-
-  .shambala-footer-contact-info {
-    gap: 1.5rem;
-  }
-
-  .shambala-contact-item {
-    gap: 0.5rem;
-  }
-
-  .shambala-contact-label {
-    font-size: 0.75rem;
-  }
-
-  .shambala-footer-contact-item {
-    font-size: 1.01rem;
-  }
-
-  .shambala-footer-legal {
-    margin-top: 1.875rem;
-    padding-top: 1.25rem;
-    gap: 0.75rem;
-  }
-
-  .shambala-legal-link {
-    font-size: 1.1875rem;
-  }
-
-  .shambala-footer-copyright {
-    font-size: 0.75rem;
-  }
-
-  .shambala-footer-follow-us-section {
-    gap: 1rem;
-  }
-
-  .shambala-footer-follow-links {
-    gap: 0.75rem;
-  }
-
-  .shambala-follow-link {
-    font-size: 0.875rem;
-    padding: 0.5rem 0;
-  }
-
-  .shambala-link-text {
-    font-size: 1.05rem;
-  }
-
-  .shambala-footer-brand-large {
-    margin-top: 3.75rem;
-  }
-
-  .shambala-footer-brand-text {
-    font-size: 14.79rem;
+@media (prefers-reduced-motion: reduce) {
+  .ftr-word svg {
+    transform: none;
+    transition: none;
   }
 }

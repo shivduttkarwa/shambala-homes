@@ -1,273 +1,87 @@
-/* ===========================================================================
-   COMPANY PHILOSOPHY
-   ---------------------------------------------------------------------------
-   Editorial two-column: a statement on the left, a numbered "ledger" of
-   principles on the right. Hairline rules and an index column do the work
-   instead of cards and shadows — closer to how an architecture practice
-   presents itself in print.
-   =========================================================================== */
-
-.phl {
-  --phl-ink: #1f1b16;
-  --phl-muted: rgba(31, 27, 22, 0.62);
-  --phl-line: rgba(31, 27, 22, 0.14);
-  --phl-gold: #d4af37;
-  --phl-green: var(--color-green, #47614d);
-
-  padding: clamp(4rem, calc(9 * var(--vw)), 8rem) clamp(1.5rem, calc(5 * var(--vw)), 6rem);
-  color: var(--phl-ink);
-  font-family: "Nunito", sans-serif;
-}
-
-.phl__shell {
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-}
-
-/* ---------- masthead ---------- */
-.phl__masthead {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, calc(2.5 * var(--vw)), 2rem);
-  margin-bottom: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem);
-}
-
-.phl__eyebrow,
-.phl__count {
-  font-size: 0.68rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.phl__eyebrow {
-  color: var(--phl-green);
-}
-
-.phl__count {
-  color: var(--phl-muted);
-  font-weight: 600;
-}
-
-/* Hairline that eats the remaining width — gives the masthead its rule. */
-.phl__rule {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    var(--phl-line),
-    var(--phl-line) 70%,
-    rgba(212, 175, 55, 0.55)
-  );
-}
-
-/* ---------- layout ---------- */
-.phl__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(2.5rem, calc(6 * var(--vw)), 6rem);
-  align-items: start;
-}
-
-/* ---------- statement ---------- */
-.phl__statement {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.5rem, calc(3 * var(--vw)), 2.25rem);
-}
-
-/* TiltTextGsap centres its flex items by default; this column is left-aligned. */
-.phl__title {
-  justify-content: flex-start !important;
-  text-align: left !important;
-  color: var(--phl-ink);
-}
-
-.phl__lead {
-  font-size: clamp(1rem, calc(1.35 * var(--vw)), 1.15rem);
-  line-height: 1.85;
-  color: var(--phl-muted);
+.phl-quote {
   margin: 0;
-  max-width: 46ch;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--ed-line);
 }
 
-.phl__quote {
+.phl-quote blockquote {
   margin: 0;
-  padding-left: clamp(1.25rem, calc(2 * var(--vw)), 1.75rem);
-  border-left: 2px solid var(--phl-gold);
 }
 
-.phl__quote p {
-  margin: 0 0 0.9rem;
+.phl-quote p {
+  max-width: 22em;
+  margin: 0 0 1.25rem;
   font-family: var(--font-heading);
-  font-synthesis: none;
-  font-size: clamp(1.15rem, calc(1.9 * var(--vw)), 1.6rem);
-  line-height: 1.45;
-  letter-spacing: 0.01em;
-  color: var(--phl-ink);
+  font-size: var(--fs-h2-sm);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ed-fg);
 }
 
-.phl__quote cite {
-  font-style: normal;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--phl-muted);
-}
-
-/* ---------- principles ledger ---------- */
-.phl__list {
-  list-style: none;
+.phl-list {
   margin: 0;
   padding: 0;
-  /* Top rule so the first row reads as part of the ruled set. */
-  border-top: 1px solid var(--phl-line);
+  list-style: none;
+  border-top: 1px solid var(--ed-line);
 }
 
-.phl__item {
-  position: relative;
+.phl-item {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(1rem, calc(2 * var(--vw)), 1.75rem);
-  padding: clamp(1.35rem, calc(2.4 * var(--vw)), 1.85rem) 0;
-  border-bottom: 1px solid var(--phl-line);
+  gap: 0.6rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--ed-line);
 }
 
-/* Warm wash. Bleeds past the column so it reads as a band across the row
-   rather than a card boxed around it — no border, no shadow, nothing that
-   would suggest the row is a button. */
-.phl__item::before {
-  content: "";
-  position: absolute;
-  inset: 0 clamp(-1.25rem, calc(-1 * var(--vw)), -0.75rem);
-  border-radius: 0.4rem;
-  background: linear-gradient(
-    90deg,
-    rgba(212, 175, 55, 0.1),
-    rgba(212, 175, 55, 0.03) 55%,
-    transparent
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.45s ease;
-}
-
-/* Gold rule drawing in along the base, over the existing hairline. */
-.phl__item::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: var(--phl-gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.phl__item:hover::before {
-  opacity: 1;
-}
-
-.phl__item:hover::after {
-  transform: scaleX(1);
-}
-
-/* Content drifts a little; the numeral leads and the body follows further,
-   which gives the row a sense of settling rather than sliding. */
-.phl__n,
-.phl__item-body {
-  /* position/z-index, not just transform: the ::before wash is positioned, so
-     without this it would paint over the text rather than behind it. */
-  position: relative;
-  z-index: 1;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.phl__item:hover .phl__n {
-  transform: translateX(0.2rem);
-}
-
-.phl__item:hover .phl__item-body {
-  transform: translateX(0.45rem);
-}
-
-.phl__n {
-  font-family: var(--font-heading);
-  font-synthesis: none;
-  font-size: clamp(1rem, calc(1.4 * var(--vw)), 1.2rem);
-  line-height: 1.4;
-  color: var(--phl-gold);
-  letter-spacing: 0.04em;
-  /* Fixed width keeps the titles on a single optical axis. */
-  min-width: 2.25rem;
-}
-
-.phl__item-body {
-  min-width: 0;
-}
-
-.phl__item-title {
-  margin: 0 0 0.4rem;
-  font-size: var(--fs-h3);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  color: var(--phl-ink);
-}
-
-.phl__item-copy {
+.phl-name {
   margin: 0;
-  font-size: clamp(0.9rem, calc(1.1 * var(--vw)), 0.98rem);
-  line-height: 1.75;
-  color: var(--phl-muted);
-  max-width: 52ch;
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
 }
 
-/* ---------- responsive ---------- */
-@media (max-width: 60rem) {
-  .phl__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2.5rem, calc(6 * var(--vw)), 3.5rem);
-  }
-
-  .phl__count {
-    display: none;
-  }
+.phl-text {
+  max-width: 26rem;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-3);
+  line-height: var(--leading-body);
+  color: var(--ed-body);
 }
 
-@media (max-width: 34rem) {
-  .phl__item {
-    gap: 0.85rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .phl__item::before,
-  .phl__item::after,
-  .phl__n,
-  .phl__item-body {
-    transition: none;
-  }
-
-  /* Drop the drift entirely — the wash and rule still convey the hover. */
-  .phl__item:hover .phl__n,
-  .phl__item:hover .phl__item-body {
-    transform: none;
+@media (min-width: 768px) {
+  .phl-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
   }
 }
 
-/* No hover on touch, so none of the above ever fires there — nothing to
-   disable, but the wash must not linger after a tap. */
-@media (hover: none) {
+@media (min-width: 992px) {
+  .phl-quote {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding: 4rem 0 5rem;
+  }
 
-  .phl__item::before,
-  .phl__item::after {
-    display: none;
+  .phl-quote blockquote {
+    grid-column: 1 / 10;
+  }
+
+  .phl-quote figcaption {
+    grid-column: 1 / 10;
+  }
+
+  .phl-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .phl-item {
+    align-content: start;
+    padding: 1.75rem 0 0;
+    border-bottom: 0;
   }
 }

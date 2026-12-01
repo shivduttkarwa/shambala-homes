@@ -1,692 +1,160 @@
-/* Company showcase - portfolio style layout */
-.company-showcase * {
-  box-sizing: border-box;
+.abt-list {
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-body.about-showcase-active {
-  overflow-x: hidden !important;
-  overflow-x: clip !important;
-  overflow-y: visible !important;
+.abt-ch {
+  padding: 1.25rem 0 3rem;
+  border-top: 1px solid var(--ed-line);
 }
 
-.company-showcase,
-.company-showcase * {
-  contain: none !important;
-  isolation: auto !important;
-}
-
-.company-showcase {
-  position: relative;
-  z-index: 0;
-  /* No bottom padding: this is the last section on the About page, and the
-     final panel is a full-bleed image that should meet the footer directly.
-     Any bottom padding here shows as a strip of page background between the
-     two. Top padding only. */
-  padding: clamp(3rem, calc(3.5 * var(--vw)) + 2rem, 5.5rem) 0 0;
-  font-family: "Nunito", sans-serif;
-  --grid-column-count: 12;
-}
-
-.company-showcase-heading {
-  width: calc(
-    (
-        100vw -
-          (
-            clamp(1.5rem, calc(3.75587 * var(--vw)) + 0.619718rem, 4rem) * 2 +
-              clamp(1rem, calc(0.751174 * var(--vw)) + 0.823944rem, 1.5rem) *
-              (var(--grid-column-count) - 1)
-          )
-      ) / var(--grid-column-count) * 8 +
-      clamp(1rem, calc(0.751174 * var(--vw)) + 0.823944rem, 1.5rem) * 7 +
-      clamp(1.5rem, calc(3.75587 * var(--vw)) + 0.619718rem, 4rem) * 0
-  );
-  text-align: center;
-  margin: 0 auto clamp(2rem, calc(2.4 * var(--vw)) + 1rem, 3.5rem);
+.abt-ch-head {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
-.company-showcase-heading h2 {
-  font-family: var(--font-heading);
-  font-synthesis: none;
-  font-weight: 400;
-  font-size: var(--fs-h2);
-  text-transform: none;
-  letter-spacing: -0.01em;
-  color: #1f1b16;
+.abt-ch-grid {
+  display: grid;
+  gap: 1.75rem;
 }
 
-.company-showcase-subtitle {
-  max-width: 620px;
-  margin: 0.75rem auto 0;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: rgba(31, 27, 22, 0.7);
-}
-
-.company-panels .company-panel {
-  height: 100vh;
-  display: block;
-  position: relative;
-  overflow: clip;
-}
-
-/* Ensures the full background image height fills the viewport */
-.company-panel > figure,
-.company-panel > figure > .company-panel-picture,
-.company-panel > figure > .company-panel-picture > img {
-  width: 100%;
-  height: 100vh;
-}
-
-.company-panel > figure {
+.abt-media {
   position: relative;
   overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--color-paper);
 }
 
-.company-panel-picture {
+.abt-media picture,
+.abt-media img {
   display: block;
-}
-
-.company-panel > figure > .company-panel-picture > img {
-  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center;
-  /* extra scale so parallax can move more without showing edges */
-  will-change: transform;
-  transform: translate3d(0, 0, 0) scale(1.05);
 }
 
-/* No full-panel scrim. The photographs carry this section, and every text
-   block here sits on its own backing (solid cards, or the glass side panel),
-   so darkening the whole image bought nothing but a duller picture. */
-
-/* Content wrapper - creates scroll space for sticky effect */
-.company-panel-content {
-  z-index: 2;
-  height: 300vh;
-  position: absolute;
-  top: -100vh;
-  left: 0;
-  right: 0;
+.abt-media img {
+  transform: scale(1.1);
 }
 
-/* Sticky container - stays in place while background scrolls */
-.company-panel-sticky {
-  height: 100vh;
-  padding: clamp(1.5rem, calc(3.5 * var(--vw)), 4rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(2rem, calc(3.2 * var(--vw)), 4rem);
-  position: sticky;
-  top: 0;
+@supports (animation-timeline: view()) {
+  .abt-media img {
+    animation: abt-drift linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
 }
 
-.company-panel-cards {
-  width: clamp(300px, calc(34 * var(--vw)), 420px);
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
+@keyframes abt-drift {
+  from {
+    transform: scale(1.1) translateY(-4%);
+  }
+
+  to {
+    transform: scale(1.1) translateY(4%);
+  }
 }
 
-.company-card {
-  border-radius: 1.2rem;
-  padding: 1.6rem;
-  color: #1a1a1a;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
-}
-
-.company-card-left {
-  align-self: flex-start;
-}
-
-.company-card h3 {
+.abt-name {
+  margin: 0;
   font-family: var(--font-heading);
-  font-synthesis: none;
-  font-size: var(--fs-h3);
-  text-transform: none;
-  margin-bottom: 0.6rem;
-}
-
-.company-card p {
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.company-panel-side {
-  width: calc(
-    (
-        100vw -
-          (
-            clamp(1.5rem, calc(3.75587 * var(--vw)) + 0.619718rem, 4rem) * 2 +
-              clamp(1rem, calc(0.751174 * var(--vw)) + 0.823944rem, 1.5rem) *
-              (var(--grid-column-count) - 1)
-          )
-      ) / var(--grid-column-count) * 5 +
-      clamp(1rem, calc(0.751174 * var(--vw)) + 0.823944rem, 1.5rem) * 4 +
-      clamp(1.5rem, calc(3.75587 * var(--vw)) + 0.619718rem, 4rem) * 0
-  );
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  color: #fff;
-  position: relative;
-  border-radius: 1.5rem;
-  padding: 1.7rem;
-  /* Carries its own contrast now that the panel-wide scrim is gone. At 0.45
-     the white body copy fell to ~3.1:1 over a bright photo; 0.68 holds it
-     near 4.8:1 against even a near-white backdrop. This is the only place
-     that needs darkening, because it is the only place with text on glass. */
-  background: rgba(12, 12, 24, 0.68);
-  backdrop-filter: blur(26px) saturate(1.3);
-  -webkit-backdrop-filter: blur(26px) saturate(1.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-/* Gold accent line across the top */
-.company-panel-side::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 1.5rem;
-  right: 1.5rem;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(212, 175, 55, 0.7),
-    transparent
-  );
-}
-
-.company-panel-side h3 {
-  font-family: var(--font-heading);
-  font-synthesis: none;
   font-size: var(--fs-h2-sm);
-  text-transform: none;
-  letter-spacing: -0.01em;
-  color: #fff;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
-.company-panel-side p {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.78);
+.abt-desc {
+  max-width: 30rem;
+  margin: 1rem 0 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-2);
+  line-height: var(--leading-body);
+  color: var(--ed-body);
 }
 
-.company-panel-kicker {
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: #d4af37;
+.abt-note {
+  max-width: 30rem;
+  margin: 0.75rem 0 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-3);
+  line-height: var(--leading-body);
+  color: var(--ed-muted);
 }
 
-.company-panel-side ul {
+.abt-points {
+  margin: 1.5rem 0 0;
+  padding: 0;
   list-style: none;
-  display: grid;
-  gap: 0.6rem;
+  border-top: 1px solid var(--ed-line);
 }
 
-.company-panel-side li {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.9);
-  padding: 0.6rem 0.9rem 0.6rem 1.2rem;
-  position: relative;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
-  cursor: default;
-}
-
-.company-panel-side li:hover {
-  background: rgba(212, 175, 55, 0.12);
-  border-color: rgba(212, 175, 55, 0.3);
-  transform: translateX(6px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 0 14px rgba(212, 175, 55, 0.18);
-}
-
-.company-panel-side li::before {
-  content: "";
-  position: absolute;
-  left: 0.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: #d4af37;
-  transition: box-shadow 0.35s ease;
-}
-
-.company-panel-side li:hover::before {
-  box-shadow: 0 0 7px 1px rgba(212, 175, 55, 0.55);
-}
-
-.company-panel-ctas {
+.abt-points li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 0.8rem;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--ed-line);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-3);
+  line-height: var(--leading-body);
 }
 
-/* On-dark variant of the shared button. Against the near-black glass panel the
-   default forest green sinks into the background. Same anatomy — uppercase
-   label, arrow, sweep, hover lift, and the shared 0.25rem radius — re-surfaced
-   in the panel's own gold accent (the kicker, bullet dots and top hairline are
-   all #d4af37) and grown to sit level with the bullet pills. Double class so it
-   outranks .read-more-button's own media queries regardless of sheet order. */
-.company-panel-ctas .company-panel-cta {
-  padding: 1rem 2rem;
-  font-size: 0.875rem;
-  letter-spacing: 0.1em;
-  background: #d4af37;
-  color: #14140f;
-  text-decoration: none;
-  box-shadow:
-    0 0.25rem 1rem rgba(212, 175, 55, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+.abt-cta {
+  margin-top: 1rem;
 }
 
-.company-panel-ctas .company-panel-cta:hover {
-  background: #e3c359;
-  color: #14140f;
-  box-shadow:
-    0 0.5rem 1.5rem rgba(212, 175, 55, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+.abt .abt-foot {
+  margin-top: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ed-line);
 }
 
-/* First and last child spacing adjustments */
-.company-panels .company-panel:first-child .company-panel-content {
-  top: 0 !important;
+@media (min-width: 768px) {
+  .abt-media {
+    aspect-ratio: 16 / 10;
+  }
 }
 
-.company-panels .company-panel:first-child .company-panel-content,
-.company-panels .company-panel:last-child .company-panel-content {
-  height: 200vh !important;
-}
-
-/* ============================================
-   Mobile Base (< 480px)
-   ============================================ */
-@media (max-width: 479px) {
-  .company-panel-content {
-    top: 0;
-    position: absolute;
+@media (min-width: 992px) {
+  .abt-ch {
+    padding: 1.5rem 0 5rem;
   }
 
-  .company-panel-sticky {
-    padding: 1.5rem;
-    flex-direction: column;
+  .abt-ch-head {
+    margin-bottom: 2.5rem;
+  }
+
+  .abt-ch-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
     align-items: start;
-    padding-top: 5rem;
-    padding-bottom: 4rem;
-    position: static;
-    gap: 1.5rem;
-    height: auto;
-    min-height: auto;
-    overflow-y: visible;
   }
 
-  .company-panel-cards {
-    width: 100%;
+  .abt-media {
+    grid-column: 1 / 8;
+    grid-row: 1;
   }
 
-  .company-card {
-    padding: 1.2rem;
+  .abt-text {
+    grid-column: 9 / 13;
+    grid-row: 1;
   }
 
-  .company-card h3 {
-    font-size: var(--fs-h3);
+  .abt-ch:nth-child(even) .abt-media {
+    grid-column: 6 / 13;
   }
 
-  .company-card p {
-    font-size: 0.85rem;
-  }
-
-  .company-panel-side {
-    width: 100%;
-    padding: 1.2rem;
-  }
-
-  .company-panel-side h3 {
-    font-size: var(--fs-h2-sm);
-  }
-
-  .company-panel-side p {
-    font-size: 0.9rem;
-  }
-
-  .company-panel-side li {
-    font-size: 0.85rem;
+  .abt-ch:nth-child(even) .abt-text {
+    grid-column: 1 / 5;
   }
 }
 
-/* ============================================
-   Small phones (≥ 480px)
-   ============================================ */
-@media (min-width: 480px) and (max-width: 639px) {
-  .company-panel-content {
-    top: 0;
-    position: absolute;
-  }
-
-  .company-panel-sticky {
-    padding: 1.75rem;
-    flex-direction: column;
-    align-items: start;
-    padding-top: 5.5rem;
-    padding-bottom: 4rem;
-    position: static;
-    gap: 1.75rem;
-    height: auto;
-    min-height: auto;
-    overflow-y: visible;
-  }
-
-  .company-panel-cards {
-    width: 100%;
-  }
-
-  .company-card {
-    padding: 1.4rem;
-  }
-
-  .company-card h3 {
-    font-size: var(--fs-h3);
-  }
-
-  .company-card p {
-    font-size: 0.9rem;
-  }
-
-  .company-panel-side {
-    width: 100%;
-    padding: 1.4rem;
-  }
-
-  .company-panel-side h3 {
-    font-size: var(--fs-h2-sm);
-  }
-
-  .company-panel-side p {
-    font-size: 0.95rem;
-  }
-
-  .company-panel-side li {
-    font-size: 0.9rem;
-  }
-}
-
-/* ============================================
-   Phones / small tablets (≥ 640px)
-   ============================================ */
-@media (min-width: 640px) and (max-width: 767px) {
-  .company-panel-content {
-    top: 0;
-    position: absolute;
-  }
-
-  .company-panel-sticky {
-    padding: 2rem;
-    flex-direction: column;
-    align-items: start;
-    padding-top: 6rem;
-    padding-bottom: 4.5rem;
-    position: static;
-    gap: 2rem;
-    height: auto;
-    min-height: auto;
-    overflow-y: visible;
-  }
-
-  .company-panel-cards {
-    width: 100%;
-    max-width: 500px;
-  }
-
-  .company-card {
-    padding: 1.5rem;
-  }
-
-  .company-card h3 {
-    font-size: var(--fs-h3);
-  }
-
-  .company-card p {
-    font-size: 0.95rem;
-  }
-
-  .company-panel-side {
-    width: 100%;
-    max-width: 520px;
-    padding: 1.5rem;
-  }
-
-  .company-panel-side h3 {
-    font-size: var(--fs-h2-sm);
-  }
-
-  .company-panel-side p {
-    font-size: 1rem;
-  }
-}
-
-/* ============================================
-   Tablets (≥ 768px)
-   ============================================ */
-@media (min-width: 768px) and (max-width: 1123px) {
-  .company-panel-content {
-    top: 0;
-    position: absolute;
-  }
-
-  .company-panel-sticky {
-    padding: 2.5rem;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 6.5rem;
-    padding-bottom: 5rem;
-    position: static;
-    gap: 2.5rem;
-    text-align: center;
-    height: auto;
-    min-height: auto;
-    overflow-y: visible;
-  }
-
-  .company-panel-cards {
-    width: 100%;
-    max-width: 550px;
-  }
-
-  .company-card {
-    padding: 1.6rem;
-  }
-
-  .company-card h3 {
-    font-size: var(--fs-h3);
-  }
-
-  .company-card p {
-    font-size: 0.975rem;
-  }
-
-  .company-panel-side {
-    width: 100%;
-    max-width: 580px;
-    padding: 1.6rem;
-    align-items: center;
-  }
-
-  .company-panel-side h3 {
-    font-size: var(--fs-h2-sm);
-  }
-
-  .company-panel-side p {
-    font-size: 1.05rem;
-  }
-
-  .company-panel-side ul {
-    text-align: left;
-  }
-}
-
-/* ============================================
-   Small laptops (≥ 1124px) - Switch to horizontal layout
-   ============================================ */
-@media (min-width: 1124px) and (max-width: 1279px) {
-  .company-panel-sticky {
-    padding: 2rem;
-    gap: 1.5rem;
-  }
-
-  .company-panel-cards {
-    width: clamp(280px, calc(32 * var(--vw)), 360px);
-  }
-
-  .company-card {
-    padding: 1.2rem;
-  }
-
-  .company-card h3 {
-    font-size: var(--fs-h3);
-  }
-
-  .company-card p {
-    font-size: 0.825rem;
-    line-height: 1.5;
-  }
-
-  .company-panel-side {
-    width: calc(
-      (
-          100vw -
-            (
-              clamp(1.5rem, calc(3.75587 * var(--vw)) + 0.619718rem, 4rem) * 2 +
-                clamp(1rem, calc(0.751174 * var(--vw)) + 0.823944rem, 1.5rem) *
-                (var(--grid-column-count) - 1)
-            )
-        ) / var(--grid-column-count) * 5 +
-        clamp(1rem, calc(0.751174 * var(--vw)) + 0.823944rem, 1.5rem) * 4 +
-        clamp(1.5rem, calc(3.75587 * var(--vw)) + 0.619718rem, 4rem) * 0
-    );
-    padding: 1.2rem;
-  }
-
-  .company-panel-side h3 {
-    font-size: var(--fs-h2-sm);
-  }
-
-  .company-panel-side p {
-    font-size: 0.85rem;
-    line-height: 1.6;
-  }
-
-  .company-panel-side li {
-    font-size: 0.825rem;
-    padding: 0.5rem 0.75rem 0.5rem 1rem;
-  }
-
-  .company-panel-kicker {
-    font-size: 0.65rem;
-  }
-}
-
-/* ============================================
-   Desktops (≥ 1280px)
-   ============================================ */
-@media (min-width: 1280px) and (max-width: 1535px) {
-  .company-panel-sticky {
-    padding: clamp(2.5rem, calc(3 * var(--vw)), 3.5rem);
-    gap: clamp(2.5rem, calc(3 * var(--vw)), 3.5rem);
-  }
-
-  .company-panel-cards {
-    width: clamp(320px, calc(34 * var(--vw)), 400px);
-  }
-
-  .company-card {
-    padding: 1.5rem;
-  }
-
-  .company-card h3 {
-    font-size: var(--fs-h3);
-  }
-
-  .company-card p {
-    font-size: 0.9rem;
-  }
-
-  .company-panel-side {
-    padding: 1.5rem;
-  }
-
-  .company-panel-side h3 {
-    font-size: var(--fs-h2-sm);
-  }
-
-  .company-panel-side p {
-    font-size: 0.95rem;
-  }
-
-  .company-panel-side li {
-    font-size: 0.9rem;
-  }
-}
-
-/* ============================================
-   Large desktops / 2K (≥ 1536px)
-   ============================================ */
-@media (min-width: 1536px) {
-  .company-panel-sticky {
-    padding: clamp(3rem, calc(3.5 * var(--vw)), 4rem);
-    gap: clamp(3rem, calc(3.5 * var(--vw)), 4rem);
-  }
-
-  .company-panel-cards {
-    width: clamp(340px, calc(35 * var(--vw)), 420px);
-  }
-
-  .company-card {
-    padding: 1.6rem;
-  }
-
-  .company-card h3 {
-    font-size: var(--fs-h3);
-  }
-
-  .company-card p {
-    font-size: 0.95rem;
-  }
-
-  .company-panel-side {
-    padding: 1.6rem;
-  }
-
-  .company-panel-side h3 {
-    font-size: var(--fs-h2-sm);
-  }
-
-  .company-panel-side p {
-    font-size: 1rem;
-  }
-
-  .company-panel-side li {
-    font-size: 0.95rem;
+@media (prefers-reduced-motion: reduce) {
+  .abt-media img {
+    animation: none;
   }
 }

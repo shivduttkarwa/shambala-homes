@@ -2,7 +2,9 @@ import React, { useEffect } from "react";
 
 import AboutCompanyShowcase from "../components/About/AboutCompanyShowcase";
 import Philosophy from "../components/About/Philosophy";
-import NewHeroSection from "@/components/Home/NewHeroSection";
+import PageHero from "../components/UI/PageHero";
+
+const publicUrl = import.meta.env.BASE_URL;
 
 const About: React.FC = () => {
   useEffect(() => {
@@ -24,17 +26,28 @@ const About: React.FC = () => {
 
   return (
     <>
-      <div id="about-hero" className="about-section about-section--hero">
-        <NewHeroSection />
+      <div id="about-hero">
+        <PageHero
+          label="About"
+          meta="Narangba, QLD"
+          title={["Crafting dreams", "into reality."]}
+          lede="We transform visions into exceptional living spaces where modern design meets timeless craftsmanship. Every home we create is a testament to quality, innovation and dedication."
+          image={{
+            desktop: `${publicUrl}images/about/hero-desktop.webp`,
+            mobile: `${publicUrl}images/about/hero-mobile.webp`,
+            alt: "Contemporary Queensland home framed by native Australian landscape at dusk",
+            caption: "Queensland · Native landscape",
+          }}
+        />
       </div>
 
-      <section id="philosophy" className="about-section about-section--philosophy">
+      <div id="philosophy">
         <Philosophy />
-      </section>
+      </div>
 
-      <section id="approach" className="about-section about-section--company-showcase">
+      <div id="approach">
         <AboutCompanyShowcase />
-      </section>
+      </div>
     </>
   );
 };

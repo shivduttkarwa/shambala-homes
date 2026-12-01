@@ -28,53 +28,17 @@ h6 {
   letter-spacing: -0.01em;
 }
 
-/* Every page hero title shares one size and a light, soft-shadowed rendering. */
-.ancient-hero-title,
-.about-hero .hero-main-title,
-.nsh-title,
-.cup-hero-title,
-.legal-header h1 {
-  font-size: var(--fs-display) !important;
-  line-height: 1.02;
-  font-weight: 400;
-  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.22) !important;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Site background layer comes from index.html; tablets and up swap in the paint texture. */
+html:has(> body.content-loaded),
+body.content-loaded {
+  background-image: none !important;
 }
 
-:is(.ancient-hero-title, .about-hero .hero-main-title, .nsh-title, .cup-hero-title, .legal-header h1) * {
-  font-size: inherit !important;
-  text-shadow: inherit !important;
-}
-
-/* Reveal masks clip at the line box, so extend them to keep serif descenders (g, y, p) visible. */
-:is(.ancient-hero-title .line-mask, .hero-title-mask, .nsh-title-line, .tilt-text-word) {
-  padding-bottom: 0.18em !important;
-  margin-bottom: -0.18em !important;
-}
-
-.cup-hero-title {
-  padding-bottom: 0.18em;
-  margin-bottom: calc(1rem - 0.18em) !important;
-}
-
-/* Site background layer comes from index.html; desktop swaps in the paint texture. */
-@media (min-width: 769px) {
+@media (min-width: 768px) {
   html body.content-loaded::before {
     background:
       url("/images/bg-paint-1.jpg") center / cover no-repeat,
       linear-gradient(135deg, #f2f5ef 0%, #e4eee5 100%);
-  }
-}
-
-@media (max-width: 968px) {
-  html,
-  body {
-    background-image: none !important;
-    background-color: var(--color-off-white);
-    background-attachment: scroll;
-    background-size: auto;
-    background-position: center;
   }
 }
 
@@ -145,6 +109,7 @@ code {
   --color-stone: #dcd5c9;
   --color-sand: #c9b48f;
   --color-bronze: #9c7b4d;
+  --color-error: #a8433b;
 
   /* Accent palette (footer brand colors) */
   --accent-coral: #ff6b6b;
@@ -181,97 +146,7 @@ code {
   }
 }
 
-:root {
-  --page-hero-title-size: var(--fs-display);
-  --page-hero-body-size: var(--fs-body-1);
-}
-
 .home-section {
   position: relative;
-  --home-section-title-size: var(--fs-h2);
-  --ab-text-color: #1f1b16;
-  --ab-icon-color: #1f1b16;
-  --ab-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
-  --ab-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.2);
-}
-
-.home-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--section-overlay, transparent);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.home-section > * {
-  position: relative;
-  z-index: 1;
-}
-
-.home-section .section-title,
-.home-section .tilt-text-heading,
-.home-section .cta-title {
-  font-size: var(--home-section-title-size);
-}
-
-.home-section--hero {
-  --section-overlay: linear-gradient(
-    180deg,
-    rgba(255, 218, 193, 0.18),
-    rgba(255, 107, 107, 0.08)
-  );
-  --ab-text-bg: var(--accent-peach);
-  --ab-text-bg-hover: #ffc8ad;
-  --ab-icon-bg: var(--accent-coral);
-  --ab-icon-bg-hover: #ff5a5a;
-}
-
-.home-section--essence {
-  --section-overlay: linear-gradient(
-    180deg,
-    rgba(78, 205, 196, 0.12),
-    rgba(168, 230, 207, 0.18)
-  );
-  --ab-text-bg: var(--accent-turquoise);
-  --ab-text-bg-hover: #3bc2b8;
-  --ab-icon-bg: var(--accent-mint);
-  --ab-icon-bg-hover: #92ddc2;
-}
-
-.home-section--projects {
-  --section-overlay: linear-gradient(
-    180deg,
-    rgba(181, 234, 215, 0.16),
-    rgba(78, 205, 196, 0.1)
-  );
-  --ab-text-bg: var(--accent-seafoam);
-  --ab-text-bg-hover: #a7decf;
-  --ab-icon-bg: var(--accent-turquoise);
-  --ab-icon-bg-hover: #3bbdb3;
-}
-
-.home-section--vision {
-  --section-overlay: linear-gradient(
-    180deg,
-    rgba(199, 206, 234, 0.16),
-    rgba(255, 218, 193, 0.12)
-  );
-  --ab-text-bg: var(--accent-lavender);
-  --ab-text-bg-hover: #b7c0e0;
-  --ab-icon-bg: var(--accent-peach);
-  --ab-icon-bg-hover: #f6c5a7;
-}
-
-.home-section--featured {
-  --section-overlay: linear-gradient(
-    180deg,
-    rgba(199, 206, 234, 0.16),
-    rgba(255, 218, 193, 0.12)
-  );
-  --ab-text-bg: var(--accent-lavender);
-  --ab-text-bg-hover: #b7c0e0;
-  --ab-icon-bg: var(--accent-peach);
-  --ab-icon-bg-hover: #f6c5a7;
 }
 

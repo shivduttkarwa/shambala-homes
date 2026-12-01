@@ -15,7 +15,6 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 import "./ProjectModernSlider.css";
-import TiltTextGsap from "../UI/TiltTextGsap";
 import DragBtn from "./DragBtn";
 
 const publicUrl = import.meta.env.BASE_URL;
@@ -432,7 +431,11 @@ const ProjectModernSlider: React.FC = () => {
   }, [showDragBtn, isInSection, isOverNavButton]);
 
   return (
-    <section className="pms-creative-fullpage--slider" ref={sliderSectionRef}>
+    <section className="pms-creative-fullpage--slider" ref={sliderSectionRef} aria-label="Selected work">
+      <div className="t-label pms-head" aria-hidden="true">
+        <span>Selected work</span>
+        <span>Create · Refine · Finish</span>
+      </div>
       <div className="pms-banner-horizental">
         <Swiper
           modules={[Autoplay, Parallax, Navigation, Pagination, Keyboard]}
@@ -482,47 +485,35 @@ const ProjectModernSlider: React.FC = () => {
                   />
                 </picture>
                 <div className="pms-swiper-content" data-swiper-parallax="2000">
-                  <div className="pms-title-area">
-                    {slide.tag && <p className="pms-tag">{slide.tag}</p>}
-                    {slide.id === 1 ? (
-                      <TiltTextGsap
-                        startTrigger="top 80%"
-                        endTrigger="bottom -1000%"
-                        className="pms-title pms-title-tilt"
-                      >
-                        {slide.title}
-                      </TiltTextGsap>
-                    ) : (
-                      <a href="#" className="pms-title">
-                        {slide.title}
-                      </a>
-                    )}
-                  </div>
+                  <p className="t-label pms-tag">
+                    {String(slide.id).padStart(2, "0")} / {String(slidesData.length).padStart(2, "0")}
+                    {slide.tag && ` · ${slide.tag}`}
+                  </p>
+                  <h3 className="pms-title">{slide.title}.</h3>
                   <p className="pms-disc">{slide.description}</p>
                 </div>
               </div>
             </SwiperSlide>
           ))}
 
-          <div className="pms-swiper-button-wrapper pms-creative-button--wrapper">
-            <div
-              className="pms-swiper-button-next"
-              tabIndex={0}
-              role="button"
-              aria-label="Next slide"
-            ></div>
-            <div
-              className="pms-swiper-button-prev"
-              tabIndex={0}
-              role="button"
-              aria-label="Previous slide"
-            ></div>
-          </div>
-
-          <div className="pms-slider-pagination-area">
-            <p className="pms-slide-range pms-one">01</p>
-            <div className="pms-swiper-pagination pms-swiper-pagination-progressbar pms-swiper-pagination-horizontal"></div>
-            <p className="pms-slide-range pms-three">03</p>
+          <div className="pms-bar">
+            <div className="pms-slider-pagination-area">
+              <span className="t-label">01</span>
+              <div className="pms-swiper-pagination"></div>
+              <span className="t-label">{String(slidesData.length).padStart(2, "0")}</span>
+            </div>
+            <div className="pms-nav">
+              <button type="button" className="pms-swiper-button-prev" aria-label="Previous slide">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M14 8H3M7 4L3 8l4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <button type="button" className="pms-swiper-button-next" aria-label="Next slide">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
           </div>
         </Swiper>
       </div>

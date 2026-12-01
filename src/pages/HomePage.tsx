@@ -8,16 +8,14 @@ import FoundationSection from "../components/Home/FoundationSection";
 
 import ProjectModernSlider from "../components/Projects/ProjectModernSlider";
 import HowWeBuild from "../components/Home/HowWeBuild";
-import IWantToSection from "@/components/Home/IWantToSection";
-import AncientHero from "@/components/Home/AncientHero";
+import IWantToSection from "../components/Home/IWantToSection";
+import HomeHero from "../components/Home/HomeHero";
 
 const HomePage: React.FC = () => {
   return (
     <>
       <div id="hero">
-        <div className="home-section home-section--hero">
-          <AncientHero />
-        </div>
+        <HomeHero />
       </div>
       <section className="home-section home-section--statement">
         <StatementSection />

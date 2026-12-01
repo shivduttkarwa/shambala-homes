@@ -53,7 +53,7 @@ const QualityHomes: React.FC = () => {
               />
             </picture>
           </div>
-          <figcaption className="t-label qh-chip">
+          <figcaption className="t-label ed-chip">
             Hardwood kitchen · Native garden
           </figcaption>
         </figure>

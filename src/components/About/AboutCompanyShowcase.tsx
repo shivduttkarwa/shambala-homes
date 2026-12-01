@@ -1,295 +1,194 @@
-import React, { useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import React, { useRef, type CSSProperties } from "react";
+import { Link } from "react-router-dom";
+import { useReveal } from "../../lib/useReveal";
 import "./AboutCompanyShowcase.css";
-import ReadMoreButton from "../UI/ReadMoreButton";
-import TiltTextGsap from "../UI/TiltTextGsap";
-import { initGsapSwitchAnimations } from "../../lib/gsapSwitchAnimations";
 
-const publicUrl = import.meta.env.BASE_URL || "/";
+const publicUrl = import.meta.env.BASE_URL;
 
-const getImagePath = (imageName: string) =>
-  publicUrl.endsWith("/") ? `${publicUrl}images/${imageName}` : `${publicUrl}/images/${imageName}`;
-
-type ShowcaseCard = {
+type Chapter = {
+  label: string;
+  discipline: string;
+  image: string;
+  alt: string;
   title: string;
-  body: string;
-  color: string;
+  description: string;
+  note: string;
+  points: string[];
+  cta: { text: string; href: string };
 };
 
-type ShowcasePanel = {
-  title: string;
-  desktopBg: string;
-  mobileBg: string;
-  imageAlt: string;
-  cards: ShowcaseCard[];
-  sideColor: string;
-  sideTitle: string;
-  sideDescription: string;
-  bullets: string[];
-  ctas: { text: string; href: string }[];
-};
-
-const panels: ShowcasePanel[] = [
+const chapters: Chapter[] = [
   {
-    title: "The Practice",
-    sideColor: "#ffd6d9",
-    desktopBg: getImagePath("about/practice-desktop.webp"),
-    mobileBg: getImagePath("about/practice-mobile.webp"),
-    imageAlt: "Contemporary Queensland home set within a native Australian garden",
-    cards: [
-      {
-        title: "Residential Architecture",
-        body: "Site‑responsive homes shaped by light, flow, and long‑term livability. We align planning, materials, and detailing so every stage of your build feels considered and calm.",
-        color: "#ffe66d",
-      },
-    ],
-    sideTitle: "Considered design",
-    sideDescription:
-      "We design and build homes that feel tailored, livable, and enduring. Every brief is shaped with clarity, precision, and a genuine understanding of how you want to live.",
-    bullets: [
+    label: "The Practice",
+    discipline: "Residential architecture",
+    image: "practice",
+    alt: "Contemporary Queensland home set within a native Australian garden",
+    title: "Considered design.",
+    description:
+      "We design and build homes that feel tailored, livable and enduring. Every brief is shaped with clarity, precision and a genuine understanding of how you want to live.",
+    note: "Site-responsive homes shaped by light, flow and long-term livability. Planning, materials and detailing are aligned so every stage of your build feels considered and calm.",
+    points: [
       "Design-led from first sketch to final detail",
       "Material palettes that balance warmth and durability",
       "Build support to protect the design intent",
     ],
-    ctas: [{ text: "Start a Project", href: "/contact-us" }],
+    cta: { text: "Start a project", href: "/contact-us#contact-form" },
   },
   {
-    title: "Our Method",
-    sideColor: "#cfe8ff",
-    desktopBg: getImagePath("about/method-desktop.webp"),
-    mobileBg: getImagePath("about/method-mobile.webp"),
-    imageAlt: "Australian architects developing a residential design around a physical model",
-    cards: [
-      {
-        title: "Design Method",
-        body: "We translate your goals into clear spatial strategies, refined concepts, and build‑ready documentation that keeps decisions simple and confident.",
-        color: "#c7ceea",
-      },
-    ],
-    sideTitle: "Clear process",
-    sideDescription:
+    label: "Our Method",
+    discipline: "Design method",
+    image: "method",
+    alt: "Australian architects developing a residential design around a physical model",
+    title: "Clear process.",
+    description:
       "We keep the process transparent and collaborative, balancing creative ideas with buildable solutions so every decision feels informed and steady.",
-    bullets: [
+    note: "Your goals become clear spatial strategies, refined concepts and build-ready documentation that keeps decisions simple and confident.",
+    points: [
       "Clear milestones and approvals",
       "Practical detailing and builder-ready drawings",
       "Ongoing support through construction",
     ],
-    ctas: [{ text: "Book a Call", href: "/contact-us" }],
+    cta: { text: "Book a call", href: "/contact-us#contact-form" },
   },
   {
-    title: "Design Ethos",
-    sideColor: "#e9ddff",
-    desktopBg: getImagePath("about/ethos-desktop.webp"),
-    mobileBg: getImagePath("about/ethos-mobile.webp"),
-    imageAlt: "Queensland living room opening to a shaded native garden",
-    cards: [
-      {
-        title: "Design Ethos",
-        body: "Human‑scaled layouts, generous light, and tactile materials that feel warm, quiet, and timeless—without sacrificing function.",
-        color: "#ff8b94",
-      },
-    ],
-    sideTitle: "Effortless homes",
-    sideDescription:
-      "We focus on the quiet details—proportion, texture, and transitions—so the home feels grounded, warm, and easy to live in every day.",
-    bullets: [
+    label: "Design Ethos",
+    discipline: "Design ethos",
+    image: "ethos",
+    alt: "Queensland living room opening to a shaded native garden",
+    title: "Effortless homes.",
+    description:
+      "We focus on the quiet details, proportion, texture and transitions, so the home feels grounded, warm and easy to live in every day.",
+    note: "Human-scaled layouts, generous light and tactile materials that feel warm, quiet and timeless, without sacrificing function.",
+    points: [
       "Human-scaled, practical layouts",
       "Natural palettes with long-term durability",
       "Details resolved early to avoid surprises",
     ],
-    ctas: [{ text: "See Our Process", href: "/services" }],
+    cta: { text: "See our process", href: "/services#process" },
   },
   {
-    title: "Build Support",
-    sideColor: "#dff4e1",
-    desktopBg: getImagePath("about/build-desktop.webp"),
-    mobileBg: getImagePath("about/build-mobile.webp"),
-    imageAlt: "Architect and site supervisor reviewing plans on a Queensland home build",
-    cards: [
-      {
-        title: "Build Support",
-        body: "Consultant coordination, tender clarity, and site support that protects the design intent from approvals through handover.",
-        color: "#ffe66d",
-      },
-    ],
-    sideTitle: "Built right",
-    sideDescription:
-      "We stay involved through construction, coordinating consultants, resolving details, and supporting the builder so the outcome matches the vision.",
-    bullets: [
+    label: "Build Support",
+    discipline: "Build support",
+    image: "build",
+    alt: "Architect and site supervisor reviewing plans on a Queensland home build",
+    title: "Built right.",
+    description:
+      "We stay involved through construction, coordinating consultants, resolving details and supporting the builder so the outcome matches the vision.",
+    note: "Consultant coordination, tender clarity and site support that protects the design intent from approvals through handover.",
+    points: [
       "Tender-ready documentation",
       "Responsive design decisions during build",
       "Final handover support",
     ],
-    ctas: [{ text: "Talk to Us", href: "/contact-us" }],
+    cta: { text: "Talk to us", href: "/contact-us#contact-form" },
   },
   {
-    title: "Aftercare",
-    sideColor: "#d6d0c5",
-    desktopBg: getImagePath("about/aftercare-desktop.webp"),
-    mobileBg: getImagePath("about/aftercare-mobile.webp"),
-    imageAlt: "Finished Australian kitchen connected to a landscaped native courtyard",
-    cards: [
-      {
-        title: "Aftercare + Styling",
-        body: "Final styling, furnishing guidance, and post‑handover tweaks so your home feels complete and stays aligned as life evolves.",
-        color: "#ffdac1",
-      },
-    ],
-    sideTitle: "Aftercare",
-    sideDescription:
-      "After move-in, we’re still here to refine, adjust, and help your home evolve as your life changes.",
-    bullets: [
+    label: "Aftercare",
+    discipline: "Aftercare + styling",
+    image: "aftercare",
+    alt: "Finished Australian kitchen connected to a landscaped native courtyard",
+    title: "Here after move-in.",
+    description:
+      "After move-in, we are still here to refine, adjust and help your home evolve as your life changes.",
+    note: "Final styling, furnishing guidance and post-handover tweaks so your home feels complete and stays aligned as life evolves.",
+    points: [
       "Post-handover adjustments",
       "Furniture and styling guidance",
       "Future renovations or add-ons",
     ],
-    ctas: [{ text: "Book a Styling Call", href: "/contact-us" }],
+    cta: { text: "Book a styling call", href: "/contact-us#contact-form" },
   },
 ];
 
+const image = (name: string, size: "desktop" | "mobile") =>
+  `${publicUrl}images/about/${name}-${size}.webp`;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
+
 const AboutCompanyShowcase: React.FC = () => {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const location = useLocation();
-
-  useEffect(() => {
-    const featureSection = sectionRef.current;
-    if (!featureSection) return;
-
-    document.body.classList.add("about-showcase-active");
-
-    const parallaxImages = featureSection.querySelectorAll<HTMLImageElement>(
-      ".company-panel > figure img[data-speed]"
-    );
-
-    let ticking = false;
-    let lastScrollY = 0;
-
-    function handleParallax() {
-      if (!parallaxImages.length) return;
-
-      const currentScrollY = window.scrollY;
-      if (Math.abs(currentScrollY - lastScrollY) < 2) return;
-      lastScrollY = currentScrollY;
-
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const viewportHeight = window.innerHeight;
-
-          parallaxImages.forEach((img) => {
-            const rect = img.getBoundingClientRect();
-            const imgCenter = rect.top + rect.height / 2;
-            const distanceFromCenter = imgCenter - viewportHeight / 2;
-            const speed = parseFloat(img.dataset.speed || "0.22");
-
-            const translateY =
-              (-distanceFromCenter / viewportHeight) * 100 * speed;
-
-            img.style.transform = `translate3d(0, ${translateY}%, 0) scale(1.05)`;
-          });
-
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }
-
-    window.addEventListener("scroll", handleParallax, { passive: true });
-    window.addEventListener("load", handleParallax);
-    window.addEventListener("resize", handleParallax);
-
-    handleParallax();
-
-    return () => {
-      document.body.classList.remove("about-showcase-active");
-      window.removeEventListener("scroll", handleParallax);
-      window.removeEventListener("load", handleParallax);
-      window.removeEventListener("resize", handleParallax);
-    };
-  }, []);
-
-  useEffect(() => {
-    const runInit = () => initGsapSwitchAnimations(sectionRef.current || undefined);
-    const timer = setTimeout(runInit, 150);
-    runInit();
-    return () => clearTimeout(timer);
-  }, [location.pathname]);
+  const sectionRef = useRef<HTMLElement>(null);
+  useReveal(sectionRef);
 
   return (
-    <section className="company-showcase" ref={sectionRef}>
-      <div className="company-showcase-heading">
-        <TiltTextGsap startTrigger="top 95%" endTrigger="top 70%">
-          The Shambala Approach
-        </TiltTextGsap>
-        <p
-          data-gsap="fade-up"
-          data-gsap-delay="0.05"
-          data-gsap-start="top 95%"
-          data-gsap-duration="0.8"
-          className="company-showcase-subtitle"
-        >
-          A clear, design-led way of working—crafted for new builds, thoughtful
-          renovations, and enduring interiors.
-        </p>
+    <section ref={sectionRef} className="ed ed--stone abt" aria-labelledby="abt-title">
+      <div className="ed-top">
+        <div className="ed-axis" aria-hidden="true" />
+
+        <div className="ed-head t-label">
+          <span>02 · Our Approach</span>
+          <span>Five chapters</span>
+        </div>
+
+        <div className="ed-intro">
+          <h2 id="abt-title" className="ed-title" data-rv="up">
+            The Shambala
+            <br />
+            approach.
+          </h2>
+          <div className="ed-aside">
+            <p className="ed-lede" data-rv="up" style={delay(0.12)}>
+              A clear, design-led way of working, crafted for new builds,
+              thoughtful renovations and enduring interiors.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div className="company-panels">
-        {panels.map((panel) => (
-          <div className="company-panel" key={panel.title}>
-            <figure>
-              <picture className="company-panel-picture">
-                <source media="(max-width: 767px)" srcSet={panel.mobileBg} />
-                <img
-                  src={panel.desktopBg}
-                  alt={panel.imageAlt}
-                  width="1600"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  data-speed="0.22"
-                />
-              </picture>
-            </figure>
+      <ol className="abt-list">
+        {chapters.map((chapter, i) => (
+          <li key={chapter.label} className="abt-ch">
+            <div className="t-label abt-ch-head">
+              <span>
+                {pad(i + 1)} · {chapter.label}
+              </span>
+              <span className="ed-muted">{chapter.discipline}</span>
+            </div>
 
-            <div className="company-panel-content">
-              <div className="company-panel-sticky">
-                <div className="company-panel-cards">
-                  {panel.cards.map((card, idx) => (
-                    <div
-                      key={card.title}
-                      className={`company-card company-card-${idx === 0 ? "left" : "right"}`}
-                      style={{ backgroundColor: card.color }}
-                    >
-                      <h3>{card.title}</h3>
-                      <p>{card.body}</p>
-                    </div>
+            <div className="abt-ch-grid">
+              <div className="abt-media" data-rv="img">
+                <picture>
+                  <source media="(max-width: 767px)" srcSet={image(chapter.image, "mobile")} />
+                  <img
+                    src={image(chapter.image, "desktop")}
+                    alt={chapter.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+
+              <div className="abt-text" data-rv="up" style={delay(0.15)}>
+                <h3 className="abt-name">{chapter.title}</h3>
+                <p className="abt-desc">{chapter.description}</p>
+                <p className="abt-note">{chapter.note}</p>
+                <ul className="abt-points">
+                  {chapter.points.map((point, n) => (
+                    <li key={point}>
+                      <span className="t-label ed-muted">{pad(n + 1)}</span>
+                      <span>{point}</span>
+                    </li>
                   ))}
-                </div>
-
-                <div className="company-panel-side">
-                  <span className="company-panel-kicker">{panel.title}</span>
-                  <h3>{panel.sideTitle}</h3>
-                  <p>{panel.sideDescription}</p>
-                  <ul>
-                    {panel.bullets.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <div className="company-panel-ctas">
-                    {panel.ctas.map((cta) => (
-                      <ReadMoreButton
-                        key={cta.text}
-                        href={cta.href}
-                        text={cta.text}
-                        size="card"
-                        className="company-panel-cta"
-                      />
-                    ))}
-                  </div>
-                </div>
+                </ul>
+                <Link to={chapter.cta.href} className="t-label ed-link abt-cta">
+                  {chapter.cta.text} →
+                </Link>
               </div>
             </div>
-          </div>
+          </li>
         ))}
+      </ol>
+
+      <div className="ed-foot abt-foot" data-rv="up">
+        <span className="t-label ed-muted">
+          New builds · Renovations
+          <br />
+          Enduring interiors
+        </span>
+        <Link to="/contact-us#contact-form" className="t-label ed-btn">
+          Start a project
+          <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );

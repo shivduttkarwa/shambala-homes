@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import gsap from "gsap";
 import { Link } from "react-router-dom";
-import GlassRainButton from "../UI/GlassRainButton";
 import "./OverLayMenu.css";
 
 const publicUrl = import.meta.env.BASE_URL || "/";
@@ -14,6 +13,24 @@ const getImagePath = (imageName: string) => {
 const HIDDEN_PATH = "M0 2S175 1 500 1s500 1 500 1V0H0Z";
 const CURVED_PATH = "M0 700S100 100 500 100s400 600 1000 700V0H0Z";
 const FULL_PATH = "M0 1000S100 1000 500 1000s500 1000 1000 1000V0H0Z";
+
+const NAV = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/services", label: "Services" },
+  { to: "/contact-us", label: "Contact" },
+];
+const SOCIAL = ["Instagram", "Facebook", "YouTube", "X"];
+const LEGAL = [
+  { to: "/privacy-policy", label: "Privacy" },
+  { to: "/terms-and-conditions", label: "Terms" },
+  { to: "/cookies-policy", label: "Cookies" },
+];
+const ARROW = (
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 
 const PRIMARY_LINKS = ".olm-primary-menu .olm-menu-item>a";
 const SECONDARY_BG = ".olm-secondary-menu-bg";
@@ -273,8 +290,7 @@ const OverlayMenu: React.FC = () => {
 
   return (
     <>
-      {/* Toggle Button */}
-      <div id="toggle-btn" className="olm-btn">
+      <div id="toggle-btn" className="olm-btn" role="button" tabIndex={0} aria-label="Menu">
         <div className="olm-btn-outline olm-btn-outline-1"></div>
         <div className="olm-btn-outline olm-btn-outline-2"></div>
         <div id="hamburger">
@@ -283,228 +299,98 @@ const OverlayMenu: React.FC = () => {
         </div>
       </div>
 
-      {/* SVG Overlay */}
       <div className="olm-overlay">
         <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
           <path d="M0 2S175 1 500 1s500 1 500 1V0H0Z"></path>
         </svg>
       </div>
 
-      {/* Full Screen Menu */}
       <div className="olm-menu">
-        {/* Primary navigation items */}
         <div className="olm-primary-menu">
           <div className="olm-menu-container">
-            <div className="olm-wrapper">
-              {/* 1 - HOME */}
-              <div className="olm-menu-item olm-modern-menu-item olm-menu-item-home">
-                <div className="olm-menu-line"></div>
-                <Link to="/">
-                  <span className="olm-menu-number">00.</span>
-                  <div className="olm-menu-arrow">
-                    <svg width="40" height="25" viewBox="0 0 40 25">
-                      <path
-                        className="olm-arrow-line"
-                        d="M2 25 L2 5 L25 5"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        fill="none"
-                      />
-                      <polygon
-                        className="olm-arrow-tip"
-                        points="25,1 37,5 25,9"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </div>
-                  <span className="olm-menu-text">HOME</span>
-                </Link>
-                <div className="olm-menu-item-revealer"></div>
-              </div>
-
-              {/* 2 - Services */}
-              <div className="olm-menu-item olm-modern-menu-item olm-menu-item-services">
-                <div className="olm-menu-line"></div>
-                <Link to="/services">
-                  <span className="olm-menu-number">01.</span>
-                  <div className="olm-menu-arrow">
-                    <svg width="40" height="25" viewBox="0 0 40 25">
-                      <path
-                        className="olm-arrow-line"
-                        d="M2 25 L2 5 L25 5"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        fill="none"
-                      />
-                      <polygon
-                        className="olm-arrow-tip"
-                        points="25,1 37,5 25,9"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </div>
-                  <span className="olm-menu-text">Services</span>
-                </Link>
-                <div className="olm-menu-item-revealer"></div>
-              </div>
-
-              {/* 3 - About Us */}
-              <div className="olm-menu-item olm-modern-menu-item olm-menu-item-about">
-                <div className="olm-menu-line"></div>
-                <Link to="/about">
-                  <span className="olm-menu-number">02.</span>
-                  <div className="olm-menu-arrow">
-                    <svg width="40" height="25" viewBox="0 0 40 25">
-                      <path
-                        className="olm-arrow-line"
-                        d="M2 25 L2 5 L25 5"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        fill="none"
-                      />
-                      <polygon
-                        className="olm-arrow-tip"
-                        points="25,1 37,5 25,9"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </div>
-                  <span className="olm-menu-text">About Us</span>
-                </Link>
-                <div className="olm-menu-item-revealer"></div>
-              </div>
-
-              {/* 4 - Contact Us */}
-              <div className="olm-menu-item olm-modern-menu-item olm-menu-item-contact">
-                <div className="olm-menu-line"></div>
-                <Link to="/contact-us">
-                  <span className="olm-menu-number">03.</span>
-                  <div className="olm-menu-arrow">
-                    <svg width="40" height="25" viewBox="0 0 40 25">
-                      <path
-                        className="olm-arrow-line"
-                        d="M2 25 L2 5 L25 5"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        fill="none"
-                      />
-                      <polygon
-                        className="olm-arrow-tip"
-                        points="25,1 37,5 25,9"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </div>
-                  <span className="olm-menu-text">Contact Us</span>
-                </Link>
-                <div className="olm-menu-item-revealer"></div>
-              </div>
-
-              {/* Mobile Secondary Menu - Only visible on mobile */}
-              <div className="olm-mobile-secondary-menu">
-                <div className="olm-mobile-cta">
-                  <GlassRainButton href="/contact-us">
-                    Start a Project
-                  </GlassRainButton>
-                </div>
-                <div className="olm-mobile-social-icons">
-                  <Link to="/" className="olm-mobile-social-icon">
-                    <i className="fab fa-instagram" />
-                  </Link>
-                  <Link to="/" className="olm-mobile-social-icon">
-                    <i className="fab fa-facebook-f" />
-                  </Link>
-                  <Link to="/" className="olm-mobile-social-icon">
-                    <i className="fab fa-youtube" />
-                  </Link>
-                  <Link to="/" className="olm-mobile-social-icon">
-                    <i className="fab fa-x-twitter" />
+            <span className="t-label olm-kicker">Menu</span>
+            <nav className="olm-wrapper" aria-label="Main">
+              {NAV.map((item, i) => (
+                <div key={item.to} className="olm-menu-item olm-modern-menu-item">
+                  <div className="olm-menu-line"></div>
+                  <Link to={item.to}>
+                    <span className="t-label olm-menu-number">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="olm-menu-text">{item.label}</span>
+                    <span className="olm-menu-arrow">{ARROW}</span>
                   </Link>
                 </div>
+              ))}
+            </nav>
+
+            <div className="olm-mobile-secondary-menu">
+              <div className="olm-mobile-cta">
+                <Link to="/contact-us#contact-form" className="t-label ed-btn">
+                  Start a project
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+              <div className="olm-mobile-social">
+                {SOCIAL.map((name) => (
+                  <a key={name} href="/" className="t-label olm-mobile-social-icon">
+                    {name}
+                  </a>
+                ))}
               </div>
             </div>
           </div>
         </div>
 
-        {/* Secondary menu */}
         <div className="olm-secondary-menu">
           <div
             className="olm-secondary-menu-bg"
-            style={{
-              backgroundImage: `url(${getImagePath("shared/clifftop-residence-background.webp")})`,
-              backgroundSize: "cover",
-              backgroundPosition: "right center",
-              backgroundRepeat: "no-repeat",
-            }}
+            style={{ backgroundImage: `url(${getImagePath("shared/clifftop-residence-background.webp")})` }}
           ></div>
           <div className="olm-menu-container">
-            {/* Contact Section */}
-            <div className="olm-contact-section">
-              <div className="olm-menu-item olm-secondary-menu-item">
-                <div
-                  className="olm-contact-btn"
-                  style={{ position: "relative", top: "100vh" }}
-                >
-                  <GlassRainButton href="/contact-us">
-                    Contact Us
-                  </GlassRainButton>
-                </div>
-                <div className="olm-menu-item-revealer"></div>
-              </div>
-
-              <div className="olm-menu-item olm-secondary-menu-item">
-                <div
-                  className="olm-email-btn"
-                  style={{ position: "relative", top: "100vh" }}
-                >
-                  <GlassRainButton href="mailto:admin@shambalahomes.com.au">
-                    Send Email
-                  </GlassRainButton>
-                </div>
-                <div className="olm-menu-item-revealer"></div>
+            <div className="olm-menu-item olm-secondary-menu-item">
+              <div className="olm-contact-btn">
+                <span className="t-label olm-muted">Start a project</span>
+                <p className="olm-pitch">Tell us about the block, the brief or the way you want to live.</p>
+                <Link to="/contact-us#contact-form" className="t-label ed-btn">
+                  Contact us
+                  <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
 
-            {/* Social media */}
+            <div className="olm-menu-item olm-secondary-menu-item">
+              <div className="olm-email-btn">
+                <span className="t-label olm-muted">Talk to us</span>
+                <a href="tel:0428809166" className="olm-contact-line">0428 809 166</a>
+                <a href="mailto:admin@shambalahomes.com.au" className="olm-contact-line olm-contact-line--small">
+                  admin@shambalahomes.com.au
+                </a>
+              </div>
+            </div>
+
             <div className="olm-menu-item olm-social-menu-item">
               <div className="olm-social-content">
+                <span className="t-label olm-muted">Follow</span>
                 <div className="olm-social-grid">
-                  <Link to="/" className="olm-social-card olm-instagram">
-                    <i className="fab fa-instagram" />
-                  </Link>
-                  <Link to="/" className="olm-social-card olm-facebook">
-                    <i className="fab fa-facebook-f" />
-                  </Link>
-                  <Link to="/" className="olm-social-card olm-youtube">
-                    <i className="fab fa-youtube" />
-                  </Link>
-                  <Link to="/" className="olm-social-card olm-x">
-                    <i className="fab fa-x-twitter" />
-                  </Link>
+                  {SOCIAL.map((name) => (
+                    <a key={name} href="/" className="olm-social-card">
+                      {name} <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
                 </div>
               </div>
-              <div className="olm-menu-item-revealer"></div>
             </div>
 
-            {/* Footer */}
             <div className="olm-menu-item olm-footer-menu-item">
-              <div className="olm-footer-content">
+              <div className="olm-footer-content t-label">
                 <div className="olm-footer-links">
-                  <Link to="/privacy-policy" className="olm-footer-link">
-                    Privacy
-                  </Link>
-                  <Link to="/terms-and-conditions" className="olm-footer-link">
-                    Terms
-                  </Link>
-                  <Link to="/cookies-policy" className="olm-footer-link">
-                    Cookies
-                  </Link>
+                  {LEGAL.map((item) => (
+                    <Link key={item.to} to={item.to} className="olm-footer-link">
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
-                <div className="olm-copyright">
-                  <p>© 2025 shambala. All rights reserved.</p>
-                </div>
+                <span className="olm-copyright">© {new Date().getFullYear()} Shambala Homes</span>
               </div>
-              <div className="olm-menu-item-revealer"></div>
             </div>
           </div>
         </div>

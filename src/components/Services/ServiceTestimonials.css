@@ -1,0 +1,73 @@
+.vox-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ed-line);
+}
+
+.vox-item {
+  padding: 2rem 0 2.25rem;
+  border-bottom: 1px solid var(--ed-line);
+}
+
+.vox-figure {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.vox-quote {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.vox-headline {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ed-fg);
+}
+
+.vox-text {
+  margin: 0;
+  max-width: 34rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-2);
+  line-height: var(--leading-body);
+  color: var(--ed-body);
+}
+
+.vox-cite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .vox-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .vox-item {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .vox-headline {
+    font-size: var(--fs-h2-sm);
+  }
+}
+
+@media (min-width: 992px) {
+  .vox-item {
+    padding: 3.5rem 0 4rem;
+  }
+
+  .vox-figure {
+    gap: 1.75rem;
+  }
+}

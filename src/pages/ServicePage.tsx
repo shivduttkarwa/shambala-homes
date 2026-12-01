@@ -1,69 +1,48 @@
-// ServicesPage.tsx
-import React, { useEffect, useRef } from "react";
-import "../components/Services/ServicePage.css";
-
-import ServicePageBase from "../components/Services/ServicePageBase";
-import NewServicesHero from "../components/Services/NewServicesHero";
-import ServiceTestimonials from "../components/Services/ServiceTestimonials";
-import TiltTextGsap from "../components/UI/TiltTextGsap";
-import { ProcessSection } from "../components/Services/ProcessSection";
-import { initGsapSwitchAnimations } from "../lib/gsapSwitchAnimations";
-
+import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
+import PageHero from "../components/UI/PageHero";
 import ModernServicesSlider from "../components/Home/ModernServicesSlider";
+import { ProcessSection } from "../components/Services/ProcessSection";
+import ServiceTestimonials from "../components/Services/ServiceTestimonials";
+
+const publicUrl = import.meta.env.BASE_URL;
 
 const ServicesPage: React.FC = () => {
-  const headingRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    return initGsapSwitchAnimations(headingRef.current || undefined);
-  }, []);
-
-  useEffect(() => {
-    // Handle scroll to hash after animations
-    const scrollToHash = () => {
-      const hash = window.location.hash;
-      if (hash) {
-        setTimeout(() => {
-          const element = document.querySelector(hash);
-          if (element) {
-            element.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        }, 1200);
-      }
-    };
-
-    scrollToHash();
+    const hash = window.location.hash;
+    if (!hash) return;
+    const id = window.setTimeout(() => {
+      document.querySelector(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 1200);
+    return () => window.clearTimeout(id);
   }, []);
 
   return (
-    <ServicePageBase>
-      <NewServicesHero />
-      {/* Content anchor for ScrollDownButton */}
-      <div
-        id="services-content"
-        className="ser-section-heading"
-        ref={headingRef}
+    <>
+      <PageHero
+        label="Services"
+        meta="New homes · Renovations"
+        title={["Create something", "timeless."]}
+        lede="We craft bespoke architectural solutions that blend human-centred design with sustainable innovation. From concept to completion, every detail is considered to create spaces that inspire and endure."
+        image={{
+          desktop: `${publicUrl}images/services/hero-background-desktop.webp`,
+          mobile: `${publicUrl}images/services/hero-background-mobile.webp`,
+          alt: "Shaded Queensland breezeway with spotted-gum screening and native planting",
+          caption: "Breezeway · Spotted gum",
+        }}
       >
-        <TiltTextGsap
-          tag="h2"
-          className="ser-serif"
-          startTrigger="top 85%"
-          endTrigger="bottom 0%"
-        >
-          Explore Our Services
-        </TiltTextGsap>
-        <p data-gsap="fade-up" data-gsap-delay="0.1">
-          Tailored residential and development services—from feasibility and
-          planning to interiors and aftercare—delivered by shambala&apos;s
-          integrated team.
-        </p>
-      </div>
-      {/* Add other sections here as needed */}
+        <Link to="/contact-us#contact-form" className="t-label ed-btn">
+          Start a project
+          <span aria-hidden="true">→</span>
+        </Link>
+        <a href="#process" className="t-label ed-link">
+          Our process ↓
+        </a>
+      </PageHero>
       <ModernServicesSlider />
       <ProcessSection />
       <ServiceTestimonials />
-      {/* <StepSlider /> */}
-    </ServicePageBase>
+    </>
   );
 };
 

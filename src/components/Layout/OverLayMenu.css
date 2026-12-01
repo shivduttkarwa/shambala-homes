@@ -1,74 +1,67 @@
-/* ==================== MENU CSS ==================== */
-:root {
-  --clr-bg: #e5e3dc;
-  --clr-overlay-bg: #141414;
-  --clr-link: #e5e3dc;
-}
-
-/* SVG Overlay Background - Gets animated with GSAP morphing */
 .olm-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 9999;
-  pointer-events: none;
-  visibility: visible;
   opacity: 0;
+  pointer-events: none;
 }
 
 .olm-overlay svg {
-  width: 100vw;
-  height: 100vh;
   position: absolute;
-  top: 0;
-  left: 0;
-  min-width: 100vw;
-  min-height: 100vh;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-/* SVG Path - Animated with GSAP attr morphing */
 .olm-overlay svg path {
-  fill: var(--clr-overlay-bg);
+  fill: var(--color-night);
 }
 
-/* Toggle Button Container - Fixed position button with morphing circles */
 #toggle-btn.olm-btn {
-  position: fixed;
-  top: 1rem;
-  right: 1.25rem;
-  width: 5rem;
-  height: 5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  z-index: 10001;
-  cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
   --olm-btn-x: 0rem;
   --olm-btn-y: 0rem;
   --olm-btn-scale: 1;
   --olm-btn-open-x: 0rem;
   --olm-btn-open-y: 0rem;
   --olm-btn-open-scale: 1;
+  position: fixed;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transform: translate(
       calc(var(--olm-btn-x) + var(--olm-btn-open-x)),
       calc(var(--olm-btn-y) + var(--olm-btn-open-y))
     )
     scale(calc(var(--olm-btn-scale) * var(--olm-btn-open-scale)));
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s var(--ease-out);
   will-change: transform;
+}
+
+#toggle-btn.olm-btn:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 2px;
+  border-radius: 50%;
 }
 
 .olm-btn-outline {
   position: absolute;
-  width: 5rem;
-  height: 5rem;
-  border: 1px solid #fff;
+  inset: 0;
+  border: 1px solid var(--color-paper);
+  transition: transform 0.6s var(--ease-out);
 }
 
 .olm-btn-outline-1 {
@@ -81,1292 +74,11 @@
 }
 
 @keyframes olm-morph {
-  0% {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  }
   50% {
     border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
   }
-  100% {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  }
 }
 
-#hamburger {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-#hamburger .line-1 {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(1.2rem, calc(2.2 * var(--vw)), 1.95rem);
-  height: 0.125rem;
-  transform: translate(-50%, -0.3125rem);
-  background: #fff;
-  transition: transform 0.25s;
-}
-
-#hamburger .line-2 {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(1.2rem, calc(2.2 * var(--vw)), 1.95rem);
-  height: 0.125rem;
-  transform: translate(-50%, 0.3125rem);
-  background: #fff;
-  transition: transform 0.25s;
-}
-
-/* Generic line class for GSAP animation */
-#hamburger .line {
-  background: #fff;
-  transform-origin: center center;
-  transition: transform 0.25s;
-}
-
-#hamburger.active .line-1 {
-  width: clamp(1.2rem, calc(2.2 * var(--vw)), 1.95rem);
-  transform: translate(-50%, 0) rotate(45deg);
-}
-
-#hamburger.active .line-2 {
-  width: clamp(1.2rem, calc(2.2 * var(--vw)), 1.95rem);
-  transform: translate(-50%, 0) rotate(-45deg);
-}
-
-/* Full Screen Menu Container - Animated by GSAP visibility */
-.olm-menu {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  margin-inline: clamp(1rem, calc(3 * var(--vw)), 2rem);
-  display: flex;
-  z-index: 10000;
-  visibility: hidden;
-}
-
-.olm-menu > div {
-  height: 100%;
-  display: flex;
-}
-
-.olm-primary-menu .olm-menu-item a {
-  position: relative;
-  top: 100vh;
-  line-height: 50%;
-  text-decoration: none;
-  color: var(--clr-link);
-}
-
-.olm-menu a span {
-  font-size: clamp(0.9rem, calc(1.4 * var(--vw)), 1.25rem);
-  margin-right: clamp(0.75rem, calc(2 * var(--vw)), 2rem);
-}
-
-.olm-menu-item {
-  position: relative;
-}
-
-.olm-menu-container {
-  width: 70%;
-  height: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.olm-primary-menu {
-  flex: 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin-left: clamp(-5rem, calc(-7 * var(--vw)), -3rem);
-  margin-top: clamp(-6.25rem, calc(-6 * var(--vw)), -3rem);
-}
-
-.olm-primary-menu .olm-menu-container .olm-wrapper {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-/* Modern Primary Menu Design */
-.olm-modern-menu-item {
-  position: relative;
-  padding: clamp(1.4rem, calc(2.8 * var(--vw)), 2.3rem) 0;
-  border-bottom: 1px solid rgba(229, 227, 220, 0.1);
-  display: inline-block;
-}
-
-.olm-modern-menu-item:last-child {
-  border-bottom: none;
-}
-
-/* Menu Line Above Each Item */
-.olm-menu-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 0.125rem;
-  background: rgba(229, 227, 220, 0.1);
-  overflow: hidden;
-  width: 100%;
-}
-
-.olm-menu-line::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 0;
-  transition: width 0.6s ease;
-}
-
-.olm-modern-menu-item a {
-  display: flex;
-  align-items: center;
-  font-family: var(--font-heading) !important;
-  font-synthesis: none;
-  font-size: clamp(2.8rem, calc(5 * var(--vw)), 5rem) !important;
-  font-weight: 400 !important;
-  text-transform: none !important;
-  text-decoration: none !important;
-  color: var(--clr-link) !important;
-  position: relative;
-  transition: color 0.3s ease;
-}
-
-.olm-menu-number {
-  font-size: clamp(0.9rem, calc(1.6 * var(--vw)), 1.5rem) !important;
-  font-weight: 400 !important;
-  margin-right: clamp(0.8rem, calc(2 * var(--vw)), 2rem);
-  transition: all 0.3s ease;
-  min-width: clamp(2.5rem, calc(4 * var(--vw)), 3.75rem);
-}
-
-/* Arrow */
-.olm-menu-arrow {
-  position: relative;
-  width: clamp(2.6rem, calc(4.5 * var(--vw)), 3.75rem);
-  height: clamp(1.6rem, calc(3 * var(--vw)), 2.5rem);
-  margin-right: clamp(0.8rem, calc(2 * var(--vw)), 2rem);
-  opacity: 0;
-  transform: translateX(-1.25rem) translateY(-0.5rem);
-  transition: all 0.6s ease;
-}
-
-.olm-arrow-line {
-  stroke-dasharray: 43;
-  stroke-dashoffset: 43;
-  transition: stroke-dashoffset 0.5s linear;
-}
-
-.olm-arrow-tip {
-  opacity: 0;
-  transform: scale(0);
-  transform-origin: 25px 5px;
-  transition: all 0.15s ease 0.45s;
-}
-
-.olm-menu-text {
-  font-size: clamp(2.2rem, calc(4 * var(--vw)), 4rem) !important;
-  font-weight: 400 !important;
-  letter-spacing: -0.02em;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-}
-
-/* Individual Menu Item Colors */
-.olm-menu-item-home .olm-menu-number {
-  color: #ff6b6b;
-}
-.olm-menu-item-home .olm-menu-arrow {
-  color: #ff6b6b;
-}
-.olm-menu-item-home:hover .olm-menu-line::before {
-  width: 100%;
-  background: #ff6b6b;
-  box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
-}
-
-.olm-menu-item-services .olm-menu-number {
-  color: #4ecdc4;
-}
-.olm-menu-item-services .olm-menu-arrow {
-  color: #4ecdc4;
-}
-.olm-menu-item-services:hover .olm-menu-line::before {
-  width: 100%;
-  background: #4ecdc4;
-  box-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
-}
-
-.olm-menu-item-about .olm-menu-number {
-  color: #ff9500;
-}
-
-.olm-menu-item-about .olm-menu-arrow {
-  color: #ff9500;
-}
-
-.olm-menu-item-about:hover .olm-menu-line::before {
-  width: 100%;
-  background: #ff9500;
-  box-shadow: 0 0 10px rgba(255, 149, 0, 0.5);
-}
-
-.olm-menu-item-contact .olm-menu-number {
-  color: #ff8b94;
-}
-.olm-menu-item-contact .olm-menu-arrow {
-  color: #ff8b94;
-}
-.olm-menu-item-contact:hover .olm-menu-line::before {
-  width: 100%;
-  background: #ff8b94;
-  box-shadow: 0 0 10px rgba(255, 139, 148, 0.5);
-}
-
-/* General Hover Effects */
-.olm-modern-menu-item:hover .olm-menu-number {
-  transform: translateX(10px);
-}
-.olm-modern-menu-item:hover .olm-menu-arrow {
-  opacity: 1;
-  transform: translateX(0) translateY(-8px);
-}
-.olm-modern-menu-item:hover .olm-menu-text {
-  color: #ffffff;
-  transform: translateX(10px);
-}
-
-/* Arrow Line Growing Animation on Hover */
-.olm-modern-menu-item:hover .olm-arrow-line {
-  stroke-dashoffset: 0;
-}
-.olm-modern-menu-item:hover .olm-arrow-tip {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Secondary Menu */
-.olm-secondary-menu {
-  position: relative;
-  flex: 2;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  flex-direction: column;
-  padding: 2rem 1.5rem 2rem clamp(2rem, calc(6 * var(--vw)), 5rem);
-  margin-right: 0;
-  background: rgba(20, 20, 20, 0.95);
-  border-left: 1px solid rgba(255, 94, 26, 0.2);
-  min-height: 100vh;
-  overflow: hidden;
-}
-
-.olm-secondary-menu-bg {
-  position: absolute;
-  top: 100vh;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 100%;
-  /* Background image now set via inline styles in component */
-  opacity: 0.15;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.olm-secondary-menu .olm-menu-container {
-  width: 100%;
-  max-width: 18.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.6rem, calc(3 * var(--vw)), 3rem);
-  height: 100%;
-  justify-content: center;
-}
-
-/* Contact Section */
-.olm-contact-section {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Glass Rain Button Container */
-.olm-secondary-menu-item {
-  width: 80%;
-  margin-bottom: 1rem;
-  display: flex;
-  justify-content: center;
-}
-
-.olm-contact-btn,
-.olm-email-btn {
-  position: relative;
-  top: 100vh;
-  width: 100%;
-  display: block;
-}
-
-/* Override GlassRainButton styles for menu */
-.olm-secondary-menu .glass-rain-btn {
-  width: 100%;
-  height: clamp(2.9rem, calc(4.5 * var(--vw)), 3.625rem);
-  font-size: clamp(0.82rem, calc(1.1 * var(--vw)), 0.9rem);
-  font-weight: 500;
-  letter-spacing: 0.0625rem;
-  border-radius: 0.5rem;
-  padding: clamp(0.7rem, calc(1.5 * var(--vw)), 0.9rem) clamp(1rem, calc(2.2 * var(--vw)), 1.5rem);
-  gap: clamp(0.35rem, var(--vw), 0.5rem);
-  border: 1px solid rgba(229, 227, 220, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  cursor: pointer;
-}
-
-.olm-menu .btn-rain-layer {
-  display: none;
-}
-
-.olm-secondary-menu .glass-rain-btn-label {
-  font-size: clamp(0.82rem, calc(1.1 * var(--vw)), 0.9rem);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.olm-secondary-menu .glass-rain-btn-icon {
-  width: clamp(1.6rem, calc(2.4 * var(--vw)), 1.75rem);
-  height: clamp(1.6rem, calc(2.4 * var(--vw)), 1.75rem);
-  font-size: clamp(0.82rem, calc(1.1 * var(--vw)), 0.9rem);
-  border-radius: 999px;
-  aspect-ratio: 1 / 1;
-  line-height: 1;
-  flex: 0 0 auto;
-}
-
-/* Social Media Section */
-.olm-social-menu-item {
-  width: 100%;
-  margin: clamp(1.2rem, calc(3 * var(--vw)), 2rem) 0;
-  position: relative;
-  color: var(--clr-link);
-}
-
-.olm-social-content {
-  width: 100%;
-  position: relative;
-  top: 100vh;
-}
-
-.olm-social-grid {
-  display: flex;
-  justify-content: center;
-  gap: clamp(0.6rem, calc(2 * var(--vw)), 1rem);
-  flex-wrap: wrap;
-}
-
-.olm-social-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: clamp(2.6rem, calc(5 * var(--vw)), 3.4rem);
-  height: clamp(2.6rem, calc(5 * var(--vw)), 3.4rem);
-  border-radius: 50%;
-  text-decoration: none;
-  font-size: clamp(1rem, calc(2.2 * var(--vw)), 1.4rem);
-  transition: all 0.3s ease;
-  color: #fff;
-  background: #26292b; /* LinkedIn color for all */
-  cursor: pointer;
-}
-
-.olm-social-card:hover {
-  transform: translateY(-3px) scale(1.1);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-}
-
-/* Footer Section */
-.olm-footer-menu-item {
-  width: 100%;
-  margin-top: 2rem;
-}
-
-.olm-footer-menu-item .olm-footer-content {
-  position: relative;
-  top: 100vh;
-}
-
-.olm-footer-content {
-  text-align: center;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(229, 227, 220, 0.1);
-}
-
-.olm-footer-links {
-  display: flex;
-  justify-content: center;
-  gap: clamp(1rem, calc(3 * var(--vw)), 2rem);
-  flex-wrap: wrap;
-  margin-bottom: clamp(1rem, calc(2.5 * var(--vw)), 1.5rem);
-}
-
-.olm-footer-link {
-  font-family: var(--font2);
-  font-size: clamp(0.85rem, calc(1.4 * var(--vw)), 1rem);
-  font-weight: 400;
-  color: rgba(229, 227, 220, 0.5);
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.0625rem;
-  transition: all 0.3s ease;
-  position: relative;
-  cursor: pointer;
-}
-
-.olm-footer-link::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--primary);
-  transition: width 0.3s ease;
-}
-
-.olm-footer-link:hover {
-  color: #ffffff;
-}
-
-.olm-footer-link:hover::after {
-  width: 100%;
-}
-
-.olm-copyright {
-  text-align: center;
-}
-
-.olm-copyright p {
-  font-family: var(--font2);
-  font-size: clamp(0.8rem, calc(1.3 * var(--vw)), 0.95rem);
-  font-weight: 300;
-  color: rgba(229, 227, 220, 0.3);
-  margin: 0;
-  letter-spacing: 0.03125rem;
-}
-
-/* Contact styles (if you use them later) */
-.olm-contact-title-link {
-  font-family: "Instrument Sans", sans-serif !important;
-  font-size: clamp(1.4rem, calc(2.4 * var(--vw)), 1.75rem) !important;
-  font-weight: 500 !important;
-  color: var(--clr-link) !important;
-  text-decoration: none !important;
-}
-
-.olm-contact-link {
-  font-family: "Instrument Sans", sans-serif !important;
-  font-size: clamp(1.1rem, calc(2 * var(--vw)), 1.5rem) !important;
-  font-weight: 400 !important;
-  color: var(--clr-link) !important;
-  text-decoration: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  line-height: 1.2 !important;
-}
-
-.olm-contact-label {
-  font-size: clamp(0.7rem, var(--vw), 0.75rem) !important;
-  font-weight: 300 !important;
-  color: rgba(229, 227, 220, 0.6) !important;
-  text-transform: uppercase !important;
-  letter-spacing: 1px !important;
-  margin-bottom: 4px !important;
-}
-
-/* Mobile Responsive Styles for Contact Info */
-@media screen and (max-width: 768px) {
-  .olm-contact-title-link {
-    font-size: 1.375rem !important;
-  }
-  .olm-contact-link {
-    font-size: 1.125rem !important;
-  }
-  .olm-social-link {
-    font-size: 1rem;
-  }
-  .olm-social-links {
-    gap: 1.5rem;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .olm-contact-title-link {
-    font-size: 1.25rem !important;
-  }
-  .olm-contact-link {
-    font-size: 1rem !important;
-  }
-  .olm-social-link {
-    font-size: 0.875rem;
-  }
-  .olm-social-links {
-    gap: 1.2rem;
-  }
-}
-
-@media screen and (max-width: 768px) {
-  .olm-menu {
-    margin-inline: 0;
-    background-image:
-      linear-gradient(rgba(16, 16, 16, 0.85), rgba(16, 16, 16, 0.85)),
-      url("/images/shared/clifftop-residence-background.webp");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-
-  .olm-modern-menu-item {
-    position: relative;
-    padding: 0.3rem 0;
-    border-bottom: none;
-  }
-
-  #toggle-btn.olm-btn {
-    width: 4.5rem;
-    height: 4.5rem;
-    top: 0.75rem;
-    right: 0.75rem;
-  }
-
-  .olm-btn-outline {
-    width: 4.5rem;
-    height: 4.5rem;
-  }
-
-  /* Hide secondary menu on mobile */
-  .olm-secondary-menu {
-    display: none !important;
-  }
-
-  .olm-primary-menu {
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 6rem 2rem 2.5rem 2rem;
-    margin: 0;
-    width: 100%;
-  }
-
-  .olm-primary-menu .olm-menu-container {
-    width: 100%;
-    height: 100%;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .olm-primary-menu .olm-menu-container .olm-wrapper {
-    width: 100%;
-    height: 100%;
-    justify-content: center;
-    align-items: center;
-    gap: 0.7rem;
-    margin-top: 0;
-    padding-bottom: 2.5rem;
-  }
-
-  .olm-menu .olm-primary-menu .olm-modern-menu-item a {
-    font-size: clamp(4.2rem, calc(14.2 * var(--vw)), 5.6rem);
-    line-height: 1.05;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .olm-menu .olm-primary-menu .olm-menu-text {
-    font-size: clamp(4.2rem, calc(14.2 * var(--vw)), 5.6rem);
-    line-height: 1.05;
-  }
-
-  .olm-menu .olm-primary-menu .olm-menu-number {
-    display: none;
-  }
-
-  /* Hide decorative elements on mobile */
-  .olm-menu-arrow,
-  .olm-menu-line {
-    display: none;
-  }
-
-  .olm-mobile-secondary-menu {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    margin-top: auto;
-    padding-top: 2.5rem;
-    flex: 1;
-    margin-bottom: 1.5rem;
-  }
-
-  .olm-mobile-cta {
-    width: 100%;
-    margin-top: clamp(2.5rem, calc(8 * var(--vw)), 4.5rem);
-  }
-
-  .olm-mobile-cta .glass-rain-btn {
-    width: 86.25%;
-    margin-left: 0;
-    justify-content: space-between;
-    height: clamp(3.48rem, calc(7.2 * var(--vw)), 4.32rem);
-    font-size: clamp(0.8rem, calc(2.6 * var(--vw)), 0.95rem);
-    border-radius: 0.75rem;
-  }
-
-  .olm-mobile-social-icons {
-    margin-top: 0.8rem;
-    padding-bottom: 1.2rem;
-    display: flex;
-    gap: 0.85rem;
-  }
-
-  .olm-mobile-social-icon {
-    width: 2.7rem;
-    height: 2.7rem;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    text-decoration: none;
-    font-size: 1.1rem;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  #toggle-btn.olm-btn {
-    width: 4rem;
-    height: 4rem;
-    top: 0.6rem;
-    right: 0.6rem;
-  }
-
-  .olm-btn-outline {
-    width: 4rem;
-    height: 4rem;
-  }
-
-  .olm-menu {
-    padding: 1.5rem 0.5rem;
-  }
-
-  .olm-primary-menu .olm-menu-container .olm-wrapper {
-    gap: 0.3rem;
-  }
-
-  .olm-menu .olm-primary-menu .olm-modern-menu-item a {
-    font-size: clamp(3.2rem, calc(14.2 * var(--vw)), 4.1rem);
-    line-height: 1.05;
-    text-align: center;
-  }
-
-  .olm-menu .olm-primary-menu .olm-menu-text {
-    font-size: clamp(3.2rem, calc(14.2 * var(--vw)), 4.1rem) !important;
-    line-height: 1.05 !important;
-  }
-
-  .olm-menu .olm-primary-menu .olm-menu-number {
-    font-size: clamp(0.7rem, calc(3 * var(--vw)), 0.9rem) !important;
-    margin-right: 0.7rem !important;
-  }
-
-  .olm-menu .olm-primary-menu a span {
-    font-size: clamp(0.7rem, calc(3 * var(--vw)), 0.9rem);
-    margin-right: 0.7rem;
-  }
-}
-
-@media screen and (max-width: 360px) {
-  #toggle-btn.olm-btn {
-    width: 3.6rem;
-    height: 3.6rem;
-    top: 0.5rem;
-    right: 0.5rem;
-  }
-
-  .olm-btn-outline {
-    width: 3.6rem;
-    height: 3.6rem;
-  }
-
-  .olm-primary-menu .olm-menu-container .olm-wrapper {
-    gap: 0.4rem;
-  }
-
-  .olm-menu .olm-primary-menu .olm-modern-menu-item a {
-    font-size: clamp(2.75rem, calc(14.2 * var(--vw)), 3.65rem);
-  }
-
-  .olm-menu .olm-primary-menu .olm-menu-text {
-    font-size: clamp(2.75rem, calc(14.2 * var(--vw)), 3.65rem);
-  }
-
-  .olm-menu .olm-primary-menu .olm-menu-number {
-    font-size: clamp(0.65rem, calc(3 * var(--vw)), 0.85rem);
-    margin-right: 0.6rem;
-  }
-
-  .olm-menu .olm-primary-menu a span {
-    font-size: clamp(0.65rem, calc(3 * var(--vw)), 0.85rem);
-    margin-right: 0.6rem;
-  }
-}
-
-/* Tablet Portrait / iPad Pro */
-@media screen and (min-width: 768px) and (max-width: 1366px) {
-  .olm-secondary-menu {
-    padding: 2rem 1.5rem 2rem clamp(2rem, calc(5 * var(--vw)), 2.5rem);
-    margin-right: clamp(2.5rem, calc(6 * var(--vw)), 3.75rem);
-    justify-content: center;
-    align-items: center;
-  }
-
-  .olm-secondary-menu .olm-menu-container {
-    max-width: 21rem;
-    height: auto;
-    justify-content: center;
-  }
-
-  .olm-secondary-menu .glass-rain-btn {
-    width: 100%;
-    height: clamp(3.24rem, calc(5.04 * var(--vw)), 3.96rem);
-    font-size: clamp(0.936rem, calc(1.32 * var(--vw)), 1.056rem);
-    padding: clamp(0.78rem, calc(1.44 * var(--vw)), 0.96rem) clamp(1.08rem, calc(2.4 * var(--vw)), 1.44rem);
-    gap: clamp(0.36rem, calc(0.96 * var(--vw)), 0.48rem);
-  }
-
-  .olm-secondary-menu .glass-rain-btn-label {
-    font-size: clamp(0.936rem, calc(1.32 * var(--vw)), 1.056rem);
-  }
-
-  .olm-secondary-menu .glass-rain-btn-icon {
-    width: clamp(1.74rem, calc(2.64 * var(--vw)), 1.98rem);
-    height: clamp(1.74rem, calc(2.64 * var(--vw)), 1.98rem);
-    font-size: clamp(0.936rem, calc(1.32 * var(--vw)), 1.056rem);
-  }
-
-  .olm-social-card {
-    width: clamp(3.12rem, calc(6 * var(--vw)), 4.08rem);
-    height: clamp(3.12rem, calc(6 * var(--vw)), 4.08rem);
-    font-size: clamp(1.2rem, calc(2.64 * var(--vw)), 1.68rem);
-  }
-}
-
-/* Desktop adjustments */
-@media screen and (min-width: 1025px) and (max-width: 1199px) {
-  .olm-secondary-menu {
-    padding: 2rem 1.5rem 2rem clamp(2.5rem, calc(4 * var(--vw)), 3rem);
-    margin-right: clamp(3rem, calc(6 * var(--vw)), 5rem);
-  }
-}
-
-@media screen and (min-width: 1024px) and (max-width: 1400px) {
-  .olm-primary-menu {
-    margin-left: clamp(-4rem, calc(-6 * var(--vw)), -2.5rem);
-    margin-top: clamp(-5rem, calc(-5 * var(--vw)), -2.5rem);
-  }
-
-  .olm-modern-menu-item {
-    padding: clamp(1.1rem, calc(2.2 * var(--vw)), 1.85rem) 0;
-  }
-
-  .olm-modern-menu-item a {
-    font-size: clamp(2.25rem, calc(4 * var(--vw)), 4rem) !important;
-  }
-
-  .olm-menu-number {
-    font-size: clamp(0.75rem, calc(1.3 * var(--vw)), 1.2rem) !important;
-    margin-right: clamp(0.65rem, calc(1.6 * var(--vw)), 1.6rem);
-    min-width: clamp(2rem, calc(3.2 * var(--vw)), 3rem);
-  }
-
-  .olm-menu-arrow {
-    width: clamp(2.1rem, calc(4 * var(--vw)), 3rem);
-    height: clamp(1.3rem, calc(2.6 * var(--vw)), 2rem);
-    margin-right: clamp(0.65rem, calc(1.6 * var(--vw)), 1.6rem);
-  }
-
-  .olm-menu-text {
-    font-size: clamp(1.8rem, calc(3.2 * var(--vw)), 3.4rem) !important;
-  }
-
-  .olm-secondary-menu {
-    padding: clamp(3rem, calc(6 * var(--vw)), 4.5rem) 1.2rem 1.6rem clamp(1.8rem, calc(5 * var(--vw)), 4rem);
-  }
-
-  .olm-secondary-menu .olm-menu-container {
-    max-width: 15rem;
-    gap: clamp(1.3rem, calc(2.6 * var(--vw)), 2.4rem);
-    justify-content: flex-start;
-  }
-
-  .olm-secondary-menu .glass-rain-btn {
-    height: clamp(2.6rem, calc(3.9 * var(--vw)), 3.1rem);
-    font-size: clamp(0.72rem, var(--vw), 0.82rem);
-    padding: clamp(0.6rem, calc(1.2 * var(--vw)), 0.8rem) clamp(0.85rem, calc(1.9 * var(--vw)), 1.25rem);
-    gap: clamp(0.3rem, calc(0.8 * var(--vw)), 0.45rem);
-  }
-
-  .olm-secondary-menu .glass-rain-btn-label {
-    font-size: clamp(0.72rem, var(--vw), 0.82rem);
-  }
-
-  .olm-secondary-menu .glass-rain-btn-icon {
-    width: clamp(1.4rem, calc(2 * var(--vw)), 1.6rem);
-    height: clamp(1.4rem, calc(2 * var(--vw)), 1.6rem);
-    font-size: clamp(0.72rem, var(--vw), 0.82rem);
-  }
-
-  .olm-social-card {
-    width: clamp(2.3rem, calc(4.4 * var(--vw)), 3rem);
-    height: clamp(2.3rem, calc(4.4 * var(--vw)), 3rem);
-    font-size: clamp(0.9rem, calc(1.9 * var(--vw)), 1.2rem);
-  }
-}
-
-@media screen and (min-width: 1536px) {
-  #toggle-btn.olm-btn {
-    width: 5.5rem;
-    height: 5.5rem;
-    top: 1rem;
-    right: 1.25rem;
-  }
-
-  .olm-btn-outline {
-    width: 5.5rem;
-    height: 5.5rem;
-  }
-
-  .olm-modern-menu-item a {
-    font-size: 5rem !important;
-  }
-
-  .olm-menu-text {
-    font-size: 4rem !important;
-  }
-
-  .olm-menu-number {
-    font-size: 1.5rem !important;
-  }
-
-  .olm-menu-arrow {
-    width: 3.75rem;
-    height: 2.5rem;
-  }
-
-  .olm-secondary-menu {
-    padding: 2rem 1.5rem 2rem 5rem;
-  }
-
-  .olm-secondary-menu .olm-menu-container {
-    max-width: 18.75rem;
-    gap: 3rem;
-  }
-
-  .olm-secondary-menu .glass-rain-btn {
-    height: 3.625rem;
-    font-size: 0.9rem;
-    padding: 0.9rem 1.5rem;
-    gap: 0.5rem;
-  }
-
-  .olm-secondary-menu .glass-rain-btn-label {
-    font-size: 0.9rem;
-  }
-
-  .olm-secondary-menu .glass-rain-btn-icon {
-    width: 1.75rem;
-    height: 1.75rem;
-    font-size: 0.9rem;
-  }
-
-  .olm-social-card {
-    width: 3.4rem;
-    height: 3.4rem;
-    font-size: 1.4rem;
-  }
-}
-
-/* ============================================
-   1600px and above - Primary & Secondary menu +15%
-   ============================================ */
-@media screen and (min-width: 1600px) {
-  /* Primary Menu */
-  .olm-modern-menu-item a {
-    font-size: 5.75rem !important;
-  }
-
-  .olm-menu-text {
-    font-size: 4.6rem !important;
-  }
-
-  .olm-menu-number {
-    font-size: 1.725rem !important;
-  }
-
-  .olm-menu-arrow {
-    width: 4.3125rem;
-    height: 2.875rem;
-  }
-
-  /* Secondary Menu */
-  .olm-secondary-menu {
-    padding: 2.3rem 1.725rem 2.3rem 5.75rem;
-  }
-
-  .olm-secondary-menu .olm-menu-container {
-    max-width: 21.5625rem;
-    gap: 3.45rem;
-  }
-
-  .olm-secondary-menu .glass-rain-btn {
-    height: 4.16875rem;
-    font-size: 1.035rem;
-    padding: 1.035rem 1.725rem;
-    gap: 0.575rem;
-  }
-
-  .olm-secondary-menu .glass-rain-btn-label {
-    font-size: 1.035rem;
-  }
-
-  .olm-secondary-menu .glass-rain-btn-icon {
-    width: 2.0125rem;
-    height: 2.0125rem;
-    font-size: 1.035rem;
-  }
-
-  .olm-social-card {
-    width: 3.91rem;
-    height: 3.91rem;
-    font-size: 1.61rem;
-  }
-}
-
-/* ============================================
-   iPad Pro Override - Secondary menu +20%
-   ============================================ */
-@media screen and (min-width: 1024px) and (max-width: 1366px) and (min-height: 1024px) {
-  .olm-secondary-menu {
-    justify-content: center;
-    align-items: center;
-  }
-
-  .olm-secondary-menu .olm-menu-container {
-    max-width: 21rem;
-    height: auto;
-    justify-content: center;
-  }
-
-  .olm-secondary-menu .glass-rain-btn {
-    width: 100%;
-    height: clamp(3.24rem, calc(5.04 * var(--vw)), 3.96rem);
-    font-size: clamp(0.936rem, calc(1.32 * var(--vw)), 1.056rem);
-    padding: clamp(0.78rem, calc(1.44 * var(--vw)), 0.96rem) clamp(1.08rem, calc(2.4 * var(--vw)), 1.44rem);
-    gap: clamp(0.36rem, calc(0.96 * var(--vw)), 0.48rem);
-  }
-
-  .olm-secondary-menu .glass-rain-btn-label {
-    font-size: clamp(0.936rem, calc(1.32 * var(--vw)), 1.056rem);
-  }
-
-  .olm-secondary-menu .glass-rain-btn-icon {
-    width: clamp(1.74rem, calc(2.64 * var(--vw)), 1.98rem);
-    height: clamp(1.74rem, calc(2.64 * var(--vw)), 1.98rem);
-    font-size: clamp(0.936rem, calc(1.32 * var(--vw)), 1.056rem);
-  }
-
-  .olm-social-card {
-    width: clamp(3.12rem, calc(6 * var(--vw)), 4.08rem);
-    height: clamp(3.12rem, calc(6 * var(--vw)), 4.08rem);
-    font-size: clamp(1.2rem, calc(2.64 * var(--vw)), 1.68rem);
-  }
-}
-
-/* Laptop and above - Increase hamburger line width and height by 30% */
-@media screen and (min-width: 1024px) {
-  #hamburger .line-1 {
-    width: clamp(1.4rem, calc(2.4 * var(--vw)), 1.95rem);
-    height: 0.125rem;
-    transform: translate(-50%, -0.375rem);
-    transition: transform 0.5s ease;
-  }
-
-  #hamburger .line-2 {
-    width: clamp(1.4rem, calc(2.4 * var(--vw)), 1.95rem);
-    height: 0.125rem;
-    transform: translate(-50%, 0.375rem);
-    transition: transform 0.5s ease;
-  }
-
-  #hamburger.active .line-1,
-  #hamburger.active .line-2 {
-    width: clamp(1.4rem, calc(2.4 * var(--vw)), 1.95rem);
-    transform: translate(-50%, 0) rotate(45deg);
-  }
-
-  #hamburger.active .line-2 {
-    transform: translate(-50%, 0) rotate(-45deg);
-  }
-}
-
-/* Mobile Secondary Menu - Only visible on mobile */
-.olm-mobile-secondary-menu {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .olm-primary-menu {
-    margin-top: 30px; /* Push all menu items up by 30px */
-  }
-
-  .olm-menu-item {
-    padding: 15px 0;
-    /* margin-top: -30px; */
-  }
-
-  /* Completely remove menu lines on mobile */
-  .olm-menu-line {
-    display: none !important;
-  }
-
-  .olm-mobile-secondary-menu {
-    display: block !important;
-    padding: 0rem 0 0rem 0;
-    text-align: center;
-    margin-top: 5px;
-  }
-
-  .olm-menu .olm-primary-menu .olm-menu-text {
-    font-size: clamp(3.2rem, calc(12 * var(--vw)), 4.2rem) !important;
-  }
-
-  .olm-menu .olm-primary-menu .olm-modern-menu-item a {
-    font-size: clamp(3.2rem, calc(12 * var(--vw)), 4.2rem) !important;
-  }
-
-  .olm-menu .olm-primary-menu .olm-menu-number {
-    font-size: clamp(0.8rem, calc(2.8 * var(--vw)), 1.1rem) !important;
-  }
-
-  .olm-mobile-social-icons {
-    display: flex;
-    justify-content: center;
-    gap: clamp(1rem, calc(4 * var(--vw)), 2rem);
-    row-gap: clamp(0.6rem, calc(2.5 * var(--vw)), 1rem);
-    flex-wrap: wrap;
-    max-width: 100%;
-    padding: 1rem;
-    padding-top: clamp(1.5rem, calc(5 * var(--vw)), 2.2rem);
-  }
-
-  .olm-mobile-social-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: clamp(2.6rem, calc(12 * var(--vw)), 3.6rem);
-    height: clamp(2.6rem, calc(12 * var(--vw)), 3.6rem);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e5e3dc;
-    text-decoration: none;
-    transition:
-      background 0.15s ease,
-      box-shadow 0.15s ease;
-    cursor: pointer;
-    pointer-events: auto;
-  }
-
-  /* Color-coded mobile menu icons with reduced glow and 3D effect */
-  .olm-mobile-home-icon {
-    background: rgba(255, 107, 107, 0.3);
-    border: 1px solid rgba(255, 107, 107, 0.4);
-    color: #ff6b6b;
-    box-shadow:
-      0 4px 16px rgba(255, 107, 107, 0.15),
-      inset 0 1px 0 rgba(255, 107, 107, 0.3),
-      0 0 5px rgba(255, 107, 107, 0.2),
-      0 0 10px rgba(255, 107, 107, 0.05);
-    animation: glow-mobile-home 2s ease-in-out infinite alternate;
-    transition: all 0.15s ease;
-  }
-
-  .olm-mobile-services-icon {
-    background: rgba(78, 205, 196, 0.3);
-    border: 1px solid rgba(78, 205, 196, 0.4);
-    color: #4ecdc4;
-    box-shadow:
-      0 4px 16px rgba(78, 205, 196, 0.15),
-      inset 0 1px 0 rgba(78, 205, 196, 0.3),
-      0 0 5px rgba(78, 205, 196, 0.2),
-      0 0 10px rgba(78, 205, 196, 0.05);
-    animation: glow-mobile-services 2s ease-in-out infinite alternate;
-    transition: all 0.15s ease;
-  }
-
-  .olm-mobile-about-icon {
-    background: rgba(255, 149, 0, 0.3);
-    border: 1px solid rgba(255, 149, 0, 0.4);
-    color: #ff9500;
-    box-shadow:
-      0 4px 16px rgba(255, 149, 0, 0.15),
-      inset 0 1px 0 rgba(255, 149, 0, 0.3),
-      0 0 5px rgba(255, 149, 0, 0.2),
-      0 0 10px rgba(255, 149, 0, 0.05);
-    animation: glow-mobile-about 2s ease-in-out infinite alternate;
-    transition: all 0.15s ease;
-  }
-
-  .olm-mobile-contact-icon {
-    background: rgba(255, 139, 148, 0.3);
-    border: 1px solid rgba(255, 139, 148, 0.4);
-    color: #ff8b94;
-    box-shadow:
-      0 4px 16px rgba(255, 139, 148, 0.15),
-      inset 0 1px 0 rgba(255, 139, 148, 0.3),
-      0 0 5px rgba(255, 139, 148, 0.2),
-      0 0 10px rgba(255, 139, 148, 0.05);
-    animation: glow-mobile-contact 2s ease-in-out infinite alternate;
-    transition: all 0.15s ease;
-  }
-
-  .olm-mobile-menu-number {
-    font-weight: bold;
-    font-size: clamp(0.95rem, calc(3.6 * var(--vw)), 1.2rem);
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-    transform: translateX(5px); /* Push right by 5px */
-  }
-
-  .olm-mobile-social-icon:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px) scale(1.05);
-    box-shadow:
-      0 6px 20px rgba(0, 0, 0, 0.2),
-      inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  }
-
-  .olm-mobile-social-icon:active {
-    transform: translateY(2px) scale(0.95);
-    box-shadow:
-      inset 0 2px 4px rgba(0, 0, 0, 0.2),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.15);
-  }
-
-  .olm-mobile-social-icon svg {
-    width: clamp(1rem, calc(3.5 * var(--vw)), 1.25rem);
-    height: clamp(1rem, calc(3.5 * var(--vw)), 1.25rem);
-    fill: currentColor;
-  }
-}
-
-/* Glowing animations for mobile menu circles with reduced intensity */
-@keyframes glow-mobile-home {
-  0% {
-    box-shadow:
-      0 0 5px rgba(255, 107, 107, 0.2),
-      0 0 10px rgba(255, 107, 107, 0.05);
-  }
-  100% {
-    box-shadow:
-      0 0 8px rgba(255, 107, 107, 0.25),
-      0 0 15px rgba(255, 107, 107, 0.1);
-  }
-}
-
-@keyframes glow-mobile-services {
-  0% {
-    box-shadow:
-      0 0 5px rgba(78, 205, 196, 0.2),
-      0 0 10px rgba(78, 205, 196, 0.05);
-  }
-  100% {
-    box-shadow:
-      0 0 8px rgba(78, 205, 196, 0.25),
-      0 0 15px rgba(78, 205, 196, 0.1);
-  }
-}
-
-@keyframes glow-mobile-about {
-  0% {
-    box-shadow:
-      0 0 5px rgba(255, 149, 0, 0.2),
-      0 0 10px rgba(255, 149, 0, 0.05);
-  }
-  100% {
-    box-shadow:
-      0 0 8px rgba(255, 149, 0, 0.25),
-      0 0 15px rgba(255, 149, 0, 0.1);
-  }
-}
-
-@keyframes glow-mobile-contact {
-  0% {
-    box-shadow:
-      0 0 5px rgba(255, 139, 148, 0.2),
-      0 0 10px rgba(255, 139, 148, 0.05);
-  }
-  100% {
-    box-shadow:
-      0 0 8px rgba(255, 139, 148, 0.25),
-      0 0 15px rgba(255, 139, 148, 0.1);
-  }
-}
-
-/* iPhone 15 and small screens - Reduce menu font sizes by 30% */
-@media screen and (max-width: 430px) {
-  .olm-menu .olm-primary-menu .olm-modern-menu-item a {
-    font-size: clamp(2.4rem, calc(11 * var(--vw)), 3.2rem) !important;
-  }
-
-  .olm-menu .olm-primary-menu .olm-menu-text {
-    font-size: clamp(2.4rem, calc(11 * var(--vw)), 3.2rem) !important;
-  }
-
-  .olm-menu .olm-primary-menu .olm-menu-number {
-    font-size: clamp(0.7rem, calc(3.2 * var(--vw)), 0.95rem) !important;
-  }
-
-  .olm-menu .olm-primary-menu a span {
-    font-size: clamp(0.7rem, calc(3.2 * var(--vw)), 0.95rem) !important;
-    margin-right: 0.6rem !important;
-  }
-
-  .olm-mobile-menu-number {
-    font-size: clamp(0.85rem, calc(3.2 * var(--vw)), 1.05rem) !important;
-  }
-}
 .olm-btn.is-open {
   --olm-btn-open-x: -0.35rem;
   --olm-btn-open-y: 0.35rem;
@@ -1374,10 +86,338 @@
 }
 
 .olm-btn.is-open .olm-btn-outline {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   transform: scale(1.04);
 }
 
-.olm-btn-outline {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+#hamburger {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+#hamburger .line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.75rem;
+  height: 0.125rem;
+  background: var(--color-paper);
+  transform-origin: center center;
+  transition: transform 0.4s var(--ease-out);
+}
+
+#hamburger .line-1 {
+  transform: translate(-50%, -0.35rem);
+}
+
+#hamburger .line-2 {
+  transform: translate(-50%, 0.35rem);
+}
+
+#hamburger.active .line-1 {
+  transform: translate(-50%, 0) rotate(45deg);
+}
+
+#hamburger.active .line-2 {
+  transform: translate(-50%, 0) rotate(-45deg);
+}
+
+/* Fixed inside the transformed header, so it needs viewport units rather than inset. */
+.olm-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 10000;
+  display: grid;
+  visibility: hidden;
+  color: var(--color-paper);
+}
+
+.olm-primary-menu {
+  display: flex;
+  overflow-y: auto;
+  padding: 6.5rem var(--gutter) var(--gutter);
+}
+
+.olm-primary-menu > .olm-menu-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: auto 0;
+}
+
+.olm-kicker,
+.olm-muted {
+  color: var(--color-paper-muted);
+}
+
+.olm-wrapper {
+  display: grid;
+  margin-top: 1.25rem;
+}
+
+.olm-modern-menu-item {
+  position: relative;
+  border-bottom: 1px solid var(--color-paper-line);
+}
+
+.olm-menu-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-paper-line);
+}
+
+.olm-primary-menu .olm-menu-item > a {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  color: var(--color-paper);
+}
+
+.olm-menu-number {
+  min-width: 2rem;
+  color: var(--color-paper-muted);
+}
+
+.olm-menu-text {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition:
+    transform 0.6s var(--ease-out),
+    color 0.3s ease;
+}
+
+.olm-menu-arrow {
+  display: none;
+  align-self: center;
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-0.75rem);
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s var(--ease-out);
+}
+
+.olm-menu-arrow svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.olm-mobile-secondary-menu {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.olm-mobile-cta {
+  --ed-fg: var(--color-paper);
+  --ed-btn-ink: var(--color-night);
+  --ed-hover: var(--color-sand);
+}
+
+.olm-mobile-social {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+}
+
+.olm-mobile-social-icon {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: var(--color-paper-muted);
+}
+
+.olm-secondary-menu {
+  display: none;
+}
+
+@media (hover: hover) {
+  .olm-modern-menu-item:hover .olm-menu-text {
+    color: var(--color-sand);
+    transform: translateX(0.5rem);
+  }
+
+  .olm-modern-menu-item:hover .olm-menu-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .olm-mobile-social-icon:hover,
+  .olm-social-card:hover,
+  .olm-contact-line:hover,
+  .olm-footer-link:hover {
+    color: var(--color-sand);
+  }
+}
+
+@media (min-width: 768px) {
+  #toggle-btn.olm-btn {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .olm-primary-menu {
+    padding-top: 8rem;
+  }
+
+  .olm-menu-arrow {
+    display: block;
+  }
+}
+
+@media (min-width: 992px) {
+  #toggle-btn.olm-btn {
+    top: 1rem;
+    right: 1.25rem;
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .olm-menu {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .olm-primary-menu .olm-menu-item > a {
+    padding: 1.1rem 0;
+  }
+
+  .olm-menu-text {
+    font-size: var(--fs-display);
+  }
+
+  .olm-mobile-secondary-menu {
+    display: none;
+  }
+
+  .olm-secondary-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 8rem var(--gutter) var(--gutter);
+    border-left: 1px solid var(--color-paper-line);
+    background: color-mix(in srgb, var(--color-night-raised) 70%, transparent);
+  }
+
+  .olm-secondary-menu-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-position: right center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+
+  .olm-secondary-menu > .olm-menu-container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  .olm-contact-btn,
+  .olm-email-btn,
+  .olm-social-content {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+  }
+
+  .olm-contact-btn {
+    --ed-fg: var(--color-paper);
+    --ed-btn-ink: var(--color-night);
+    --ed-hover: var(--color-sand);
+  }
+
+  .olm-pitch {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--fs-h4);
+    line-height: 1.15;
+  }
+
+  .olm-contact-line {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    font-family: var(--font-heading);
+    font-size: var(--fs-h4);
+    line-height: 1.1;
+    color: var(--color-paper);
+    transition: color 0.3s ease;
+  }
+
+  .olm-contact-line--small {
+    font-family: var(--font-body);
+    font-size: var(--fs-body-3);
+  }
+
+  .olm-social-grid {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+  }
+
+  .olm-social-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: var(--tap-size);
+    font-family: var(--font-body);
+    font-size: var(--fs-body-3);
+    color: var(--color-paper);
+    transition: color 0.3s ease;
+  }
+
+  .olm-footer-content {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-paper-line);
+    color: var(--color-paper-muted);
+  }
+
+  .olm-footer-links {
+    display: flex;
+    column-gap: 1.25rem;
+  }
+
+  .olm-footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    color: var(--color-paper-muted);
+    transition: color 0.3s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .olm-btn-outline-1 {
+    animation: none;
+  }
 }

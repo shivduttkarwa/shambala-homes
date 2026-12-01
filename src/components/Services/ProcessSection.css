@@ -1,376 +1,202 @@
-/* Process Section - Mobile First */
-.shambala-process-section {
-  padding: 6.25rem 0 0;
-  position: relative;
-  z-index: 10;
+.prc-index {
+  display: none;
 }
 
-.shambala-process-title {
-  font-weight: 400;
-  padding: 0 2.5rem;
-  margin: 0 auto 3.75rem;
-  font-family: var(--font-heading);
-  font-synthesis: none;
-
-  text-transform: none;
-  text-align: center;
-  word-spacing: 0.21em;
+.prc-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ed-line);
 }
 
-.ser-process-title {
-  font-size: var(--fs-h2);
-  letter-spacing: 0.04em;
-  line-height: 1.04;
-}
-
-@media (max-width: 768px) {
-  .ser-process-title {
-    font-size: var(--fs-h2);
-    line-height: 1.04;
-  }
-}
-
-@media (min-width: 769px) {
-  .ser-process-title {
-    font-size: var(--fs-h2);
-  }
-}
-
-.shambala-process-serif {
-  font-family: var(--font-heading);
-  font-synthesis: none;
-
-}
-
-/* Process Step - Mobile */
-.shambala-process-step {
+.prc-step {
   display: grid;
-  grid-template-columns: 1fr;
-  min-height: auto;
-  position: relative;
-  border-top: 0.0625rem solid #c4c4c4;
+  gap: 1.5rem;
+  padding: 2rem 0 2.5rem;
+  border-bottom: 1px solid var(--ed-line);
+  scroll-margin-top: 7rem;
 }
 
-.shambala-process-step:last-of-type {
-  border-bottom: 0.0625rem solid #c4c4c4;
-}
-
-.shambala-process-step.shambala-process-reverse {
-  direction: ltr;
-}
-
-.shambala-process-step-image-wrap {
+.prc-media {
   position: relative;
   overflow: hidden;
-  background: #e5e5e5;
-  min-height: 40vh;
-  border-right: none;
+  aspect-ratio: 4 / 3;
+  background: var(--color-night-raised);
 }
 
-.shambala-process-step-image-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
-}
-
-.shambala-process-step-picture,
-.shambala-process-step-image {
-  width: 100%;
-  height: 100%;
+.prc-media picture,
+.prc-media img {
   display: block;
-}
-
-.shambala-process-step-image {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-.shambala-process-step-content {
+.prc-text {
+  display: grid;
+  gap: 1rem;
+}
+
+.prc-kicker {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 3.125rem 1.5rem;
-  position: relative;
+  gap: 0.9rem;
+  color: var(--ed-muted);
 }
 
-/* Step-specific background accents */
-.shambala-process-step:nth-of-type(1) .shambala-process-step-content {
-  background: rgba(255, 230, 109, 0.2);
-}
-
-.shambala-process-step:nth-of-type(2) .shambala-process-step-content {
-  background: rgba(168, 230, 207, 0.22);
-}
-
-.shambala-process-step:nth-of-type(3) .shambala-process-step-content {
-  background: rgba(255, 218, 193, 0.22);
-}
-
-.shambala-process-step:nth-of-type(4) .shambala-process-step-content {
-  background: rgba(199, 206, 234, 0.22);
-}
-
-.shambala-process-step:nth-of-type(5) .shambala-process-step-content {
-  background: rgba(255, 139, 148, 0.2);
-}
-
-.shambala-process-step-number {
-  position: relative;
-  top: auto;
-  right: auto;
-  left: auto;
-  margin-bottom: 1.25rem;
-  font-size: 4.25rem;
-  color: #d5d5d5;
-  line-height: 1;
+.prc-name {
+  margin: 0;
   font-family: var(--font-heading);
-  font-synthesis: none;
-
-}
-
-.shambala-process-step:nth-of-type(1) .shambala-process-step-number {
-  color: rgba(181, 140, 16, 0.9);
-}
-
-.shambala-process-step:nth-of-type(2) .shambala-process-step-number {
-  color: rgba(26, 104, 86, 0.9);
-}
-
-.shambala-process-step:nth-of-type(3) .shambala-process-step-number {
-  color: rgba(156, 89, 40, 0.9);
-}
-
-.shambala-process-step:nth-of-type(4) .shambala-process-step-number {
-  color: rgba(67, 78, 125, 0.9);
-}
-
-.shambala-process-step:nth-of-type(5) .shambala-process-step-number {
-  color: rgba(145, 33, 51, 0.9);
-}
-
-.shambala-process-step-title {
   font-size: var(--fs-h3);
   font-weight: 400;
-  margin-bottom: 0.5rem;
-  line-height: 1.2;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--ed-fg);
+}
+
+.prc-cols {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.prc-desc {
+  margin: 0;
+  max-width: 34rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-2);
+  line-height: var(--leading-body);
+  color: var(--ed-body);
+}
+
+.prc-outcome {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ed-line);
+}
+
+.prc-outcome p {
+  margin: 0;
   font-family: var(--font-heading);
-  font-synthesis: none;
-
-  text-transform: none;
+  font-size: var(--fs-h4);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ed-fg);
 }
 
-.shambala-title-char {
-  display: inline-block;
-}
-
-.shambala-title-space {
-  display: inline-block;
-  width: 0.35em;
-}
-
-.shambala-process-step-subtitle {
-  font-size: 0.825rem;
-  text-transform: uppercase;
-  letter-spacing: 0.09375rem;
-  font-weight: 600;
-  color: #1a1a1a;
-  margin-bottom: 1.75rem;
-}
-
-.shambala-process-step-desc {
-  font-size: 1.125rem;
-  color: #444;
-  line-height: 1.75;
-  margin-bottom: 2rem;
-  max-width: 32.5rem;
-}
-
-.shambala-process-outcome-box {
-  background: #f5f5f5;
-  border-radius: 0.375rem;
-  padding: 1.25rem 1.5rem;
-  max-width: 32.5rem;
-  border-left: 0.1875rem solid #e0e0e0;
-}
-
-.shambala-process-outcome-label {
-  font-size: 0.825rem;
-  text-transform: uppercase;
-  letter-spacing: 0.09375rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: #1a1a1a;
-}
-
-.shambala-process-outcome-text {
-  font-size: 1.05rem;
-  color: #555;
-  line-height: 1.65;
-}
-
-/* ============================================
-   Small phones (≥ 480px)
-   ============================================ */
-@media (min-width: 480px) {
-  .shambala-process-step-content {
-    padding: 3.5rem 2rem;
-  }
-
-  .shambala-process-step-number {
-    font-size: 4.75rem;
-  }
-}
-
-/* ============================================
-   Phones / small tablets (≥ 640px)
-   ============================================ */
-@media (min-width: 640px) {
-  .shambala-process-step-image-wrap {
-    min-height: 45vh;
-  }
-
-  .shambala-process-step-content {
-    padding: 4rem 2.5rem;
-  }
-}
-
-/* ============================================
-   Tablets (≥ 768px)
-   ============================================ */
 @media (min-width: 768px) {
-  .shambala-process-title {
-    margin-bottom: 4rem;
+  .prc-name {
+    font-size: var(--fs-h2-sm);
   }
 
-  .shambala-process-step-content {
-    padding: 4.5rem 3rem;
+  .prc-media {
+    aspect-ratio: 16 / 10;
   }
 
-  .shambala-process-step-desc {
-    font-size: 1.0625rem;
+  .prc-cols {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: var(--gutter);
+  }
+
+  .prc-outcome {
+    padding-top: 0;
+    padding-left: 1.25rem;
+    border-top: 0;
+    border-left: 1px solid var(--ed-line);
   }
 }
 
-/* ============================================
-   Small laptops (≥ 1124px)
-   ============================================ */
-@media (min-width: 1124px) {
-  .shambala-process-step {
-    grid-template-columns: 1fr 1fr;
-    min-height: 70vh;
+@media (min-width: 992px) {
+  .prc-body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
   }
 
-  .shambala-process-step.shambala-process-reverse {
-    direction: rtl;
+  .prc-index {
+    position: sticky;
+    top: 8rem;
+    display: block;
+    grid-column: 1 / 5;
+    padding-left: 1.5rem;
   }
 
-  .shambala-process-step.shambala-process-reverse > * {
-    direction: ltr;
+  .prc-index ol {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .shambala-process-step-image-wrap {
-    min-height: 70vh;
-    border-right: 0.0625rem solid #c4c4c4;
-  }
-
-  .shambala-process-step.shambala-process-reverse
-    .shambala-process-step-image-wrap {
-    border-right: none;
-    border-left: 0.0625rem solid #c4c4c4;
-  }
-
-  .shambala-process-step-content {
-    padding: 7.5rem 5rem 3.75rem;
-  }
-
-  .shambala-process-step-number {
+  .prc-meter {
     position: absolute;
-    top: 2.5rem;
-    right: 5rem;
-    margin-bottom: 0;
-    font-size: 5.4rem;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: var(--ed-line);
   }
 
-  .shambala-process-step.shambala-process-reverse .shambala-process-step-number {
-    right: auto;
-    left: 5rem;
-    top: 1.25rem;
-  }
-}
-
-/* Reduce overall scale for 1124px - 1535px */
-@media (min-width: 1124px) and (max-width: 1535px) {
-  .shambala-process-step-content {
-    padding: 6rem 4rem 3rem;
+  .prc-meter > span {
+    position: absolute;
+    inset: 0;
+    background: var(--ed-fg);
+    transform-origin: top center;
+    transition: transform 0.6s var(--ease-out);
   }
 
-  .shambala-process-step-number {
-    top: 2rem;
-    right: 4rem;
-    font-size: 4.3rem;
+  .prc-index-link {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    min-height: var(--tap-size);
+    padding: 0.35rem 0;
+    color: var(--ed-muted);
+    transition: color 0.4s ease;
   }
 
-  .shambala-process-step.shambala-process-reverse .shambala-process-step-number {
-    left: 4rem;
-    top: 1rem;
+  .prc-index-link.is-active {
+    color: var(--ed-fg);
   }
 
-  .shambala-process-step-title {
-    font-size: var(--fs-h3);
+  .prc-index-link:focus-visible {
+    outline: 1px solid var(--ed-fg);
+    outline-offset: 4px;
   }
 
-  .shambala-process-step-subtitle {
-    font-size: 0.66rem;
-    letter-spacing: 0.075rem;
+  .prc-index-name {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h4);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
   }
 
-  .shambala-process-step-desc {
-    font-size: 0.9rem;
+  .prc-steps {
+    grid-column: 5 / 13;
+    border-top: 0;
   }
 
-  .shambala-process-outcome-box {
-    padding: 1rem 1.2rem;
+  .prc-step {
+    gap: 2rem;
+    padding: 3.5rem 0 4rem;
   }
 
-  .shambala-process-outcome-label {
-    font-size: 0.66rem;
-    letter-spacing: 0.075rem;
-  }
-
-  .shambala-process-outcome-text {
-    font-size: 0.84rem;
-  }
-}
-
-/* ============================================
-   Desktops (≥ 1280px)
-   ============================================ */
-@media (min-width: 1280px) {
-  .shambala-process-step-content {
-    padding: 7.5rem 5.5rem 4rem;
-  }
-
-  .shambala-process-step-title {
-    font-size: var(--fs-h3);
+  .prc-step:first-child {
+    padding-top: 0;
   }
 }
 
-/* ============================================
-   Large desktops / 2K (≥ 1536px)
-   ============================================ */
-@media (min-width: 1536px) {
-  .shambala-process-section {
-    padding-top: 7rem;
+@media (hover: hover) and (min-width: 992px) {
+  .prc-index-link:hover {
+    color: var(--ed-fg);
   }
+}
 
-  .shambala-process-step-content {
-    padding: 8rem 6rem 4.5rem;
-  }
-
-  .shambala-process-step-number {
-    font-size: 5.9rem;
+@media (prefers-reduced-motion: reduce) {
+  .prc-meter > span,
+  .prc-index-link {
+    transition: none;
   }
 }
