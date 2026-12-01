@@ -12,11 +12,6 @@
   --cream: #faf8f3;
 }
 
-html,
-body {
-  overflow-x: hidden !important;
-}
-
 /* Remove cursor/caret from all titles and headings */
 h1,
 h2,
@@ -82,7 +77,9 @@ body {
   margin: 0;
   color: var(--text);
   font-family: "Nunito", sans-serif;
-  overflow-x: visible !important;
+  /* clip, not hidden: overflow on html/body turns them into scrollers and breaks position: sticky */
+  overflow-x: hidden !important;
+  overflow-x: clip !important;
   overflow-y: visible !important;
 }
 

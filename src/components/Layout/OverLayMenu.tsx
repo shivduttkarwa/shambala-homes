@@ -11,199 +11,209 @@ const getImagePath = (imageName: string) => {
     : `${publicUrl}/images/${imageName}`;
 };
 
+const HIDDEN_PATH = "M0 2S175 1 500 1s500 1 500 1V0H0Z";
+const CURVED_PATH = "M0 700S100 100 500 100s400 600 1000 700V0H0Z";
+const FULL_PATH = "M0 1000S100 1000 500 1000s500 1000 1000 1000V0H0Z";
+
+const PRIMARY_LINKS = ".olm-primary-menu .olm-menu-item>a";
+const SECONDARY_BG = ".olm-secondary-menu-bg";
+const SECONDARY_ITEMS = [
+  ".olm-contact-btn",
+  ".olm-email-btn",
+  ".olm-menu-item .olm-social-content",
+  ".olm-menu-item .olm-footer-content",
+];
+const MENU_ITEMS = ".olm-primary-menu .olm-modern-menu-item";
+const MENU_LINES = ".olm-primary-menu .olm-menu-line";
+const LINE_COLOR = "rgba(229, 227, 220, 0.1)";
+const LINE_COLOR_HIDDEN = "rgba(229, 227, 220, 0)";
+const MOBILE_CTA = ".olm-mobile-cta";
+const MOBILE_SOCIAL = ".olm-mobile-social-icon";
+const SCROLL_KEYS = new Set([
+  "ArrowUp",
+  "ArrowDown",
+  "PageUp",
+  "PageDown",
+  "Home",
+  "End",
+  " ",
+]);
+
 const OverlayMenu: React.FC = () => {
   useEffect(() => {
-    const tl = gsap.timeline({ paused: true });
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const closeSpeed = isMobile ? 2.6 : 1.8;
-
-    const path = document.querySelector(
-      ".olm-overlay svg path",
-    ) as SVGPathElement | null;
-
-    // Initial menu state - hidden by default
-    gsap.set(".olm-menu", { visibility: "hidden" });
-    gsap.set(".olm-overlay", { opacity: 0 });
-    // Set initial state for mobile CTA and social icons
-    gsap.set(".olm-mobile-cta", {
-      opacity: 0,
-      y: 24,
-      scale: 0.95,
-    });
-    gsap.set(".olm-mobile-social-icon", {
-      opacity: 0,
-      y: 20,
-      scale: 0.9,
-    });
-
-    // Secondary menu items: fade in/out together with bg (no slide)
-    gsap.set(
-      [
-        ".olm-contact-btn",
-        ".olm-email-btn",
-        ".olm-menu-item .olm-social-content",
-        ".olm-menu-item .olm-footer-content",
-      ],
-      { autoAlpha: 0, top: 0 },
-    );
-
-    const revealMenuItems = () => {
-      if (!path) return;
-
-      // Optimized paths for full screen coverage with pronounced curve
-      const start = "M0 700S100 100 500 100s400 600 1000 700V0H0Z";
-      const end = "M0 1000S100 1000 500 1000s500 1000 1000 1000V0H0Z";
-
-      // Keep toggle button static (no GSAP on hamburger/logo)
-
-      tl.to(
-        ".olm-overlay",
-        {
-          duration: 0.25,
-          opacity: 1,
-          ease: "power1.out",
-        },
-        0,
-      );
-
-      tl.to(
-        path,
-        {
-          duration: 0.4,
-          attr: { d: start },
-          ease: "power2.out",
-        },
-        "<",
-      ).to(
-        path,
-        {
-          duration: 0.4,
-          attr: { d: end },
-          ease: "power2.inOut",
-        },
-        ">",
-      );
-
-      // Menu appears AFTER background completes
-      tl.to(
-        ".olm-menu",
-        {
-          duration: 0.4,
-          visibility: "visible",
-        },
-        "-=0.32",
-      );
-
-      // Primary menu items
-      tl.to(
-        ".olm-primary-menu .olm-menu-item>a",
-        {
-          duration: 0.32,
-          top: 0,
-          ease: "power3.in",
-          stagger: {
-            amount: 0.24,
-          },
-        },
-        "-=0.48",
-      );
-      // Mobile CTA + social icons - animate after primary menu
-      tl.to(
-        ".olm-mobile-cta",
-        {
-          duration: 0.45,
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          ease: "power3.out",
-        },
-        "+=0.1",
-      )
-        .to(
-          ".olm-mobile-social-icon",
-          {
-            duration: 0.5,
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            ease: "power3.out",
-            stagger: {
-              amount: 0.3,
-              from: "center",
-            },
-          },
-          "-=0.05", // Start shortly after CTA
-        )
-        // Secondary menu background image (comes in earlier)
-        .to(
-          ".olm-secondary-menu-bg",
-          {
-            duration: 0.24,
-            top: 0,
-            ease: "power7.in",
-          },
-          "-=0.92",
-        )
-        // Secondary items fade in together (no slide, no stagger)
-        .to(
-          [
-            ".olm-contact-btn",
-            ".olm-email-btn",
-            ".olm-menu-item .olm-social-content",
-            ".olm-menu-item .olm-footer-content",
-          ],
-          {
-            duration: 0.28,
-            autoAlpha: 1,
-            ease: "power2.out",
-          },
-          "-=0.7",
-        )
-        .reverse(); // start in reversed (closed) state
-    };
-
-    // Build timeline
-    revealMenuItems();
-
+    const overlay = document.querySelector<HTMLElement>(".olm-overlay");
+    const path = document.querySelector<SVGPathElement>(".olm-overlay svg path");
+    const menu = document.querySelector<HTMLElement>(".olm-menu");
     const hamburger = document.getElementById("hamburger");
     const toggleBtn = document.getElementById("toggle-btn");
+    const header = toggleBtn?.closest("header");
+    if (!overlay || !path || !menu) return;
+
+    gsap.set(overlay, { opacity: 0 });
+    gsap.set(path, { attr: { d: HIDDEN_PATH } });
+    gsap.set(menu, { autoAlpha: 0 });
+    gsap.set(PRIMARY_LINKS, { top: 0, y: 70, autoAlpha: 0 });
+    gsap.set(MENU_ITEMS, { borderBottomColor: LINE_COLOR_HIDDEN });
+    gsap.set(MENU_LINES, { scaleX: 0, transformOrigin: "left center", autoAlpha: 0 });
+    gsap.set(SECONDARY_BG, { top: 0, opacity: 0, scale: 1.08 });
+    gsap.set(SECONDARY_ITEMS, { top: 0, y: 24, autoAlpha: 0 });
+    gsap.set(MOBILE_CTA, { y: 24, autoAlpha: 0 });
+    gsap.set(MOBILE_SOCIAL, { y: 16, autoAlpha: 0 });
+
+    let current: gsap.core.Timeline | null = null;
+    let isOpen = false;
+    let lockedScroll = 0;
+
+    const playOpen = () => {
+      current?.kill();
+      current = gsap
+        .timeline()
+        .set(overlay, { opacity: 1 })
+        .to(path, { attr: { d: CURVED_PATH }, duration: 0.5, ease: "power2.in" })
+        .to(path, { attr: { d: FULL_PATH }, duration: 0.6, ease: "power3.out" })
+        .to(menu, { autoAlpha: 1, duration: 0.45, ease: "power1.out" }, 0.85)
+        .to(
+          PRIMARY_LINKS,
+          { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", stagger: 0.08 },
+          0.85,
+        )
+        .to(
+          MENU_LINES,
+          { scaleX: 1, autoAlpha: 1, duration: 1, ease: "power3.out", stagger: 0.08 },
+          0.85,
+        )
+        .to(
+          MENU_ITEMS,
+          { borderBottomColor: LINE_COLOR, duration: 0.8, ease: "power1.out", stagger: 0.08 },
+          0.95,
+        )
+        .to(
+          SECONDARY_BG,
+          { opacity: 0.15, scale: 1, duration: 1.2, ease: "power2.out" },
+          0.85,
+        )
+        .to(
+          SECONDARY_ITEMS,
+          { y: 0, autoAlpha: 1, duration: 0.7, ease: "power3.out", stagger: 0.08 },
+          1.05,
+        )
+        .to(
+          MOBILE_CTA,
+          { y: 0, autoAlpha: 1, duration: 0.7, ease: "power3.out" },
+          1.1,
+        )
+        .to(
+          MOBILE_SOCIAL,
+          { y: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out", stagger: 0.06 },
+          1.2,
+        );
+    };
+
+    const playClose = () => {
+      current?.kill();
+      current = gsap
+        .timeline()
+        .to(
+          MOBILE_SOCIAL,
+          {
+            y: 12,
+            autoAlpha: 0,
+            duration: 0.25,
+            ease: "power2.in",
+            stagger: { each: 0.03, from: "end" },
+          },
+          0,
+        )
+        .to(MOBILE_CTA, { y: 16, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, 0)
+        .to(
+          SECONDARY_ITEMS,
+          { y: -16, autoAlpha: 0, duration: 0.3, ease: "power2.in", stagger: 0.04 },
+          0,
+        )
+        .to(SECONDARY_BG, { opacity: 0, duration: 0.35, ease: "power1.in" }, 0)
+        .to(
+          PRIMARY_LINKS,
+          {
+            y: -50,
+            autoAlpha: 0,
+            duration: 0.35,
+            ease: "power2.in",
+            stagger: { each: 0.04, from: "end" },
+          },
+          0,
+        )
+        .to(MENU_LINES, { autoAlpha: 0, duration: 0.3, ease: "power1.in" }, 0)
+        .to(
+          MENU_ITEMS,
+          { borderBottomColor: LINE_COLOR_HIDDEN, duration: 0.3, ease: "power1.in" },
+          0,
+        )
+        .to(menu, { autoAlpha: 0, duration: 0.25, ease: "power1.inOut" }, 0.25)
+        .to(path, { attr: { d: CURVED_PATH }, duration: 0.4, ease: "power2.in" }, 0.45)
+        .to(path, { attr: { d: HIDDEN_PATH }, duration: 0.4, ease: "power2.out" })
+        .set(overlay, { opacity: 0 });
+    };
+
+    const setMenuOpen = (open: boolean) => {
+      if (open === isOpen) return;
+      isOpen = open;
+      lockedScroll = window.scrollY;
+      hamburger?.classList.toggle("active", open);
+      toggleBtn?.classList.toggle("is-open", open);
+      document.body.classList.toggle("menu-open", open);
+      if (open) {
+        // The fixed overlay lives inside the transformed header, so a half-hidden header would offset it.
+        if (header) {
+          gsap.to(header, { y: 0, duration: 0.35, ease: "power3.out", overwrite: "auto" });
+        }
+        playOpen();
+      } else {
+        playClose();
+      }
+    };
+
+    // Block scrolling by input instead of hiding overflow, so the scrollbar never disappears and shifts the layout.
+    const preventScroll = (e: Event) => {
+      if (isOpen) e.preventDefault();
+    };
+    const preventScrollKeys = (e: KeyboardEvent) => {
+      if (!isOpen || !SCROLL_KEYS.has(e.key)) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, button, [contenteditable]")) return;
+      e.preventDefault();
+    };
+    const holdScroll = () => {
+      if (isOpen && window.scrollY !== lockedScroll) {
+        window.scrollTo(0, lockedScroll);
+      }
+    };
+
+    window.addEventListener("wheel", preventScroll, { passive: false });
+    window.addEventListener("touchmove", preventScroll, { passive: false });
+    window.addEventListener("keydown", preventScrollKeys);
+    window.addEventListener("scroll", holdScroll);
 
     const handleToggle = (e: Event) => {
       e.preventDefault();
-      if (!hamburger) return;
-
-      hamburger.classList.toggle("active");
-      toggleBtn?.classList.toggle("is-open");
-      const isReversed = !tl.reversed();
-      tl.timeScale(isReversed ? closeSpeed : 1);
-      tl.reversed(isReversed);
-
-      if (isReversed) {
-        // Menu closing
-        document.body.style.overflow = "";
-        document.body.classList.remove("menu-open");
-      } else {
-        // Menu opening
-        document.body.style.overflow = "hidden";
-        document.body.classList.add("menu-open");
-      }
+      setMenuOpen(!isOpen);
     };
 
     toggleBtn?.addEventListener("pointerup", handleToggle);
 
-    // Menu link click behaviour (close menu for React Router Links)
     const menuLinks = [
       ...document.querySelectorAll<HTMLAnchorElement>(".olm-menu-item a"),
-      ...document.querySelectorAll<HTMLAnchorElement>(
-        ".olm-mobile-social-icon",
-      ),
+      ...document.querySelectorAll<HTMLAnchorElement>(".olm-mobile-cta a"),
+      ...document.querySelectorAll<HTMLAnchorElement>(MOBILE_SOCIAL),
     ];
 
     const handleMenuLinkClick = (e: Event) => {
       const link = e.currentTarget as HTMLAnchorElement;
       const href = link.getAttribute("href") || "";
 
-      // Only handle hash links and external links, let React Router handle the rest
+      if (href.startsWith("mailto:") || href.startsWith("http")) return;
+
+      setMenuOpen(false);
+
       if (href.startsWith("#")) {
         e.preventDefault();
         const targetSection = document.querySelector(
@@ -225,19 +235,6 @@ const OverlayMenu: React.FC = () => {
             targetSection.scrollIntoView({ behavior: "smooth" });
           }
         }
-      } else if (href.startsWith("mailto:") || href.startsWith("http")) {
-        // Allow external links and email to work normally
-        return;
-      }
-
-      // Close menu for all internal navigation
-      if (hamburger && hamburger.classList.contains("active")) {
-        hamburger.classList.remove("active");
-        toggleBtn?.classList.remove("is-open");
-        tl.timeScale(closeSpeed);
-        tl.reverse();
-        document.body.style.overflow = "";
-        document.body.classList.remove("menu-open");
       }
     };
 
@@ -245,29 +242,31 @@ const OverlayMenu: React.FC = () => {
       link.addEventListener("click", handleMenuLinkClick),
     );
 
-    // Cleanup
     return () => {
-      // Kill any running GSAP animations to prevent DOM conflicts
-      tl.kill();
+      current?.kill();
       gsap.killTweensOf([
-        ".olm-overlay",
+        overlay,
         path,
-        ".olm-menu",
-        ".olm-primary-menu .olm-menu-item>a",
-        ".olm-secondary-menu-bg",
-        ".olm-contact-btn",
-        ".olm-email-btn",
-        ".olm-menu-item .olm-social-content",
-        ".olm-menu-item .olm-footer-content",
-        ".olm-mobile-social-icon",
+        menu,
+        PRIMARY_LINKS,
+        MENU_ITEMS,
+        MENU_LINES,
+        SECONDARY_BG,
+        ...SECONDARY_ITEMS,
+        MOBILE_CTA,
+        MOBILE_SOCIAL,
       ]);
 
       toggleBtn?.removeEventListener("pointerup", handleToggle);
+      window.removeEventListener("wheel", preventScroll);
+      window.removeEventListener("touchmove", preventScroll);
+      window.removeEventListener("keydown", preventScrollKeys);
+      window.removeEventListener("scroll", holdScroll);
+      hamburger?.classList.remove("active");
       toggleBtn?.classList.remove("is-open");
       menuLinks.forEach((link) =>
         link.removeEventListener("click", handleMenuLinkClick),
       );
-      document.body.style.overflow = "";
       document.body.classList.remove("menu-open");
     };
   }, []);

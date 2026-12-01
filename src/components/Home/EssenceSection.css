@@ -10,7 +10,10 @@
   padding: 0;
   background: transparent;
   position: relative;
+  display: flow-root;
   overflow: hidden;
+  /* clip (unlike hidden) keeps the video section's position: sticky working */
+  overflow: clip;
   color: #1a1a1a;
 }
 

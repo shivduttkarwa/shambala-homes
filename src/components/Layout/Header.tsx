@@ -14,6 +14,8 @@ const Header: React.FC = () => {
     let lastScrollY = window.scrollY;
 
     const handleScroll = () => {
+      // The overlay menu is fixed inside this header, so moving the header would drag the open menu with it.
+      if (document.body.classList.contains("menu-open")) return;
       const currentScrollY = window.scrollY;
       const isScrollingUp = currentScrollY < lastScrollY;
       const isScrollingDown = currentScrollY > lastScrollY;

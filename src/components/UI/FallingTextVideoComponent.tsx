@@ -5,6 +5,8 @@ import "./FallingTextVideoComponent.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const FRAME_RADIUS = 20;
+
 interface FallingTextVideoComponentProps {
   leftText?: string;
   rightText?: string;
@@ -18,17 +20,20 @@ const FallingTextVideoComponent: React.FC<FallingTextVideoComponentProps> = ({
 }) => {
   const wrapperRef = useRef<HTMLElement>(null);
   const videoContainerRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const textContainerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const textLeftRef = useRef<HTMLDivElement>(null);
   const textRightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (
-      !wrapperRef.current ||
-      !videoContainerRef.current ||
-      !textLeftRef.current ||
-      !textRightRef.current
-    ) {
+    const wrapper = wrapperRef.current;
+    const stage = videoContainerRef.current;
+    const frame = frameRef.current;
+    const textContainer = textContainerRef.current;
+    const textLeft = textLeftRef.current;
+    const textRight = textRightRef.current;
+    if (!wrapper || !stage || !frame || !textContainer || !textLeft || !textRight) {
       return;
     }
 
@@ -114,73 +119,74 @@ const FallingTextVideoComponent: React.FC<FallingTextVideoComponentProps> = ({
 
     if (video) io.observe(video);
 
-    const ctx = gsap.context(() => {
-      // Initial state for top text
-      gsap.set(textLeftRef.current, { xPercent: -150, opacity: 0 });
-      gsap.set(textRightRef.current, { xPercent: 150, opacity: 0 });
+    const box = { W: 0, H: 0, x: 0, y: 0, w: 0, h: 0 };
+    const reveal = { progress: 0 };
 
-      // Slide in top text
-      gsap.to([textLeftRef.current, textRightRef.current], {
+    const measure = () => {
+      const stageRect = stage.getBoundingClientRect();
+      const frameRect = frame.getBoundingClientRect();
+      box.W = stageRect.width;
+      box.H = stageRect.height;
+      box.x = frameRect.left - stageRect.left;
+      box.y = frameRect.top - stageRect.top;
+      box.w = frameRect.width;
+      box.h = frameRect.height;
+    };
+
+    // Only the clip window animates; the full-screen video underneath never moves or resizes.
+    const render = () => {
+      const q = 1 - reveal.progress;
+      const top = box.y * q;
+      const left = box.x * q;
+      const bottom = (box.H - box.y - box.h) * q;
+      const right = (box.W - box.x - box.w) * q;
+      stage.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${FRAME_RADIUS * q}px)`;
+    };
+
+    const refreshGeometry = () => {
+      measure();
+      render();
+    };
+
+    refreshGeometry();
+
+    const ctx = gsap.context(() => {
+      gsap.set(textLeft, { xPercent: -150, opacity: 0 });
+      gsap.set(textRight, { xPercent: 150, opacity: 0 });
+
+      gsap.to([textLeft, textRight], {
         xPercent: 0,
         opacity: 1,
         duration: 1.2,
         ease: "power2.out",
         scrollTrigger: {
-          trigger: wrapperRef.current,
+          trigger: wrapper,
           start: "top 70%",
           toggleActions: "play reverse play reverse",
         },
       });
 
-      // Main scroll animation timeline
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: wrapperRef.current,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 1,
-          pin: ".ftv-video-content",
-          pinSpacing: true,
-        },
-      });
-
-      // Video expansion to full screen - takes 60% of timeline (0 to 0.6)
-      tl.to(
-        videoContainerRef.current,
-        {
-          width: "100vw",
-          height: "100vh",
-          borderRadius: 0,
-          ease: "power2.inOut",
-          duration: 0.6,
-        },
-        0
-      )
-
-      // Top text fades out in sync with video expansion
-      .to(
-        textLeftRef.current,
-        {
-          x: -500,
-          opacity: 0,
-          ease: "power2.inOut",
-          duration: 0.6,
-        },
-        0
-      )
-      .to(
-        textRightRef.current,
-        {
-          x: 500,
-          opacity: 0,
-          ease: "power2.inOut",
-          duration: 0.6,
-        },
-        0
-      )
-      .to({}, { duration: 0.3 });
-
-    }, wrapperRef);
+      // Pinning is handled by native position: sticky in CSS, which never jitters like JS pinning can.
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: wrapper,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1.2,
+            onRefresh: refreshGeometry,
+          },
+        })
+        .to(
+          reveal,
+          { progress: 1, duration: 0.6, ease: "power2.inOut", onUpdate: render },
+          0,
+        )
+        .to(textContainer, { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 0)
+        .to(textLeft, { x: -500, duration: 0.6, ease: "power2.inOut" }, 0)
+        .to(textRight, { x: 500, duration: 0.6, ease: "power2.inOut" }, 0)
+        .to({}, { duration: 0.3 });
+    }, wrapper);
 
     return () => {
       io.disconnect();
@@ -193,7 +199,7 @@ const FallingTextVideoComponent: React.FC<FallingTextVideoComponentProps> = ({
     <section ref={wrapperRef} className="ftv-video-wrapper">
       <div className="ftv-video-content">
         {/* Top big headings */}
-        <div className="ftv-text-container">
+        <div ref={textContainerRef} className="ftv-text-container">
           <div ref={textLeftRef} className="ftv-text-left">
             {leftText}
           </div>
@@ -202,7 +208,8 @@ const FallingTextVideoComponent: React.FC<FallingTextVideoComponentProps> = ({
           </div>
         </div>
 
-        {/* Center video */}
+        <div ref={frameRef} className="ftv-video-frame" aria-hidden="true" />
+
         <div ref={videoContainerRef} className="ftv-video-container">
           {/* No autoPlay and preload="metadata" on purpose — both are what keep
               this off the initial page load. An IntersectionObserver above
