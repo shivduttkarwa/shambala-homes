@@ -8,7 +8,7 @@ import { fileURLToPath, URL } from "node:url";
 // when deploying to the root of a domain instead.
 const base =
   process.env.VITE_BASE ??
-  (process.env.NODE_ENV === 'production' ? '/shambala-react-final/' : '/');
+  (process.env.NODE_ENV === 'production' ? '/shambala-homes/' : '/');
 
 // https://vitejs.dev/config/
 export default defineConfig({
