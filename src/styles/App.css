@@ -227,7 +227,7 @@ body.portfolio-active {
 }
 .menu-content nav ul li a {
   font-family: "Cinzel", "Libre Franklin", sans-serif;
-  font-size: clamp(35px, 6vw, 80px);
+  font-size: clamp(35px, calc(6 * var(--vw)), 80px);
   color: var(--text);
   text-decoration: none;
   letter-spacing: 0.05em;
@@ -297,7 +297,7 @@ body.portfolio-active {
   font-family: "Cinzel", "Libre Franklin", serif;
   font-weight: 500;
   letter-spacing: 0.01em;
-  font-size: clamp(32px, 5vw, 70px);
+  font-size: clamp(32px, calc(5 * var(--vw)), 70px);
   line-height: 0.8;
   text-transform: uppercase;
   position: relative;
@@ -319,9 +319,9 @@ body.portfolio-active {
   color: var(--accent);
   font-family: "Cinzel", "Libre Franklin", serif;
   font-weight: 500;
-  font-size: clamp(18px, 2.8vw, 38px);
+  font-size: clamp(18px, calc(2.8 * var(--vw)), 38px);
   line-height: 1.2;
-  min-height: clamp(21.6px, 3.92vw, 52px);
+  min-height: clamp(21.6px, calc(3.92 * var(--vw)), 52px);
   width: 100%;
   max-width: 100%;
   white-space: nowrap;
@@ -1085,7 +1085,7 @@ body.portfolio-active {
   top: 18%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: clamp(3rem, 8vw, 5rem);
+  font-size: clamp(3rem, calc(8 * var(--vw)), 5rem);
   letter-spacing: 0.3rem;
   z-index: 5;
   color: transparent;
@@ -1151,7 +1151,7 @@ body.portfolio-active {
   right: 60px;
   max-width: 700px;
   color: #fff;
-  font-size: clamp(14px, 1.5vw, 18px);
+  font-size: clamp(14px, calc(1.5 * var(--vw)), 18px);
   line-height: 1.6;
   text-align: left;
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
@@ -1200,7 +1200,7 @@ body.portfolio-active {
 .quality-main-title,
 .studio-title {
   font-family: "Cinzel", "Libre Franklin", serif;
-  font-size: clamp(2rem, 4vw, 3.04rem);
+  font-size: clamp(2rem, calc(4 * var(--vw)), 3.04rem);
   font-weight: 400;
   line-height: 1.2;
   color: var(--text);
@@ -1377,11 +1377,11 @@ body.portfolio-active {
     width: 100%;
     max-width: 100%;
     padding: 12px 18px;
-    font-size: clamp(32px, 6vw, 70px);
+    font-size: clamp(32px, calc(6 * var(--vw)), 70px);
   }
   .left-part h1 .text {
-    font-size: clamp(20px, 3vw, 38px);
-    min-height: clamp(24px, 4vw, 50px);
+    font-size: clamp(20px, calc(3 * var(--vw)), 38px);
+    min-height: clamp(24px, calc(4 * var(--vw)), 50px);
   }
   .left-part p {
     width: 90%;
@@ -1431,12 +1431,12 @@ body.portfolio-active {
   .left-part h1 {
     width: 100%;
     padding: 10px 16px;
-    font-size: clamp(36px, 10vw, 70px);
+    font-size: clamp(36px, calc(10 * var(--vw)), 70px);
     margin: 0 0 10px 0;
   }
   .left-part h1 .text {
-    font-size: clamp(18px, 5vw, 32px);
-    min-height: clamp(22px, 6vw, 40px);
+    font-size: clamp(18px, calc(5 * var(--vw)), 32px);
+    min-height: clamp(22px, calc(6 * var(--vw)), 40px);
     margin-top: 8px;
   }
   .left-part p {
@@ -1480,7 +1480,7 @@ body.portfolio-active {
   }
 
   .slider-title {
-    font-size: clamp(2rem, 10vw, 4rem);
+    font-size: clamp(2rem, calc(10 * var(--vw)), 4rem);
     letter-spacing: 0.2rem;
   }
 
@@ -1500,15 +1500,15 @@ body.portfolio-active {
   }
   .left-part h1 {
     padding: 8px 12px;
-    font-size: clamp(28px, 9vw, 50px);
+    font-size: clamp(28px, calc(9 * var(--vw)), 50px);
     margin: 0 0 8px 0;
   }
   .left-part h1 .d-flex-wrapper {
     gap: 0.2em;
   }
   .left-part h1 .text {
-    font-size: clamp(16px, 5.5vw, 28px);
-    min-height: clamp(20px, 6.6vw, 36px);
+    font-size: clamp(16px, calc(5.5 * var(--vw)), 28px);
+    min-height: clamp(20px, calc(6.6 * var(--vw)), 36px);
     margin-top: 6px;
     white-space: normal;
     overflow: visible;

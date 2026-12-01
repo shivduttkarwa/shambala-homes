@@ -36,7 +36,7 @@
 .ftv-text-right {
   font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
   /* All four breakpoints below are the previous values × 0.8. */
-  font-size: clamp(3.2rem, 6.4vw, 11.2rem);
+  font-size: clamp(3.2rem, calc(6.4 * var(--vw)), 11.2rem);
   /* 400 is the lightest Bona Nova SC ships (400/700 only). The previous 500
      was already resolving down to 400 under CSS font matching. */
   font-weight: 400;
@@ -51,8 +51,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 40vw;
-  height: 20vw;
+  width: calc(40 * var(--vw));
+  height: calc(20 * var(--vw));
   visibility: hidden;
   pointer-events: none;
 }
@@ -207,7 +207,7 @@
   line-height: 1;
   text-align: center;
   font-family: "Nunito", sans-serif;
-  font-size: clamp(1.4rem, 3.36vw, 4.8rem);
+  font-size: clamp(1.4rem, calc(3.36 * var(--vw)), 4.8rem);
   padding-bottom: 0.5rem;
 }
 
@@ -230,12 +230,12 @@
 
   .ftv-text-left,
   .ftv-text-right {
-    font-size: clamp(2.4rem, 8vw, 8rem);
+    font-size: clamp(2.4rem, calc(8 * var(--vw)), 8rem);
   }
 
   .ftv-video-frame {
-    width: 55vw;
-    height: 30.9375vw;
+    width: calc(55 * var(--vw));
+    height: calc(30.9375 * var(--vw));
   }
 
   .ftv-bottom-text {
@@ -251,12 +251,12 @@
 
   .ftv-text-left,
   .ftv-text-right {
-    font-size: clamp(2rem, 9.6vw, 4.8rem);
+    font-size: clamp(2rem, calc(9.6 * var(--vw)), 4.8rem);
   }
 
   .ftv-video-frame {
-    width: 65vw;
-    height: 36.5625vw;
+    width: calc(65 * var(--vw));
+    height: calc(36.5625 * var(--vw));
     top: 45%;
   }
 
@@ -269,7 +269,7 @@
   }
 
   .ftv-falling-text-inner {
-    font-size: clamp(1.12rem, 3.92vw, 2.24rem);
+    font-size: clamp(1.12rem, calc(3.92 * var(--vw)), 2.24rem);
   }
 
   .ftv-scroll-arrow {
@@ -291,12 +291,12 @@
 
   .ftv-text-left,
   .ftv-text-right {
-    font-size: clamp(1.6rem, 8vw, 3.2rem);
+    font-size: clamp(1.6rem, calc(8 * var(--vw)), 3.2rem);
   }
 
   .ftv-video-frame {
-    width: 75vw;
-    height: 42.1875vw;
+    width: calc(75 * var(--vw));
+    height: calc(42.1875 * var(--vw));
     top: 42%;
   }
 
@@ -310,7 +310,7 @@
   }
 
   .ftv-falling-text-inner {
-    font-size: clamp(1.008rem, 3.36vw, 1.68rem);
+    font-size: clamp(1.008rem, calc(3.36 * var(--vw)), 1.68rem);
   }
 
   .ftv-scroll-arrow {

@@ -400,32 +400,3 @@
     transform: scale(0.98);
   }
 }
-
-/* ============================================
-   Ultra-wide / 4K (≥ 1920px)
-   ============================================ */
-@media (min-width: 1920px) {
- 
-
-  .i-want-section__card {
-    padding: 6rem 5rem;
-    min-height: 36rem;
-  }
-
-  .i-want-section__icon {
-    width: 8rem;
-    height: 8rem;
-  }
-
-  .i-want-section__card-title {
-    font-size: 4.5rem;
-  }
-
-  .i-want-section__card-subtitle {
-    font-size: 1.9rem;
-  }
-
-  .i-want-section .essence-cta-btn {
-    transform: scale(1.22);
-  }
-}

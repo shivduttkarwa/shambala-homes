@@ -114,7 +114,7 @@
 /* Title */
 .cta-title {
   font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
-  font-size: clamp(2rem, 8vw, 3rem);
+  font-size: clamp(2rem, calc(8 * var(--vw)), 3rem);
   font-weight: 300;
   color: var(--color-white);
   margin: 0;
@@ -448,7 +448,7 @@
   }
 
   .cta-title {
-    font-size: clamp(2.5rem, 7vw, 3.5rem);
+    font-size: clamp(2.5rem, calc(7 * var(--vw)), 3.5rem);
   }
 
   .cta-description {
@@ -487,7 +487,7 @@
   }
 
   .cta-title {
-    font-size: clamp(3rem, 6vw, 4rem);
+    font-size: clamp(3rem, calc(6 * var(--vw)), 4rem);
   }
 
   .cta-description {
@@ -717,74 +717,6 @@
     transform: scale(0.96);
   }
 }
-
-/* ============================================
-   Ultra-wide / 4K (≥ 1920px)
-   ============================================ */
-@media (min-width: 1920px) {
-  .cta-section {
-    padding: 8.75rem 5rem;
-  }
-
-  .cta-container {
-    max-width: 93.75rem;
-  }
-
-  .cta-content {
-    gap: 3.125rem;
-    max-width: 75rem;
-  }
-
-  .cta-title {
-    font-size: clamp(3rem, 5vw, 5rem);
-  }
-
-  .cta-description {
-    font-size: 1.35rem;
-    line-height: 1.8;
-  }
-
-  .cta-form {
-    max-width: 56.25rem;
-  }
-
-  .cta-email-input {
-    font-size: 1.125rem;
-    padding: 1.25rem 1.5rem;
-  }
-
-  .cta-submit-button {
-    padding: 1.25rem 2.25rem;
-    font-size: 1rem;
-  }
-
-  .cta-actions {
-    gap: 1.75rem;
-    margin-top: 1.5rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .cta-aesthetic-btn {
-    --ab-text-padding: 1.15rem 2.55rem;
-    --ab-text-padding-hover: 1.15rem 2.85rem;
-    --ab-icon-padding: 1.15rem 1.2rem;
-    --ab-icon-padding-hover: 1.15rem 1.3rem;
-    --ab-font-size: 0.92rem;
-    --ab-letter-spacing: 0.18em;
-    transform: none;
-  }
-
-  .cta-readmore-btn {
-    transform: none;
-  }
-
-  .cta-primary-action,
-  .cta-secondary-action {
-    width: auto;
-  }
-}
-
 /* ============================================
    Success Popup Overlay & Modal
    ============================================ */

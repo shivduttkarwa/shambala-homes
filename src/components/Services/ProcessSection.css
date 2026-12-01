@@ -16,21 +16,21 @@
 }
 
 .ser-process-title {
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-size: clamp(2rem, calc(4 * var(--vw)), 3.2rem);
   letter-spacing: 0.04em;
   line-height: 1.2;
 }
 
 @media (max-width: 768px) {
   .ser-process-title {
-    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    font-size: clamp(2.5rem, calc(8 * var(--vw)), 3.5rem);
     line-height: 1.15;
   }
 }
 
 @media (min-width: 769px) {
   .ser-process-title {
-    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-size: clamp(2rem, calc(4 * var(--vw)), 3.2rem);
   }
 }
 
@@ -146,7 +146,7 @@
 }
 
 .shambala-process-step-title {
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-size: clamp(1.75rem, calc(3 * var(--vw)), 2.375rem);
   font-weight: 400;
   margin-bottom: 0.5rem;
   line-height: 1.2;
@@ -311,7 +311,7 @@
   }
 
   .shambala-process-step-title {
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-size: clamp(1.5rem, calc(2.4 * var(--vw)), 2rem);
   }
 
   .shambala-process-step-subtitle {
@@ -346,7 +346,7 @@
   }
 
   .shambala-process-step-title {
-    font-size: clamp(1.9rem, 2.8vw, 2.4rem);
+    font-size: clamp(1.9rem, calc(2.8 * var(--vw)), 2.4rem);
   }
 }
 
@@ -364,18 +364,5 @@
 
   .shambala-process-step-number {
     font-size: 5.9rem;
-  }
-}
-
-/* ============================================
-   Ultra-wide / 4K (≥ 1920px)
-   ============================================ */
-@media (min-width: 1920px) {
-  .shambala-process-section {
-    padding-top: 7.5rem;
-  }
-
-  .shambala-process-step-content {
-    padding: 8.5rem 6.5rem 5rem;
   }
 }

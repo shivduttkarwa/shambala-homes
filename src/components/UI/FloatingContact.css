@@ -6,8 +6,8 @@
 
 .fcontact {
   position: fixed;
-  right: clamp(1rem, 2.2vw, 1.75rem);
-  bottom: clamp(1rem, 2.2vw, 1.75rem);
+  right: clamp(1rem, calc(2.2 * var(--vw)), 1.75rem);
+  bottom: clamp(1rem, calc(2.2 * var(--vw)), 1.75rem);
   z-index: 1200;
 
   display: flex;

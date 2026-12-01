@@ -75,7 +75,6 @@ const ShambalaServices: React.FC = () => {
 
   const { width, height } = useWindowSize();
   const isMobile = width < 768;
-  const isTablet = width >= 768 && width < 1024;
   const isLandscape = width > height;
   const isMobileLandscape = isMobile && isLandscape;
 
@@ -266,18 +265,6 @@ const ShambalaServices: React.FC = () => {
             </>
           )}
 
-          {/* Vertical Indicators - Only on desktop */}
-          {!isMobile && !isMobileLandscape && !isTablet && (
-            <div className="shambala-services__slide-indicator-vertical">
-              {slides.map((_, idx) => (
-                <button
-                  key={idx}
-                  className={`shambala-services__vertical-dot ${idx === currentSlide ? 'shambala-services__vertical-dot--active' : ''}`}
-                  onClick={() => goToSlide(idx)}
-                />
-              ))}
-            </div>
-          )}
         </div>
 
         {/* Content Side */}
@@ -393,6 +380,13 @@ const ShambalaServices: React.FC = () => {
                   </svg>
                 </div>
               </button>
+              <span className="shambala-services__counter" aria-live="polite">
+                {String(currentSlide + 1).padStart(2, "0")}
+                <span className="shambala-services__counter-total">
+                  {" / "}
+                  {String(slides.length).padStart(2, "0")}
+                </span>
+              </span>
             </div>
           )}
 

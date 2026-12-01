@@ -14,7 +14,7 @@
   --phl-gold: #d4af37;
   --phl-green: var(--color-green, #47614d);
 
-  padding: clamp(4rem, 9vw, 8rem) clamp(1.5rem, 5vw, 6rem);
+  padding: clamp(4rem, calc(9 * var(--vw)), 8rem) clamp(1.5rem, calc(5 * var(--vw)), 6rem);
   color: var(--phl-ink);
   font-family: "Nunito", sans-serif;
 }
@@ -29,8 +29,8 @@
 .phl__masthead {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2.5vw, 2rem);
-  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  gap: clamp(1rem, calc(2.5 * var(--vw)), 2rem);
+  margin-bottom: clamp(2.5rem, calc(5 * var(--vw)), 4.5rem);
 }
 
 .phl__eyebrow,
@@ -67,7 +67,7 @@
 .phl__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
+  gap: clamp(2.5rem, calc(6 * var(--vw)), 6rem);
   align-items: start;
 }
 
@@ -75,7 +75,7 @@
 .phl__statement {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.5rem, 3vw, 2.25rem);
+  gap: clamp(1.5rem, calc(3 * var(--vw)), 2.25rem);
 }
 
 /* TiltTextGsap centres its flex items by default; this column is left-aligned. */
@@ -86,7 +86,7 @@
 }
 
 .phl__lead {
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-size: clamp(1rem, calc(1.35 * var(--vw)), 1.15rem);
   line-height: 1.85;
   color: var(--phl-muted);
   margin: 0;
@@ -95,14 +95,14 @@
 
 .phl__quote {
   margin: 0;
-  padding-left: clamp(1.25rem, 2vw, 1.75rem);
+  padding-left: clamp(1.25rem, calc(2 * var(--vw)), 1.75rem);
   border-left: 2px solid var(--phl-gold);
 }
 
 .phl__quote p {
   margin: 0 0 0.9rem;
   font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
-  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  font-size: clamp(1.15rem, calc(1.9 * var(--vw)), 1.6rem);
   line-height: 1.45;
   letter-spacing: 0.01em;
   color: var(--phl-ink);
@@ -130,8 +130,8 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: clamp(1rem, 2vw, 1.75rem);
-  padding: clamp(1.35rem, 2.4vw, 1.85rem) 0;
+  gap: clamp(1rem, calc(2 * var(--vw)), 1.75rem);
+  padding: clamp(1.35rem, calc(2.4 * var(--vw)), 1.85rem) 0;
   border-bottom: 1px solid var(--phl-line);
 }
 
@@ -141,7 +141,7 @@
 .phl__item::before {
   content: "";
   position: absolute;
-  inset: 0 clamp(-1.25rem, -1vw, -0.75rem);
+  inset: 0 clamp(-1.25rem, calc(-1 * var(--vw)), -0.75rem);
   border-radius: 0.4rem;
   background: linear-gradient(
     90deg,
@@ -197,7 +197,7 @@
 
 .phl__n {
   font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-size: clamp(1rem, calc(1.4 * var(--vw)), 1.2rem);
   line-height: 1.4;
   color: var(--phl-gold);
   letter-spacing: 0.04em;
@@ -211,7 +211,7 @@
 
 .phl__item-title {
   margin: 0 0 0.4rem;
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-size: clamp(1.05rem, calc(1.5 * var(--vw)), 1.3rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.35;
@@ -220,7 +220,7 @@
 
 .phl__item-copy {
   margin: 0;
-  font-size: clamp(0.9rem, 1.1vw, 0.98rem);
+  font-size: clamp(0.9rem, calc(1.1 * var(--vw)), 0.98rem);
   line-height: 1.75;
   color: var(--phl-muted);
   max-width: 52ch;
@@ -230,7 +230,7 @@
 @media (max-width: 60rem) {
   .phl__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2.5rem, 6vw, 3.5rem);
+    gap: clamp(2.5rem, calc(6 * var(--vw)), 3.5rem);
   }
 
   .phl__count {

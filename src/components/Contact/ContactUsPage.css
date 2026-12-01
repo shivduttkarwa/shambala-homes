@@ -65,7 +65,7 @@
   position: relative;
   max-width: 61.25rem;
   width: 100%;
-  padding: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.5rem, calc(4 * var(--vw)), 3rem);
   text-align: center;
   color: #ffffff;
   background: transparent;
@@ -131,7 +131,7 @@
 
 /* ========== MAIN CONTACT SECTION ========== */
 .cup-main {
-  padding: clamp(4rem, 8vw, 7rem) 0;
+  padding: clamp(4rem, calc(8 * var(--vw)), 7rem) 0;
   background: transparent;
 }
 
@@ -143,7 +143,7 @@
 
 .cup-info-wrapper {
   display: flex;
-  gap: clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(2.5rem, calc(5 * var(--vw)), 4rem);
   align-items: stretch;
 }
 
@@ -153,7 +153,7 @@
   background: #ffffff;
   border: 0.0625rem solid #ede9dd;
   border-radius: 0.875rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.5rem, calc(3 * var(--vw)), 2.25rem);
   box-shadow: 0 1.25rem 3rem rgba(15, 23, 18, 0.08);
 }
 
@@ -388,7 +388,7 @@
   flex: 0.85;
   background: #f7f4ed;
   border-radius: 0.875rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.5rem, calc(3 * var(--vw)), 2.25rem);
   border: 0.0625rem solid rgba(31, 39, 31, 0.08);
   box-shadow: 0 1.25rem 3rem rgba(15, 23, 18, 0.07);
   display: flex;
@@ -513,7 +513,7 @@
   position: relative;
   max-width: 75rem;
   width: 100%;
-  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(2.5rem, calc(5 * var(--vw)), 4rem) clamp(1.5rem, calc(4 * var(--vw)), 3rem);
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -528,7 +528,7 @@
 }
 
 .cup-parallax-top h2 {
-  font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+  font-size: clamp(2.25rem, calc(4.2 * var(--vw)), 3.6rem);
   max-width: 14ch;
   line-height: 1.05;
   margin: 0;
@@ -576,14 +576,14 @@
 
 .cup-map-header h2 {
   font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
-  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-size: clamp(2.1rem, calc(3.8 * var(--vw)), 3.1rem);
   text-transform: uppercase;
 }
 
 .cup-map-header p {
   margin-top: 0.8rem;
   color: rgba(31, 39, 31, 0.7);
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  font-size: clamp(1rem, calc(1.6 * var(--vw)), 1.15rem);
 }
 
 .cup-map-wrapper {
@@ -608,7 +608,7 @@
 
 @media (min-width: 40rem) {
   .cup-info-wrapper {
-    gap: clamp(2rem, 4vw, 3.5rem);
+    gap: clamp(2rem, calc(4 * var(--vw)), 3.5rem);
   }
 }
 
@@ -624,7 +624,7 @@
 
 @media (min-width: 90rem) {
   .cup-info-wrapper {
-    gap: clamp(2.5rem, 4vw, 4.5rem);
+    gap: clamp(2.5rem, calc(4 * var(--vw)), 4.5rem);
   }
 
   .cup-form {
@@ -650,93 +650,12 @@
 
 @media (min-width: 80rem) {
   .cup-parallax-top h2 {
-    font-size: clamp(2.6rem, 4vw, 4rem);
+    font-size: clamp(2.6rem, calc(4 * var(--vw)), 4rem);
   }
 }
 
 @media (min-width: 96rem) {
   .cup-hero-title {
-  }
-}
-
-@media (min-width: 120rem) {
-  .cup-inner {
-    max-width: 96rem;
-  }
-
-  .cup-info-wrapper {
-    gap: clamp(3rem, 5vw, 5rem);
-  }
-
-  .cup-form {
-    flex: 1.3;
-  }
-
-  .cup-info-column {
-    flex: 0.7;
-  }
-  .cup-hero-title {
-  }
-  .cup-parallax-content {
-    padding: clamp(3.6rem, 4.8vw, 6rem) clamp(2.4rem, 4.8vw, 4.8rem);
-  }
-
-  .cup-hero-subtitle {
-  }
-
-  .cup-hero-cta span {
-    font-size: 1rem !important;
-    padding: 1.45rem 2.6rem !important;
-  }
-
-  .cup-hero-cta span + span {
-    padding: 1.45rem 1.9rem !important;
-  }
-
-  .cup-info-title {
-    font-size: 1.5rem;
-  }
-
-  .cup-info-row dd {
-    font-size: 1rem;
-  }
-
-  .cup-info-cta span {
-    font-size: 0.92rem !important;
-    padding: 1.15rem 2rem !important;
-  }
-
-  .cup-info-cta span + span {
-    padding: 1.15rem 1.5rem !important;
-  }
-
-  .cup-parallax-top h2 {
-    font-size: clamp(2.7rem, 4.8vw, 4.3rem);
-  }
-
-  .cup-parallax-bottom p {
-    font-size: 1.25rem;
-  }
-
-  .cup-parallax-cta-btn span {
-    font-size: 0.98rem !important;
-    padding: 1.35rem 2.4rem !important;
-  }
-
-  .cup-map-section {
-    padding: 6rem 0;
-  }
-
-  .cup-map-header h2 {
-    font-size: clamp(2.6rem, 4.2vw, 3.8rem);
-  }
-
-  .cup-map-header p {
-    font-size: clamp(1.2rem, 2vw, 1.4rem);
-  }
-
-  .cup-map-wrapper iframe {
-    height: 34rem;
   }
 }
 
@@ -748,7 +667,7 @@
   }
 
   .cup-parallax-top h2 {
-    font-size: clamp(2rem, 7.6vw, 2.8rem);
+    font-size: clamp(2rem, calc(7.6 * var(--vw)), 2.8rem);
   }
 
   .cup-hero-cta span {

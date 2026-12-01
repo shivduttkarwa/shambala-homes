@@ -133,7 +133,7 @@
 }
 
 .shambala-services__title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2.5rem, calc(5 * var(--vw)), 4rem);
   font-weight: 800;
   color: var(--color-black);
   margin: 0 0 1rem 0;
@@ -263,10 +263,6 @@
   width: 2rem;
 }
 
-.shambala-services__slide-indicator-vertical {
-  display: none;
-}
-
 .shambala-services .fp-left-navigation {
   position: absolute;
   top: auto;
@@ -278,6 +274,20 @@
   z-index: 6;
   --_btn-size: 56px;
   transform: translateX(-50%);
+}
+
+.shambala-services__counter {
+  margin-left: 0.75rem;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-green);
+}
+
+.shambala-services__counter-total {
+  opacity: 0.45;
 }
 
 .shambala-services .fp-left-navigation .fp-nav-btn {
@@ -416,7 +426,7 @@
   }
 
   .shambala-services__title {
-    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-size: clamp(2.25rem, calc(5 * var(--vw)), 3rem);
     margin: 0 0 1rem 0;
   }
 
@@ -496,7 +506,7 @@
   }
 
   .shambala-services__title {
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-size: clamp(2.5rem, calc(5 * var(--vw)), 3.5rem);
   }
 
   .shambala-services__description {
@@ -546,7 +556,7 @@
   .shambala-services__container {
     flex-direction: row;
     min-height: 90vh;
-    --services-gap: clamp(1rem, 2.5vw, 2.5rem);
+    --services-gap: clamp(1rem, calc(2.5 * var(--vw)), 2.5rem);
     gap: var(--services-gap);
   }
 
@@ -556,6 +566,8 @@
   }
 
   .shambala-services__content-side {
+    --ss-pad: clamp(2.5rem, calc(5 * var(--vw)), 6rem);
+    --ss-column: 32rem;
     width: calc(50% - (var(--services-gap) / 2));
     min-height: 0;
   }
@@ -583,15 +595,18 @@
     inset: 0;
   }
 
+  /* Bottom padding leaves room for the arrows, which sit under the same column. */
   .shambala-services__content-panel {
-    padding: 1.5rem 6rem clamp(5rem, 9vh, 6.75rem);
+    padding: 2rem var(--ss-pad) clamp(7rem, 14vh, 9rem);
     min-height: 90vh;
     height: 90vh;
     justify-content: center;
+    align-items: center;
   }
 
   .shambala-services__slide-content {
-    max-width: 31.25rem;
+    width: 100%;
+    max-width: var(--ss-column);
   }
 
   .shambala-services__subtitle {
@@ -600,7 +615,7 @@
   }
 
   .shambala-services__title {
-    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-size: clamp(2rem, calc(4 * var(--vw)), 3.2rem);
     margin: 0 0 1.2rem 0;
   }
 
@@ -626,16 +641,7 @@
   }
 
   .shambala-services__decorative-element {
-    position: absolute;
-    top: 50%;
-    left: -1.25rem;
-    transform: translateY(-50%);
-    width: 2.5rem;
-    height: 12.5rem;
-    background-color: var(--color-gold);
-    opacity: 0.1;
-    z-index: 0;
-    display: block;
+    display: none;
   }
 
   .shambala-services__navigation {
@@ -669,39 +675,14 @@
     width: 2rem;
   }
 
-  .shambala-services__slide-indicator-vertical {
-    position: absolute;
-    right: 1.25rem;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    z-index: 3;
-  }
-
-  .shambala-services__vertical-dot {
-    width: 0.25rem;
-    height: 2.25rem;
-    background-color: rgba(255, 255, 255, 0.6);
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .shambala-services__vertical-dot--active {
-    background-color: #312306;
-    height: 3.5rem;
-    width: 0.3125rem;
-  }
-
   .shambala-services .fp-left-navigation {
-    bottom: clamp(2rem, 4vh, 3rem);
-    left: calc(50% - 4rem);
-    gap: clamp(1.25rem, 2.5vw, 2rem);
-    --_btn-size: clamp(45px, 4.2vw, 59px);
-    transform: translateX(-50%);
+    bottom: clamp(2.5rem, 6vh, 4rem);
+    left: max(var(--ss-pad), calc((100% - var(--ss-column)) / 2));
+    right: auto;
+    align-items: center;
+    gap: 1rem;
+    --_btn-size: clamp(45px, calc(4.2 * var(--vw)), 59px);
+    transform: none;
   }
 
   .shambala-services .fp-arrow-container svg {
@@ -722,12 +703,8 @@
     padding: 5rem 3.5rem 3rem;
   }
 
-  .shambala-services__content-panel {
-    padding-left: 8rem;
-  }
-
   .shambala-services .fp-left-navigation {
-    --_btn-size: clamp(52px, 5.2vw, 67px);
+    --_btn-size: clamp(52px, calc(5.2 * var(--vw)), 67px);
   }
 
   .shambala-services .fp-arrow-container svg {
@@ -748,17 +725,13 @@
     padding: 5.5rem 3.75rem 4rem;
   }
 
-  .shambala-services__content-panel {
-    padding-left: 9.75rem;
-  }
-
   .shambala-services__subtitle {
     font-size: 0.84rem;
     margin-bottom: 0.6rem;
   }
 
   .shambala-services__title {
-    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-size: clamp(2rem, calc(4 * var(--vw)), 3.2rem);
     margin: 0 0 1.2rem 0;
   }
 
@@ -783,64 +756,6 @@
     font-size: 0.6rem;
   }
 }
-
-/* ============================================
-   Ultra-wide / 4K (≥ 1920px)
-   ============================================ */
-@media (min-width: 1920px) {
-  .shambala-services__header {
-    padding: 5.5rem 3.75rem 6.5rem;
-  }
-
-  .shambala-services__slide-content {
-    max-width: 39.0625rem;
-  }
-
-  .shambala-services__subtitle {
-    font-size: 1.05rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .shambala-services__title {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    margin: 0 0 1.5rem 0;
-  }
-
-  .shambala-services__description {
-    font-size: 1.35rem;
-    margin-bottom: 2rem;
-  }
-
-  .shambala-services__features {
-    gap: 1rem;
-    margin-bottom: 3rem;
-  }
-
-  .shambala-services__feature-item {
-    font-size: 1.1rem;
-    gap: 0.75rem;
-  }
-
-  .shambala-services__feature-icon {
-    width: 1.25rem;
-    height: 1.25rem;
-    font-size: 0.75rem;
-  }
-
-  .shambala-services .fp-left-navigation {
-    --_btn-size: clamp(66px, 6.58vw, 85px);
-  }
-
-  .shambala-services .fp-arrow-container svg {
-    width: 26px;
-    height: 26px;
-  }
-
-  .shambala-services .essence-cta-btn {
-    transform: scale(1.01);
-  }
-}
-
 /* ===========================================
    ANIMATIONS
    =========================================== */
@@ -947,7 +862,7 @@
   .shambala-services__container {
     flex-direction: row;
     min-height: 100vh;
-    --services-gap: clamp(0.75rem, 3vw, 1.5rem);
+    --services-gap: clamp(0.75rem, calc(3 * var(--vw)), 1.5rem);
     gap: var(--services-gap);
   }
 

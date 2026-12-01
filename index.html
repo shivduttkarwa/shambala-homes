@@ -52,11 +52,18 @@
     body.content-loaded {
       overflow-x: hidden !important;
       overflow-y: auto !important;
-      background-image: linear-gradient(135deg, #f2f5ef 0%, #e4eee5 100%) !important;
-      background-size: cover !important;
-      background-position: center !important;
-      background-repeat: no-repeat !important;
-      background-attachment: fixed !important;
+      background: transparent !important;
+    }
+
+    /* A fixed layer instead of background-attachment: fixed, which repaints the whole page on every scroll frame. */
+    body.content-loaded::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(135deg, #f2f5ef 0%, #e4eee5 100%);
+      will-change: transform;
     }
 
     /* Ensure root is ready for preloader */

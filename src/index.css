@@ -1,7 +1,7 @@
 /* ===========================================================================
    ROOT TYPE SCALE — the one place `rem` is defined.
    ===========================================================================
-   Every rem on the site resolves against this, so these seven steps scale the
+   Every rem on the site resolves against this, so these six steps scale the
    whole layout — type, spacing, radii, shadows — in proportion to the screen.
    Change a value here and the entire site moves with it.
 
@@ -9,9 +9,8 @@
      ≥ 480px    15px     large phones
      ≥ 768px    15.5px   tablets
      ≥ 1024px   16px     laptops — the width the design is tuned at
-     ≥ 1280px   16.5px   large laptops / small desktops
-     ≥ 1536px   17px     large desktops
-     ≥ 1920px   18px     2K/4K — stops the layout looking marooned
+     ≥ 1280px   13px     large laptops / small desktops
+     ≥ 1536px   15px     large desktops — final step; sizing stops scaling past 1640px (see --vw)
 
    1024–1280 holds the current 16px baseline, so the width the design was
    built against renders exactly as it does today. The scale only departs
@@ -51,21 +50,18 @@ html {
   }
 }
 
-@media (min-width: 1920px) {
-  html {
-    font-size: 16px;
-  }
-}
-
 body {
   margin: 0;
   font-family: "Nunito", sans-serif;
+}
 
-  background-image: linear-gradient(135deg, #f2f5ef 0%, #e4eee5 100%);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+/* Site background layer comes from index.html; desktop swaps in the paint texture. */
+@media (min-width: 769px) {
+  html body.content-loaded::before {
+    background:
+      url("/images/bg-paint-1.jpg") center / cover no-repeat,
+      linear-gradient(135deg, #f2f5ef 0%, #e4eee5 100%);
+  }
 }
 
 @media (max-width: 968px) {
@@ -85,6 +81,9 @@ code {
 }
 
 :root {
+  /* Use instead of vw for sizing: grows with the viewport until 1640px, then stops. */
+  --vw: min(1vw, 16.4px);
+
   /* Neutrals */
   --color-off-white: #f7f7f2;
   --color-white: #ffffff;
@@ -132,13 +131,13 @@ code {
    Change these two values to retune all three heroes together.
    =========================================================================== */
 :root {
-  --page-hero-title-size: clamp(2.125rem, 5.1vw, 5.1rem);
-  --page-hero-body-size: clamp(1rem, 1.3vw, 1.35rem);
+  --page-hero-title-size: clamp(2.125rem, calc(5.1 * var(--vw)), 5.1rem);
+  --page-hero-body-size: clamp(1rem, calc(1.3 * var(--vw)), 1.35rem);
 }
 
 .home-section {
   position: relative;
-  --home-section-title-size: clamp(2rem, 4vw, 3.2rem);
+  --home-section-title-size: clamp(2rem, calc(4 * var(--vw)), 3.2rem);
   --ab-text-color: #1f1b16;
   --ab-icon-color: #1f1b16;
   --ab-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
@@ -147,13 +146,13 @@ code {
 
 @media (min-width: 1600px) {
   .home-section {
-    --home-section-title-size: clamp(2.6rem, 5.2vw, 4.16rem);
+    --home-section-title-size: clamp(2.6rem, calc(5.2 * var(--vw)), 4.16rem);
   }
 }
 
 @media (max-width: 768px) {
   .home-section {
-    --home-section-title-size: clamp(2.5rem, 8vw, 3.5rem);
+    --home-section-title-size: clamp(2.5rem, calc(8 * var(--vw)), 3.5rem);
   }
 }
 

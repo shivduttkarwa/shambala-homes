@@ -15,7 +15,7 @@
 
 .jello-text {
   margin: 0;
-  font-size: calc(var(--fontSize) * 1vw);
+  font-size: calc(var(--fontSize) * var(--vw));
   font-weight: var(--fw);
   font-stretch: calc(var(--fs) * 1%);
   line-height: 1.1;
@@ -41,7 +41,7 @@
 
 @media (max-width: 768px) {
   .jello-text {
-    font-size: 11vw;
+    font-size: calc(11 * var(--vw));
     letter-spacing: 0.01em;
   }
 }

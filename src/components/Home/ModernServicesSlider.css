@@ -60,9 +60,9 @@
 .mss-swiper-content {
   position: absolute;
   top: 16%;
-  left: clamp(16px, 3vw, 40px);
+  left: clamp(16px, calc(3 * var(--vw)), 40px);
   z-index: 2;
-  max-width: min(640px, 92vw);
+  max-width: min(640px, calc(92 * var(--vw)));
 }
 
 .mss-service-box {
@@ -85,7 +85,7 @@
 .mss-title-area .mss-title-tilt {
   margin-top: 28px;
   color: #fff;
-  font-size: clamp(2.4rem, 4.8vw, 3.7rem);
+  font-size: clamp(2.4rem, calc(4.8 * var(--vw)), 3.7rem);
   font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
   font-weight: 430;
   line-height: 1.1;
@@ -166,7 +166,7 @@
 @media (min-width: 1024px) {
   .mss-title-area .mss-title,
   .mss-title-area .mss-title-tilt {
-    font-size: clamp(2.4rem, 4vw, 3.7rem);
+    font-size: clamp(2.4rem, calc(4 * var(--vw)), 3.7rem);
   }
 
   .mss-disc {
@@ -186,7 +186,7 @@
 
   .mss-title-area .mss-title,
   .mss-title-area .mss-title-tilt {
-    font-size: clamp(2.2rem, 4vw, 3.3rem);
+    font-size: clamp(2.2rem, calc(4 * var(--vw)), 3.3rem);
     margin-top: 22px;
     margin-bottom: 16px;
     min-height: 2.3em;
@@ -209,7 +209,7 @@
 
   .mss-title-area .mss-title,
   .mss-title-area .mss-title-tilt {
-    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    font-size: clamp(2rem, calc(3.6 * var(--vw)), 3.1rem);
     margin-top: 18px;
     margin-bottom: 14px;
     min-height: 2.1em;
@@ -526,22 +526,22 @@
 
   .mss-title-area .mss-title,
   .mss-title-area .mss-title-tilt {
-    margin-top: clamp(25px, 4vw, 35px) !important;
-    margin-bottom: clamp(25px, 4vw, 35px) !important;
-    font-size: clamp(2.8rem, 7vw, 4rem) !important;
+    margin-top: clamp(25px, calc(4 * var(--vw)), 35px) !important;
+    margin-bottom: clamp(25px, calc(4 * var(--vw)), 35px) !important;
+    font-size: clamp(2.8rem, calc(7 * var(--vw)), 4rem) !important;
     font-weight: 290 !important;
     min-height: 2.4em;
     max-width: 18ch;
   }
 
   .mss-title-area .mss-tag {
-    margin-bottom: clamp(8px, 2vw, 12px);
-    font-size: clamp(18px, 3vw, 22px);
+    margin-bottom: clamp(8px, calc(2 * var(--vw)), 12px);
+    font-size: clamp(18px, calc(3 * var(--vw)), 22px);
   }
 
   .mss-disc {
-    margin: clamp(15px, 3vw, 20px) auto clamp(25px, 4vw, 30px) auto;
-    font-size: clamp(16px, 2.5vw, 18px);
+    margin: clamp(15px, calc(3 * var(--vw)), 20px) auto clamp(25px, calc(4 * var(--vw)), 30px) auto;
+    font-size: clamp(16px, calc(2.5 * var(--vw)), 18px);
     width: 90%;
   }
 
@@ -583,7 +583,7 @@
 @media screen and (max-width: 767px) {
   .mss-title-area .mss-title,
   .mss-title-area .mss-title-tilt {
-    font-size: clamp(2.5rem, 8vw, 3.5rem) !important;
+    font-size: clamp(2.5rem, calc(8 * var(--vw)), 3.5rem) !important;
     font-weight: 600 !important;
     letter-spacing: 0.04em !important;
     line-height: 1.15 !important;

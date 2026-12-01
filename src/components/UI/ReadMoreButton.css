@@ -100,10 +100,3 @@
     font-size: 0.875rem;
   }
 }
-
-@media (min-width: 1920px) {
-  .read-more-button {
-    padding: 1.25rem 2.25rem;
-    font-size: 1rem;
-  }
-}

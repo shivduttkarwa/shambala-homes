@@ -7,7 +7,7 @@
   letter-spacing: 0 !important;
   line-height: 1.2 !important;
   white-space: normal !important;
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-size: clamp(2rem, calc(4 * var(--vw)), 3.2rem);
   font-weight: 360; /* 40% lighter than previous 600 weight */
   color: var(--text);
   margin: 0;
@@ -47,7 +47,7 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .tilt-text-heading {
-    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    font-size: clamp(2.5rem, calc(8 * var(--vw)), 3.5rem);
     line-height: 1.15;
     text-align: center;
     overflow: visible;

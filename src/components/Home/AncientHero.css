@@ -721,66 +721,6 @@
   }
 
 }
-
-/* ============================================ EXTRA LARGE SCREENS (1700px+) - Restore Original Sizes ============================================ */
-@media (min-width: 1700px) {
-  .sanctuary__content {
-    padding: 4rem;
-
-  }
-
-  .gateway {
-    padding: 4rem 3rem;
-    max-width: 1000px;
-
-  }
-
-  .ancient-hero-title {
-    font-size: 6rem;
-    margin-bottom: 1.5rem;
-
-  }
-
-  .eyebrow {
-    font-size: 0.9rem;
-    letter-spacing: 0.5em;
-    margin-bottom: 2.5rem;
-
-  }
-
-  .ancient-hero-subtitle {
-    font-size: 1.35rem;
-    max-width: 700px;
-    margin-bottom: 3rem;
-
-  }
-
-  .ancient-hero-cta {
-    padding: 1.2rem 3rem;
-    font-size: 0.9rem;
-    letter-spacing: 0.3em;
-    gap: 1.5rem;
-
-  }
-
-  .wheel {
-    width: 20px;
-    height: 20px;
-
-  }
-
-  .lotus::before {
-    font-size: 2rem;
-
-  }
-
-  .lotus-line {
-    height: 60px;
-
-  }
-
-}
-
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .sanctuary__bg img, .mandala, .particle, .lotus::before, .wheel {
