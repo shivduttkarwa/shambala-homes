@@ -85,12 +85,14 @@
 }
 
 .legal-header h1 {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
-  font-size: clamp(2.5rem, calc(4 * var(--vw)), 3.5rem);
+  font-family: var(--font-heading);
+  font-synthesis: none;
+
+  font-size: var(--fs-h2);
   font-weight: normal;
-  line-height: 1.2;
+  line-height: 1.04;
   margin-bottom: 0;
-  text-transform: uppercase;
+  text-transform: none;
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
 }
 
@@ -133,12 +135,14 @@
 }
 
 .legal-section h2 {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
+  font-family: var(--font-heading);
+  font-synthesis: none;
+
   font-size: 2rem;
   font-weight: normal;
   color: #5b7c4f;
   margin-bottom: 20px;
-  text-transform: uppercase;
+  text-transform: none;
   padding-bottom: 10px;
   border-bottom: 2px solid #f0f0f0;
 }
@@ -234,7 +238,7 @@
   }
 
   .legal-header h1 {
-    font-size: 2.5rem;
+    font-size: var(--fs-h2);
   }
 
   .legal-container {
@@ -266,7 +270,7 @@
   }
 
   .legal-header h1 {
-    font-size: 2rem;
+    font-size: var(--fs-h2);
   }
 
   .legal-header p {

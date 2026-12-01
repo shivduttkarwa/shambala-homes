@@ -238,10 +238,11 @@
 .olm-modern-menu-item a {
   display: flex;
   align-items: center;
-  font-family: "Instrument Sans", sans-serif !important;
+  font-family: var(--font-heading) !important;
+  font-synthesis: none;
   font-size: clamp(2.8rem, calc(5 * var(--vw)), 5rem) !important;
-  font-weight: 900 !important;
-  text-transform: uppercase !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
   text-decoration: none !important;
   color: var(--clr-link) !important;
   position: relative;
@@ -282,7 +283,7 @@
 
 .olm-menu-text {
   font-size: clamp(2.2rem, calc(4 * var(--vw)), 4rem) !important;
-  font-weight: 450 !important;
+  font-weight: 400 !important;
   letter-spacing: -0.02em;
   transition: all 0.3s ease;
   white-space: nowrap;

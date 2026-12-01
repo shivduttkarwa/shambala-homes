@@ -1,13 +1,7 @@
 import React from "react";
 
-import {
-  EssenceSection,
- 
- 
-  QualityHomes,
- 
-  
-} from "../components/Home";
+import { QualityHomes } from "../components/Home";
+import StatementSection from "../components/Home/StatementSection";
 
 import CTASection from "../components/Home/CTASection";
 import ServicesSection from "../components/Home/ServicesSection";
@@ -26,8 +20,8 @@ const HomePage: React.FC = () => {
           <AncientHero />
         </div>
       </div>
-      <section className="home-section home-section--essence">
-        <EssenceSection />
+      <section className="home-section home-section--statement">
+        <StatementSection />
       </section>
 
       <section className="home-section home-section--iwant">

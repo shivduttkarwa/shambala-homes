@@ -135,9 +135,10 @@
 }
 
 .counter .digit {
-  font-family: "Cinzel", "Libre Franklin", serif;
+  font-family: var(--font-heading);
+  font-synthesis: none;
   font-size: 60px;
-  font-weight: 600;
+  font-weight: 400;
   color: rgba(212, 175, 55, 0.98);
   width: 42px;
   text-align: center;

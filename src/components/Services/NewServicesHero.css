@@ -65,7 +65,9 @@
 /* Title */
 .nsh-title {
   font-size: var(--page-hero-title-size);
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
+  font-family: var(--font-heading);
+  font-synthesis: none;
+
   font-weight: 400;
   line-height: 1.1;
   color: #ffffff;
@@ -401,9 +403,11 @@
 }
 
 .nsh-card-value {
-  font-family: "Playfair Display", "Libre Franklin", Georgia, serif;
+  font-family: var(--font-heading);
+  font-synthesis: none;
+
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 400;
   color: #ffffff;
 }
 

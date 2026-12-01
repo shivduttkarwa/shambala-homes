@@ -130,7 +130,7 @@ const TermsAndConditions: React.FC = () => {
           <section className="legal-section">
             <h2>Client Responsibilities</h2>
             <ul>
-              <li>Provide accurate and complete project inshambalation</li>
+              <li>Provide accurate and complete project information</li>
               <li>Timely review and feedback on design proposals</li>
               <li>Obtain necessary permits and approvals</li>
               <li>Ensure site access for shambala team when required</li>
@@ -180,7 +180,7 @@ const TermsAndConditions: React.FC = () => {
             <p>
               We respect client confidentiality and will not disclose project details 
               without permission. Our privacy policy governs the collection and use 
-              of personal inshambalation.
+              of personal information.
             </p>
           </section>
 
@@ -202,7 +202,7 @@ const TermsAndConditions: React.FC = () => {
           </section>
 
           <section className="legal-section">
-            <h2>Contact Inshambalation</h2>
+            <h2>Contact Information</h2>
             <p>
               Questions about these terms should be directed to:
             </p>

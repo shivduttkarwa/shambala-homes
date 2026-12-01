@@ -96,7 +96,7 @@ const ServiceTestimonials: React.FC = () => {
           onMouseMove={handleCardMouseMove}
           onMouseLeave={handleCardMouseLeave}
         >
-          <h3 className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
+          <p className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
             "Absolutely{" "}
             {/* Green, not gold: this card is #ffe66d, and --ser-color-gold
                 (#d9b57d) is lighter than it — 1.57:1, effectively invisible.
@@ -104,7 +104,7 @@ const ServiceTestimonials: React.FC = () => {
                 background, the mirror of the white-on-dark cards below. */}
             <span style={{ color: "var(--ser-color-green)" }}>exceptional</span>{" "}
             work"
-          </h3>
+          </p>
           <p className="ser-mb-8" style={{ color: "#333" }}>
             "shambala completely transformed our home. Every detail was considered,
             from the natural light flow to the choice of materials. Our space
@@ -127,11 +127,11 @@ const ServiceTestimonials: React.FC = () => {
           onMouseMove={handleCardMouseMove}
           onMouseLeave={handleCardMouseLeave}
         >
-          <h3 className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
+          <p className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
             Beyond our
             <br />
             expectations
-          </h3>
+          </p>
           <p className="ser-mb-8" style={{ color: "#333" }}>
             "The team at shambala didn&apos;t just design our office space—they
             understood our brand and created an environment where creativity
@@ -153,11 +153,11 @@ const ServiceTestimonials: React.FC = () => {
           onMouseMove={handleCardMouseMove}
           onMouseLeave={handleCardMouseLeave}
         >
-          <h3 className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
+          <p className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
             "Visionary{" "}
             <span style={{ color: "#fff" }}>design</span>{" "}
             meets reality"
-          </h3>
+          </p>
           <p className="ser-mb-8" style={{ color: "#fff" }}>
             "shambala took our vision and brought it to life in ways we never
             imagined. The attention to detail and innovative solutions made our
@@ -179,10 +179,10 @@ const ServiceTestimonials: React.FC = () => {
           onMouseMove={handleCardMouseMove}
           onMouseLeave={handleCardMouseLeave}
         >
-          <h3 className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
+          <p className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
             "Sustainable{" "}
             <span style={{ color: "#fff" }}>elegance</span>
-          </h3>
+          </p>
           <p className="ser-mb-8" style={{ color: "#fff" }}>
             "We wanted an eco-friendly home without compromising on style.
             shambala delivered perfectly with sustainable materials and smart

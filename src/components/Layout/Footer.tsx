@@ -14,7 +14,7 @@ const EMAIL = "admin@shambalahomes.com.au";
 const Footer: React.FC = () => {
   const navigate = useNavigate();
   const footerRef = useRef<HTMLElement>(null);
-  const brandTextRef = useRef<HTMLHeadingElement>(null);
+  const brandTextRef = useRef<HTMLParagraphElement>(null);
   const topSectionRef = useRef<HTMLDivElement>(null);
 
   // Footer visibility
@@ -137,7 +137,7 @@ const Footer: React.FC = () => {
 
           {/* Navigation Links */}
           <div className="shambala-footer-links-section">
-            <h3 className="shambala-footer-section-title">Explore</h3>
+            <h2 className="shambala-footer-section-title">Explore</h2>
             <div className="shambala-footer-links">
               <Link to="/services" className="shambala-footer-link">
                 Services
@@ -153,7 +153,7 @@ const Footer: React.FC = () => {
 
           {/* Contact Section */}
           <div className="shambala-footer-contact-section">
-            <h3 className="shambala-footer-section-title">Get in Touch</h3>
+            <h2 className="shambala-footer-section-title">Get in Touch</h2>
             <div className="shambala-footer-contact-info">
               <div className="shambala-contact-item">
                 <div className="shambala-contact-label">Visit Us</div>
@@ -208,7 +208,7 @@ const Footer: React.FC = () => {
 
           {/* Follow Us Section */}
           <div className="shambala-footer-follow-us-section">
-            <h3 className="shambala-footer-section-title">Follow Us</h3>
+            <h2 className="shambala-footer-section-title">Follow Us</h2>
             <div className="shambala-footer-follow-links">
               <a
                 href="/"
@@ -245,7 +245,7 @@ const Footer: React.FC = () => {
         {/* Large Brand Name at Bottom */}
         <div className="shambala-footer-brand-large">
           <div className="shambala-footer-brand-center">
-            <h1 className="shambala-footer-brand-text" ref={brandTextRef}>
+            <p className="shambala-footer-brand-text" ref={brandTextRef}>
               <div className="shambala-footer-mask">
                 <span className="shambala-footer-letter">S</span>
               </div>
@@ -270,7 +270,7 @@ const Footer: React.FC = () => {
               <div className="shambala-footer-mask">
                 <span className="shambala-footer-letter">A</span>
               </div>
-            </h1>
+            </p>
           </div>
         </div>
       </div>

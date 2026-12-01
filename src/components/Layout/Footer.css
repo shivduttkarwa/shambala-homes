@@ -61,12 +61,14 @@
 
 /* Section Titles */
 .shambala-footer-section-title {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
+  font-family: var(--font-heading);
+  font-synthesis: none;
+
   font-size: 1.125rem;
   font-weight: 400;
   color: #ffffff;
   margin: 0 0 1rem 0;
-  letter-spacing: 0.03rem;
+  letter-spacing: -0.01em;
   position: relative;
   display: inline-block;
 }
@@ -277,7 +279,9 @@
 }
 
 .shambala-footer-brand-text {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
+  font-family: var(--font-heading);
+  font-synthesis: none;
+
   font-size: 3.6rem;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.08);

@@ -113,12 +113,13 @@
 
 /* Title */
 .cta-title {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
-  font-size: clamp(2rem, calc(8 * var(--vw)), 3rem);
-  font-weight: 300;
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  font-size: var(--fs-h2);
+  font-weight: 400;
   color: var(--color-white);
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.04;
   letter-spacing: -0.02em;
   display: flex;
   flex-wrap: wrap;
@@ -134,7 +135,7 @@
   overflow: visible;
   vertical-align: bottom;
   perspective: 62.5rem;
-  padding: 0.2em 0.1em;
+  padding: 0.2em 0.02em;
 }
 
 .cta-word {
@@ -448,7 +449,7 @@
   }
 
   .cta-title {
-    font-size: clamp(2.5rem, calc(7 * var(--vw)), 3.5rem);
+    font-size: var(--fs-h2);
   }
 
   .cta-description {
@@ -487,7 +488,7 @@
   }
 
   .cta-title {
-    font-size: clamp(3rem, calc(6 * var(--vw)), 4rem);
+    font-size: var(--fs-h2);
   }
 
   .cta-description {
@@ -556,7 +557,7 @@
   }
 
   .cta-title {
-    font-size: 2.7rem;
+    font-size: var(--fs-h2);
     text-align: left;
   }
 
@@ -619,7 +620,7 @@
   }
 
   .cta-title {
-    font-size: 3.25rem;
+    font-size: var(--fs-h2);
   }
 
   .cta-description {
@@ -677,7 +678,7 @@
   }
 
   .cta-title {
-    font-size: 3.75rem;
+    font-size: var(--fs-h2);
   }
 
   .cta-description {
@@ -756,9 +757,10 @@
 }
 
 .cta-success-popup h3 {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
+  font-family: var(--font-heading);
+  font-synthesis: none;
   font-size: 1.75rem;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-green);
   margin: 0 0 0.75rem 0;
   letter-spacing: -0.02em;

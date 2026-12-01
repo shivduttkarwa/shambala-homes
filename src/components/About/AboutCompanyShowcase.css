@@ -50,12 +50,13 @@ body.about-showcase-active {
   flex-direction: column;
 }
 
-.company-showcase-heading h3 {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
+.company-showcase-heading h2 {
+  font-family: var(--font-heading);
+  font-synthesis: none;
   font-weight: 400;
-  font-size: var(--home-section-title-size, clamp(2rem, calc(4 * var(--vw)), 3.2rem));
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-h2);
+  text-transform: none;
+  letter-spacing: -0.01em;
   color: #1f1b16;
 }
 
@@ -144,10 +145,11 @@ body.about-showcase-active {
   align-self: flex-start;
 }
 
-.company-card h4 {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
-  font-size: 1.4rem;
-  text-transform: uppercase;
+.company-card h3 {
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  font-size: var(--fs-h3);
+  text-transform: none;
   margin-bottom: 0.6rem;
 }
 
@@ -205,11 +207,12 @@ body.about-showcase-active {
   );
 }
 
-.company-panel-side h2 {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
-  font-size: clamp(2rem, calc(4 * var(--vw)), 3.2rem);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+.company-panel-side h3 {
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  font-size: var(--fs-h2-sm);
+  text-transform: none;
+  letter-spacing: -0.01em;
   color: #fff;
 }
 
@@ -347,8 +350,8 @@ body.about-showcase-active {
     padding: 1.2rem;
   }
 
-  .company-card h4 {
-    font-size: 1.2rem;
+  .company-card h3 {
+    font-size: var(--fs-h3);
   }
 
   .company-card p {
@@ -360,8 +363,8 @@ body.about-showcase-active {
     padding: 1.2rem;
   }
 
-  .company-panel-side h2 {
-    font-size: clamp(1.5rem, calc(5 * var(--vw)), 2rem);
+  .company-panel-side h3 {
+    font-size: var(--fs-h2-sm);
   }
 
   .company-panel-side p {
@@ -403,8 +406,8 @@ body.about-showcase-active {
     padding: 1.4rem;
   }
 
-  .company-card h4 {
-    font-size: 1.25rem;
+  .company-card h3 {
+    font-size: var(--fs-h3);
   }
 
   .company-card p {
@@ -416,8 +419,8 @@ body.about-showcase-active {
     padding: 1.4rem;
   }
 
-  .company-panel-side h2 {
-    font-size: clamp(1.75rem, calc(5.5 * var(--vw)), 2.25rem);
+  .company-panel-side h3 {
+    font-size: var(--fs-h2-sm);
   }
 
   .company-panel-side p {
@@ -460,8 +463,8 @@ body.about-showcase-active {
     padding: 1.5rem;
   }
 
-  .company-card h4 {
-    font-size: 1.3rem;
+  .company-card h3 {
+    font-size: var(--fs-h3);
   }
 
   .company-card p {
@@ -474,8 +477,8 @@ body.about-showcase-active {
     padding: 1.5rem;
   }
 
-  .company-panel-side h2 {
-    font-size: clamp(2rem, calc(6 * var(--vw)), 2.5rem);
+  .company-panel-side h3 {
+    font-size: var(--fs-h2-sm);
   }
 
   .company-panel-side p {
@@ -515,8 +518,8 @@ body.about-showcase-active {
     padding: 1.6rem;
   }
 
-  .company-card h4 {
-    font-size: 1.35rem;
+  .company-card h3 {
+    font-size: var(--fs-h3);
   }
 
   .company-card p {
@@ -530,8 +533,8 @@ body.about-showcase-active {
     align-items: center;
   }
 
-  .company-panel-side h2 {
-    font-size: clamp(2.25rem, calc(6.5 * var(--vw)), 2.75rem);
+  .company-panel-side h3 {
+    font-size: var(--fs-h2-sm);
   }
 
   .company-panel-side p {
@@ -560,8 +563,8 @@ body.about-showcase-active {
     padding: 1.2rem;
   }
 
-  .company-card h4 {
-    font-size: 1.15rem;
+  .company-card h3 {
+    font-size: var(--fs-h3);
   }
 
   .company-card p {
@@ -585,8 +588,8 @@ body.about-showcase-active {
     padding: 1.2rem;
   }
 
-  .company-panel-side h2 {
-    font-size: clamp(1.5rem, calc(3 * var(--vw)), 2.2rem);
+  .company-panel-side h3 {
+    font-size: var(--fs-h2-sm);
   }
 
   .company-panel-side p {
@@ -621,8 +624,8 @@ body.about-showcase-active {
     padding: 1.5rem;
   }
 
-  .company-card h4 {
-    font-size: 1.3rem;
+  .company-card h3 {
+    font-size: var(--fs-h3);
   }
 
   .company-card p {
@@ -633,8 +636,8 @@ body.about-showcase-active {
     padding: 1.5rem;
   }
 
-  .company-panel-side h2 {
-    font-size: clamp(1.75rem, calc(3.5 * var(--vw)), 2.75rem);
+  .company-panel-side h3 {
+    font-size: var(--fs-h2-sm);
   }
 
   .company-panel-side p {
@@ -663,8 +666,8 @@ body.about-showcase-active {
     padding: 1.6rem;
   }
 
-  .company-card h4 {
-    font-size: 1.35rem;
+  .company-card h3 {
+    font-size: var(--fs-h3);
   }
 
   .company-card p {
@@ -675,8 +678,8 @@ body.about-showcase-active {
     padding: 1.6rem;
   }
 
-  .company-panel-side h2 {
-    font-size: clamp(2rem, calc(4 * var(--vw)), 3rem);
+  .company-panel-side h3 {
+    font-size: var(--fs-h2-sm);
   }
 
   .company-panel-side p {

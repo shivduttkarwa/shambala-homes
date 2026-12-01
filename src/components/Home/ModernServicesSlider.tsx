@@ -537,6 +537,7 @@ const ModernServicesSlider: React.FC = () => {
                     {slide.tag && <p className="mss-tag">{slide.tag}</p>}
                     {slide.id === 1 ? (
                       <TiltTextGsap
+                        tag="h3"
                         startTrigger="top 80%"
                         endTrigger="bottom -1000%"
                         className="mss-title mss-title-tilt"
@@ -575,9 +576,9 @@ const ModernServicesSlider: React.FC = () => {
           </div>
 
             <div className="mss-slider-pagination-area">
-              <h5 className="mss-slide-range mss-one">01</h5>
+              <p className="mss-slide-range mss-one">01</p>
               <div className="mss-swiper-pagination mss-swiper-pagination-progressbar mss-swiper-pagination-horizontal"></div>
-              <h5 className="mss-slide-range mss-three">05</h5>
+              <p className="mss-slide-range mss-three">05</p>
             </div>
           </Swiper>
         </div>

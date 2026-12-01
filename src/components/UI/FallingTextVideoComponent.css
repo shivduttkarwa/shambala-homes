@@ -34,7 +34,8 @@
 
 .ftv-text-left,
 .ftv-text-right {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
+  font-family: var(--font-heading);
+  font-synthesis: none;
   /* All four breakpoints below are the previous values × 0.8. */
   font-size: clamp(3.2rem, calc(6.4 * var(--vw)), 11.2rem);
   /* 400 is the lightest Bona Nova SC ships (400/700 only). The previous 500

@@ -85,11 +85,13 @@
 .mss-title-area .mss-title-tilt {
   margin-top: 28px;
   color: #fff;
-  font-size: clamp(2.4rem, calc(4.8 * var(--vw)), 3.7rem);
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
-  font-weight: 430;
-  line-height: 1.1;
-  text-transform: uppercase;
+  font-size: var(--fs-h2-sm);
+  font-family: var(--font-heading);
+  font-synthesis: none;
+
+  font-weight: 400;
+  line-height: 1.06;
+  text-transform: none;
   margin-bottom: 18px;
   margin-left: -4px;
   text-decoration: none;
@@ -166,7 +168,7 @@
 @media (min-width: 1024px) {
   .mss-title-area .mss-title,
   .mss-title-area .mss-title-tilt {
-    font-size: clamp(2.4rem, calc(4 * var(--vw)), 3.7rem);
+    font-size: var(--fs-h2-sm);
   }
 
   .mss-disc {
@@ -186,7 +188,7 @@
 
   .mss-title-area .mss-title,
   .mss-title-area .mss-title-tilt {
-    font-size: clamp(2.2rem, calc(4 * var(--vw)), 3.3rem);
+    font-size: var(--fs-h2-sm);
     margin-top: 22px;
     margin-bottom: 16px;
     min-height: 2.3em;
@@ -209,7 +211,7 @@
 
   .mss-title-area .mss-title,
   .mss-title-area .mss-title-tilt {
-    font-size: clamp(2rem, calc(3.6 * var(--vw)), 3.1rem);
+    font-size: var(--fs-h2-sm);
     margin-top: 18px;
     margin-bottom: 14px;
     min-height: 2.1em;
@@ -528,7 +530,7 @@
   .mss-title-area .mss-title-tilt {
     margin-top: clamp(25px, calc(4 * var(--vw)), 35px) !important;
     margin-bottom: clamp(25px, calc(4 * var(--vw)), 35px) !important;
-    font-size: clamp(2.8rem, calc(7 * var(--vw)), 4rem) !important;
+    font-size: var(--fs-h2-sm) !important;
     font-weight: 290 !important;
     min-height: 2.4em;
     max-width: 18ch;
@@ -583,10 +585,10 @@
 @media screen and (max-width: 767px) {
   .mss-title-area .mss-title,
   .mss-title-area .mss-title-tilt {
-    font-size: clamp(2.5rem, calc(8 * var(--vw)), 3.5rem) !important;
+    font-size: var(--fs-h2-sm) !important;
     font-weight: 600 !important;
-    letter-spacing: 0.04em !important;
-    line-height: 1.15 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.06 !important;
     margin-top: 20px !important;
     margin-bottom: 15px !important;
   }

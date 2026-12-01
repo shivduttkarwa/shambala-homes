@@ -223,7 +223,7 @@ const NewServicesHero: React.FC = () => {
                 if (el) titleLineRefs.current[0] = el;
               }}
             >
-              CREATE SOMETHING
+              Create Something
             </span>
           </span>
           <span className="nsh-title-line">

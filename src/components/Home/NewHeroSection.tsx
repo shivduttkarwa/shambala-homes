@@ -196,20 +196,16 @@ const NewHeroSectionContent: React.FC = () => {
         <div className="hero-content">
           <div className="hero-text-wrapper">
             <h1 className="hero-main-title">
-              {/* Break after "DREAMS", not after "INTO". At the shared hero
-                  size "CRAFTING DREAMS INTO" needs ~1065px but the wrapper caps
-                  at 900px, so it wrapped — turning the two-line design into
-                  three. Same words, balanced across the two masks. */}
-              <div className="hero-title-mask">
+              <span className="hero-title-mask">
                 <span ref={titleLine1Ref} className="hero-title-line">
-                  CRAFTING DREAMS
+                  Crafting Dreams
                 </span>
-              </div>
-              <div className="hero-title-mask">
+              </span>
+              <span className="hero-title-mask">
                 <span ref={titleLine2Ref} className="hero-title-line">
-                  INTO <span className="hero-highlight">Reality</span>
+                  Into <span className="hero-highlight">Reality</span>
                 </span>
-              </div>
+              </span>
             </h1>
 
             <p ref={descriptionRef} className="hero-description">
@@ -224,7 +220,7 @@ const NewHeroSectionContent: React.FC = () => {
                 <div key={index} className="hero-value-item">
                   <div className="hero-value-icon">{value.icon}</div>
                   <div className="hero-value-content">
-                    <div className="hero-value-title">{value.title}</div>
+                    <h2 className="hero-value-title">{value.title}</h2>
                     <div className="hero-value-description">
                       {value.description}
                     </div>

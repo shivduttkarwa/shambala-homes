@@ -290,7 +290,7 @@ const ShambalaServices: React.FC = () => {
 
 
                   <p data-gsap="fade-up" data-gsap-delay="0.1" className="shambala-services__subtitle">{slides[previousSlide].subtitle}</p>
-                  <h2 data-gsap="fade-up" data-gsap-delay="0.2" className="shambala-services__title">{slides[previousSlide].title}</h2>
+                  <h3 data-gsap="fade-up" data-gsap-delay="0.2" className="shambala-services__title">{slides[previousSlide].title}</h3>
                   <p data-gsap="fade-up" data-gsap-delay="0.3" className="shambala-services__description">{slides[previousSlide].description}</p>
 
                   <div data-gsap="fade-up" data-gsap-delay="0.4" className="shambala-services__features">
@@ -333,7 +333,7 @@ const ShambalaServices: React.FC = () => {
 
 
                 <p data-gsap="fade-up" data-gsap-delay="0.1" className="shambala-services__subtitle">{slides[currentSlide].subtitle}</p>
-                <h2 data-gsap="fade-up" data-gsap-delay="0.2" className="shambala-services__title">{slides[currentSlide].title}</h2>
+                <h3 data-gsap="fade-up" data-gsap-delay="0.2" className="shambala-services__title">{slides[currentSlide].title}</h3>
                 <p data-gsap="fade-up" data-gsap-delay="0.3" className="shambala-services__description">{slides[currentSlide].description}</p>
 
                 <div data-gsap="fade-up" data-gsap-delay="0.4" className="shambala-services__features">

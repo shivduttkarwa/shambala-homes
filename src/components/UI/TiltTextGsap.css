@@ -1,14 +1,14 @@
 /* TiltTextGsap Component Styles */
 
 .tilt-text-heading {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif !important;
-  text-transform: uppercase !important;
-  /* No tracking. Bona Nova SC is small-caps and carries its own spacing. */
-  letter-spacing: 0 !important;
-  line-height: 1.2 !important;
+  font-family: var(--font-heading) !important;
+  font-synthesis: none;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.04 !important;
   white-space: normal !important;
-  font-size: clamp(2rem, calc(4 * var(--vw)), 3.2rem);
-  font-weight: 360; /* 40% lighter than previous 600 weight */
+  font-size: var(--fs-h2);
+  font-weight: 400;
   color: var(--text);
   margin: 0;
   display: flex;
@@ -47,8 +47,8 @@
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .tilt-text-heading {
-    font-size: clamp(2.5rem, calc(8 * var(--vw)), 3.5rem);
-    line-height: 1.15;
+    font-size: var(--fs-h2);
+    line-height: 1.04;
     text-align: center;
     overflow: visible;
     justify-content: center;

@@ -50,7 +50,7 @@ const ProjectModernSlider: React.FC = () => {
       mobileImage: `${publicUrl}images/home/project-create-mobile.webp`,
       alt: "New contemporary Queensland home glowing at blue hour",
       tag: "NEW HOME ARCHITECTURE",
-      title: "CREATE",
+      title: "Create",
       description:
         "We design new homes that feel calm, bright, and intentional—shaped around your lifestyle, site conditions, and long-term goals with clear, build-ready documentation.",
       buttonText: "Explore Homes",
@@ -61,7 +61,7 @@ const ProjectModernSlider: React.FC = () => {
       mobileImage: `${publicUrl}images/home/project-refine-mobile.webp`,
       alt: "Queensland character home with a contemporary garden extension",
       tag: "RENOVATION & EXTENSION",
-      title: "REFINE",
+      title: "Refine",
       description:
         "We rework existing spaces with smart planning, modern materials, and careful detailing—opening up light, improving flow, and adding value without losing character.",
       buttonText: "View Renovations",
@@ -72,7 +72,7 @@ const ProjectModernSlider: React.FC = () => {
       mobileImage: `${publicUrl}images/home/project-finish-mobile.webp`,
       alt: "Bespoke Australian interior opening to a subtropical courtyard",
       tag: "INTERIOR ARCHITECTURE",
-      title: "FINISH",
+      title: "Finish",
       description:
         "From joinery and lighting to surfaces and styling, we craft cohesive interiors that feel warm, functional, and ready for everyday life.",
       buttonText: "See Interiors",
@@ -520,9 +520,9 @@ const ProjectModernSlider: React.FC = () => {
           </div>
 
           <div className="pms-slider-pagination-area">
-            <h5 className="pms-slide-range pms-one">01</h5>
+            <p className="pms-slide-range pms-one">01</p>
             <div className="pms-swiper-pagination pms-swiper-pagination-progressbar pms-swiper-pagination-horizontal"></div>
-            <h5 className="pms-slide-range pms-three">03</h5>
+            <p className="pms-slide-range pms-three">03</p>
           </div>
         </Swiper>
       </div>

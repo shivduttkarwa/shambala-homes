@@ -118,11 +118,11 @@
 }
 
 .i-want-section__card-title {
-  font-size: 2.8rem;
+  font-size: var(--fs-h2-sm);
   font-weight: 800;
   color: #1A1A1A;
   margin: 0 0 1rem 0;
-  line-height: 1.2;
+  line-height: 1.06;
   transition: all 0.3s ease;
   letter-spacing: -0.01em;
 }
@@ -219,7 +219,7 @@
   }
 
   .i-want-section__card-title {
-    font-size: 3rem;
+    font-size: var(--fs-h2-sm);
   }
 
   .i-want-section__card-subtitle {
@@ -254,7 +254,7 @@
   }
 
   .i-want-section__card-title {
-    font-size: 3.2rem;
+    font-size: var(--fs-h2-sm);
   }
 
   .i-want-section__card-subtitle {
@@ -300,7 +300,7 @@
   }
 
   .i-want-section__card-title {
-    font-size: 3.5rem;
+    font-size: var(--fs-h2-sm);
   }
 
   .i-want-section__card-subtitle {
@@ -349,7 +349,7 @@
   }
 
   .i-want-section__card-title {
-    font-size: 4rem;
+    font-size: var(--fs-h2-sm);
   }
 
   .i-want-section__card-subtitle {

@@ -9,8 +9,8 @@
      ≥ 480px    15px     large phones
      ≥ 768px    15.5px   tablets
      ≥ 1024px   16px     laptops — the width the design is tuned at
-     ≥ 1280px   13px     large laptops / small desktops
-     ≥ 1536px   15px     large desktops — final step; sizing stops scaling past 1640px (see --vw)
+     ≥ 1280px   15px     large laptops / small desktops
+     ≥ 1536px   16px     large desktops — final step; sizing stops scaling past 1640px (see --vw)
 
    1024–1280 holds the current 16px baseline, so the width the design was
    built against renders exactly as it does today. The scale only departs
@@ -40,19 +40,62 @@ html {
 
 @media (min-width: 1280px) {
   html {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
 @media (min-width: 1536px) {
   html {
-    font-size: 15px;
+    font-size: 16px;
   }
 }
 
 body {
   margin: 0;
   font-family: "Nunito", sans-serif;
+}
+
+/* Instrument Serif ships a single weight, so bold must not be faked. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+}
+
+/* Every page hero title shares one size and a light, soft-shadowed rendering. */
+.ancient-hero-title,
+.about-hero .hero-main-title,
+.nsh-title,
+.cup-hero-title,
+.legal-header h1 {
+  font-size: var(--fs-display) !important;
+  line-height: 1.02;
+  font-weight: 400;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.22) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:is(.ancient-hero-title, .about-hero .hero-main-title, .nsh-title, .cup-hero-title, .legal-header h1) * {
+  font-size: inherit !important;
+  text-shadow: inherit !important;
+}
+
+/* Reveal masks clip at the line box, so extend them to keep serif descenders (g, y, p) visible. */
+:is(.ancient-hero-title .line-mask, .hero-title-mask, .nsh-title-line, .tilt-text-word) {
+  padding-bottom: 0.18em !important;
+  margin-bottom: -0.18em !important;
+}
+
+.cup-hero-title {
+  padding-bottom: 0.18em;
+  margin-bottom: calc(1rem - 0.18em) !important;
 }
 
 /* Site background layer comes from index.html; desktop swaps in the paint texture. */
@@ -83,6 +126,13 @@ code {
 :root {
   /* Use instead of vw for sizing: grows with the viewport until 1640px, then stops. */
   --vw: min(1vw, 16.4px);
+  --font-heading: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  /* Heading scale, matched to the statement section and capped with --vw. */
+  --fs-display: clamp(2.75rem, calc(12.5 * var(--vw)), 4.5rem);
+  --fs-h2: clamp(2.5rem, calc(11 * var(--vw)), 3.75rem);
+  --fs-h2-sm: clamp(2.25rem, calc(9.5 * var(--vw)), 3.25rem);
+  --fs-h3: clamp(1.5rem, calc(6.4 * var(--vw)), 1.9rem);
 
   /* Neutrals */
   --color-off-white: #f7f7f2;
@@ -117,6 +167,24 @@ code {
   --accent-seafoam: #b5ead7;
 }
 
+@media (min-width: 768px) {
+  :root {
+    --fs-display: clamp(3.5rem, calc(7.2 * var(--vw)), 8rem);
+    --fs-h2: clamp(3rem, calc(6 * var(--vw)), 5rem);
+    --fs-h2-sm: clamp(2.6rem, calc(4.8 * var(--vw)), 4rem);
+    --fs-h3: clamp(1.6rem, calc(2.8 * var(--vw)), 2.1rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-display: calc(7.4 * var(--vw));
+    --fs-h2: calc(5.2 * var(--vw));
+    --fs-h2-sm: calc(3.9 * var(--vw));
+    --fs-h3: clamp(1.6rem, calc(2 * var(--vw)), 2.25rem);
+  }
+}
+
 /* Home page section overlays + CTA theme hooks */
 /* ===========================================================================
    PAGE HERO TYPE SCALE — one scale for the About, Services and Contact heroes.
@@ -131,29 +199,17 @@ code {
    Change these two values to retune all three heroes together.
    =========================================================================== */
 :root {
-  --page-hero-title-size: clamp(2.125rem, calc(5.1 * var(--vw)), 5.1rem);
+  --page-hero-title-size: var(--fs-display);
   --page-hero-body-size: clamp(1rem, calc(1.3 * var(--vw)), 1.35rem);
 }
 
 .home-section {
   position: relative;
-  --home-section-title-size: clamp(2rem, calc(4 * var(--vw)), 3.2rem);
+  --home-section-title-size: var(--fs-h2);
   --ab-text-color: #1f1b16;
   --ab-icon-color: #1f1b16;
   --ab-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
   --ab-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.2);
-}
-
-@media (min-width: 1600px) {
-  .home-section {
-    --home-section-title-size: clamp(2.6rem, calc(5.2 * var(--vw)), 4.16rem);
-  }
-}
-
-@media (max-width: 768px) {
-  .home-section {
-    --home-section-title-size: clamp(2.5rem, calc(8 * var(--vw)), 3.5rem);
-  }
 }
 
 .home-section::before {

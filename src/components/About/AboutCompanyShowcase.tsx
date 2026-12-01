@@ -217,7 +217,7 @@ const AboutCompanyShowcase: React.FC = () => {
   return (
     <section className="company-showcase" ref={sectionRef}>
       <div className="company-showcase-heading">
-        <TiltTextGsap tag="h3" startTrigger="top 95%" endTrigger="top 70%">
+        <TiltTextGsap startTrigger="top 95%" endTrigger="top 70%">
           The Shambala Approach
         </TiltTextGsap>
         <p
@@ -259,7 +259,7 @@ const AboutCompanyShowcase: React.FC = () => {
                       className={`company-card company-card-${idx === 0 ? "left" : "right"}`}
                       style={{ backgroundColor: card.color }}
                     >
-                      <h4>{card.title}</h4>
+                      <h3>{card.title}</h3>
                       <p>{card.body}</p>
                     </div>
                   ))}
@@ -267,7 +267,7 @@ const AboutCompanyShowcase: React.FC = () => {
 
                 <div className="company-panel-side">
                   <span className="company-panel-kicker">{panel.title}</span>
-                  <h2>{panel.sideTitle}</h2>
+                  <h3>{panel.sideTitle}</h3>
                   <p>{panel.sideDescription}</p>
                   <ul>
                     {panel.bullets.map((item) => (

@@ -214,7 +214,8 @@
 /* Typography */
 /* Acts as the reveal mask for .eyebrow-text. Its margin-bottom stays out here on the mask, so the translated text is fully clipped rather than showing through the gap below it. */
 .eyebrow {
-  font-family: "Cinzel", "Libre Franklin", serif;
+  font-family: var(--font-heading);
+  font-synthesis: none;
   font-size: 0.7rem;
   letter-spacing: 0.3em;
   color: rgba(255, 255, 255, 0.95);
@@ -232,21 +233,18 @@
 }
 
 .ancient-hero-title {
-  font-family: "Bona Nova SC", "Libre Franklin", sans-serif;
-  font-size: 2.5rem;
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  font-size: var(--fs-display);
   font-weight: 400;
-  line-height: 1.1;
-  /* One value for every width. This used to be redeclared at 768/1024/1280/
-     1536/1700 (0.05 → 0.1em), so editing the base did nothing on desktop.
-     Bona Nova SC is a small-caps face and already carries its own spacing —
-     the old tracking pushed it into looking like separated letters. */
-  letter-spacing: 0.01em;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
   margin-bottom: 1.25rem;
   width: 100%;
   max-width: 100%;
   overflow-wrap: break-word;
   word-wrap: break-word;
-  text-transform: uppercase;
+  text-transform: none;
 
 }
 
@@ -297,7 +295,8 @@
   border: 1px solid rgba(212, 175, 55, 0.6);
   color: var(--gold);
   text-decoration: none;
-  font-family: "Cinzel", "Libre Franklin", serif;
+  font-family: var(--font-heading);
+  font-synthesis: none;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -455,7 +454,7 @@
   }
 
   .ancient-hero-title {
-    font-size: 3.5rem;
+    font-size: var(--fs-display);
 
   }
 
@@ -516,12 +515,12 @@
 
   .gateway {
     padding: 2.584rem 1.938rem;
-    max-width: 581px;
+    max-width: min(92vw, 72rem);
 
   }
 
   .ancient-hero-title {
-    font-size: 3.23rem;
+    font-size: var(--fs-display);
     margin-bottom: 0.969rem;
 
   }
@@ -593,12 +592,12 @@
 
   .gateway {
     padding: 3.4rem 2.55rem;
-    max-width: 765px;
+    max-width: min(92vw, 72rem);
 
   }
 
   .ancient-hero-title {
-    font-size: 4.25rem;
+    font-size: var(--fs-display);
     margin-bottom: 1.275rem;
 
   }
@@ -646,12 +645,12 @@
 /* ============================================ LARGE SCREENS (1440px+) ============================================ */
 @media (min-width: 1440px) {
   .ancient-hero-title {
-    font-size: 6rem;
+    font-size: var(--fs-display);
 
   }
 
   .gateway {
-    max-width: 1000px;
+    max-width: min(92vw, 72rem);
 
   }
 
@@ -663,7 +662,7 @@
 
 }
 
-/* ============================================ LARGE SCREENS (1536px-1699px) - Adjusted Sizes ============================================ */
+/* ============================================ LARGE SCREENS (1536px+) - Adjusted Sizes ============================================ */
 @media (min-width: 1536px) {
   .sanctuary__content {
     padding: 3.15rem;
@@ -672,12 +671,12 @@
 
   .gateway {
     padding: 3.15rem 2.36rem;
-    max-width: 787px;
+    max-width: min(92vw, 72rem);
 
   }
 
   .ancient-hero-title {
-    font-size: 4.73rem;
+    font-size: var(--fs-display);
     margin-bottom: 1.18rem;
 
   }
