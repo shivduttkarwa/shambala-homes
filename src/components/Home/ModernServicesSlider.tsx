@@ -1,226 +1,596 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Parallax, Navigation, Pagination, Keyboard } from "swiper/modules";
+import {
+  Autoplay,
+  Parallax,
+  Navigation,
+  Pagination,
+  Keyboard,
+} from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
+import "swiper/css/autoplay";
 import "swiper/css/parallax";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
-import DragBtn from "../Projects/DragBtn";
-import { useReveal } from "../../lib/useReveal";
 import "./ModernServicesSlider.css";
+import TiltTextGsap from "../UI/TiltTextGsap";
+import DragBtn from "../Projects/DragBtn";
+import AestheticButton from "../UI/AestheticButton";
 
 const publicUrl = import.meta.env.BASE_URL;
 
-interface Service {
-  id: string;
-  tag: string;
+interface SlideData {
+  id: number;
+  desktopImage: string;
+  mobileImage: string;
+  imageAlt: string;
+  tag?: string;
   title: string;
   description: string;
-  cta: string;
-  alt: string;
+  buttonText: string;
+  boxColor: string;
 }
 
-const services: Service[] = [
-  {
-    id: "custom-residences",
-    tag: "Bespoke home design",
-    title: "Custom residences",
-    description:
-      "Concept-to-detail design tailored to your site, climate and lifestyle, with planning-ready documentation and curated material palettes.",
-    cta: "Start your project",
-    alt: "Bespoke Queensland residence opening to a landscaped outdoor living area",
-  },
-  {
-    id: "feasibility-yield",
-    tag: "Development strategy",
-    title: "Feasibility & yield",
-    description:
-      "Yield studies, staging plans and approvals sequencing that align capital, construction and risk to unlock ROI across multi-dwelling schemes.",
-    cta: "Discuss your vision",
-    alt: "Australian architects reviewing a landscaped multi-dwelling feasibility model",
-  },
-  {
-    id: "interior-systems",
-    tag: "Interior architecture",
-    title: "Interior systems",
-    description:
-      "Joinery, lighting and material systems that translate your brand into daily comfort, with room-by-room kits and tender-ready schedules.",
-    cta: "Get in touch",
-    alt: "Custom spotted-gum joinery and integrated lighting in a Queensland interior",
-  },
-  {
-    id: "passive-first",
-    tag: "Sustainability & systems",
-    title: "Passive first",
-    description:
-      "Solar strategy, smart systems and passive-first envelopes to cut operating costs without compromising comfort or aesthetics.",
-    cta: "Request a consultation",
-    alt: "Passive-first Queensland home with deep eaves, timber screens and solar panels",
-  },
-  {
-    id: "aftercare-styling",
-    tag: "Post-occupancy & styling",
-    title: "Aftercare & styling",
-    description:
-      "Styling, art direction and continuous tuning so your space performs, feels curated and stays aligned to your lifestyle long-term.",
-    cta: "Book a call",
-    alt: "Interior designer and homeowner refining a completed Australian living room",
-  },
-];
-
-const image = (id: string, size: "desktop" | "mobile") =>
-  `${publicUrl}images/services/${id}-${size}.webp`;
-const pad = (n: number) => String(n).padStart(2, "0");
-const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
-
 const ModernServicesSlider: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<HTMLDivElement>(null);
-  const pointerRef = useRef({ x: 0, y: 0 });
-  const [dragMode, setDragMode] = useState(false);
-  const [dragging, setDragging] = useState(false);
-  const [reduced] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  useReveal(sectionRef);
+  const swiperRef = useRef<SwiperType | null>(null);
+  const sliderSectionRef = useRef<HTMLElement>(null);
+  const dragBtnRef = useRef<HTMLDivElement>(null);
+  const [isInSection, setIsInSection] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [, setDragPosition] = useState({ x: 0, y: 0 });
+  const [showDragBtn, setShowDragBtn] = useState(false);
+  const [isOverNavButton, setIsOverNavButton] = useState(false);
+  const animationFrameRef = useRef<number | null>(null);
+  const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
 
-  const placeDragBtn = useCallback(() => {
-    const el = dragRef.current;
-    if (!el) return;
-    el.style.left = `${pointerRef.current.x}px`;
-    el.style.top = `${pointerRef.current.y}px`;
+  const slidesData: SlideData[] = [
+    {
+      id: 1,
+      desktopImage: `${publicUrl}images/services/custom-residences-desktop.webp`,
+      mobileImage: `${publicUrl}images/services/custom-residences-mobile.webp`,
+      imageAlt: "Bespoke Queensland residence opening to a landscaped outdoor living area",
+      tag: "BESPOKE HOME DESIGN",
+      title: "Custom Residences",
+      description:
+        "Concept-to-detail design tailored to your site, climate, and lifestyle with planning-ready documentation and curated material palettes.",
+      buttonText: "Start Your Project",
+      boxColor: "rgba(71, 97, 77, 0.9)", // ser green
+    },
+    {
+      id: 2,
+      desktopImage: `${publicUrl}images/services/feasibility-yield-desktop.webp`,
+      mobileImage: `${publicUrl}images/services/feasibility-yield-mobile.webp`,
+      imageAlt: "Australian architects reviewing a landscaped multi-dwelling feasibility model",
+      tag: "DEVELOPMENT STRATEGY",
+      title: "Feasibility & Yield",
+      description:
+        "Yield studies, staging plans, and approvals sequencing that align capital, construction, and risk to unlock ROI across multi-dwelling schemes.",
+      buttonText: "Discuss Your Vision",
+      boxColor: "rgba(217, 181, 125, 0.9)", // gold
+    },
+    {
+      id: 3,
+      desktopImage: `${publicUrl}images/services/interior-systems-desktop.webp`,
+      mobileImage: `${publicUrl}images/services/interior-systems-mobile.webp`,
+      imageAlt: "Custom spotted-gum joinery and integrated lighting in a Queensland interior",
+      tag: "INTERIOR ARCHITECTURE",
+      title: "Interior Systems",
+      description:
+        "Joinery, lighting, and material systems that translate your brand into daily comfort, with room-by-room kits and tender-ready schedules.",
+      buttonText: "Get in Touch",
+      boxColor: "rgba(134, 127, 120, 0.9)", // tertiary brown
+    },
+    {
+      id: 4,
+      desktopImage: `${publicUrl}images/services/passive-first-desktop.webp`,
+      mobileImage: `${publicUrl}images/services/passive-first-mobile.webp`,
+      imageAlt: "Passive-first Queensland home with deep eaves, timber screens and solar panels",
+      tag: "SUSTAINABILITY & SYSTEMS",
+      title: "Passive First",
+      description:
+        "Solar strategy, smart systems, and passive-first envelopes to cut operating costs without compromising comfort or aesthetics.",
+      buttonText: "Request Consultation",
+      boxColor: "rgba(71, 97, 77, 0.9)", // green repeat for coherence
+    },
+    {
+      id: 5,
+      desktopImage: `${publicUrl}images/services/aftercare-styling-desktop.webp`,
+      mobileImage: `${publicUrl}images/services/aftercare-styling-mobile.webp`,
+      imageAlt: "Interior designer and homeowner refining a completed Australian living room",
+      tag: "POST-OCCUPANCY & STYLING",
+      title: "Aftercare & Styling",
+      description:
+        "Styling, art direction, and continuous tuning so your space performs, feels curated, and stays aligned to your lifestyle long-term.",
+      buttonText: "Book a Call",
+      boxColor: "rgba(201, 192, 173, 0.9)", // soft gold
+    },
+  ];
+
+  // Smooth cursor following with requestAnimationFrame
+  const updateDragButtonPosition = useCallback((x: number, y: number) => {
+    if (!dragBtnRef.current) return;
+    const rect = sliderSectionRef.current?.getBoundingClientRect();
+    const clampX = rect ? Math.min(Math.max(x, rect.left), rect.right) : x;
+    const clampY = rect ? Math.min(Math.max(y, rect.top), rect.bottom) : y;
+
+    if (animationFrameRef.current) {
+      cancelAnimationFrame(animationFrameRef.current);
+    }
+
+    animationFrameRef.current = requestAnimationFrame(() => {
+      if (dragBtnRef.current) {
+        dragBtnRef.current.style.left = `${clampX}px`;
+        dragBtnRef.current.style.top = `${clampY - 15}px`; // Position slightly above cursor
+      }
+    });
   }, []);
 
-  useLayoutEffect(() => {
-    if (dragMode) placeDragBtn();
-  }, [dragMode, placeDragBtn]);
+  // Handle mouse enter/leave for drag button
+  useEffect(() => {
+    const handleMouseEnter = (e: MouseEvent) => {
+      setIsInSection(true);
+      if (!isOverNavButton) {
+        setShowDragBtn(true);
+        document.body.style.cursor = "none"; // Hide cursor completely
+        lastPointerRef.current = { x: e.clientX, y: e.clientY };
+        updateDragButtonPosition(e.clientX, e.clientY);
+      }
+    };
+
+    const handleMouseLeave = () => {
+      setIsInSection(false);
+      setShowDragBtn(false);
+      setIsDragging(false);
+      document.body.style.cursor = "default"; // Restore cursor
+
+      const section = sliderSectionRef.current;
+      if (section) {
+        section.classList.remove("mss-show-cursor");
+      }
+    };
+
+    // Global mouse move handler to detect when leaving section bounds
+    const handleGlobalMouseMove = (e: MouseEvent) => {
+      if (isInSection) {
+        const section = sliderSectionRef.current;
+        if (section) {
+          const rect = section.getBoundingClientRect();
+          const { clientX, clientY } = e;
+
+          // If mouse is outside section bounds, trigger leave
+          if (
+            clientX < rect.left ||
+            clientX > rect.right ||
+            clientY < rect.top ||
+            clientY > rect.bottom
+          ) {
+            setIsInSection(false);
+            setShowDragBtn(false);
+            setIsDragging(false);
+            document.body.style.cursor = "default";
+            section.classList.remove("mss-show-cursor");
+          }
+        }
+      }
+    };
+
+    const section = sliderSectionRef.current;
+    if (section) {
+      section.addEventListener("mouseenter", handleMouseEnter);
+      section.addEventListener("mouseleave", handleMouseLeave);
+      document.addEventListener("mousemove", handleGlobalMouseMove);
+    }
+
+    return () => {
+      if (section) {
+        section.removeEventListener("mouseenter", handleMouseEnter);
+        section.removeEventListener("mouseleave", handleMouseLeave);
+      }
+      document.removeEventListener("mousemove", handleGlobalMouseMove);
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+      document.body.style.cursor = "default"; // Ensure cursor is restored
+    };
+  }, [isOverNavButton, isInSection, updateDragButtonPosition]);
+
+  // Handle mouse move for drag button position
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      lastPointerRef.current = { x: e.clientX, y: e.clientY };
+      if (isInSection && !isOverNavButton) {
+        setDragPosition({ x: e.clientX, y: e.clientY });
+        updateDragButtonPosition(e.clientX, e.clientY);
+
+        // Check if drag button overlaps with any buttons
+        // Drag button is 104x104px and positioned at cursor - 15px Y offset
+        const dragBtnCenterX = e.clientX;
+        const dragBtnCenterY = e.clientY - 15;
+
+        const buttonElements = document.querySelectorAll(
+          ".mss-swiper-button-next, .mss-swiper-button-prev, .mss-cta, .mss-creative-slide--btn, .mss-creative-btn--circle, .home-benefits-cta"
+        );
+        let overButton = false;
+
+        buttonElements.forEach((button) => {
+          const rect = button.getBoundingClientRect();
+          // Add some padding to make collision detection more stable
+          const padding = 10;
+          if (
+            dragBtnCenterX >= rect.left - padding &&
+            dragBtnCenterX <= rect.right + padding &&
+            dragBtnCenterY >= rect.top - padding &&
+            dragBtnCenterY <= rect.bottom + padding
+          ) {
+            overButton = true;
+          }
+        });
+
+        if (overButton && showDragBtn) {
+          setShowDragBtn(false);
+          // Add CSS class to show pointer cursor
+          const sliderElement = sliderSectionRef.current;
+          if (sliderElement) {
+            sliderElement.classList.add("mss-show-cursor");
+          }
+        } else if (!overButton && !showDragBtn) {
+          setShowDragBtn(true);
+          // Remove CSS class to hide cursor
+          const sliderElement = sliderSectionRef.current;
+          if (sliderElement) {
+            sliderElement.classList.remove("mss-show-cursor");
+          }
+        }
+      }
+    };
+
+    if (isInSection && !isOverNavButton) {
+      document.addEventListener("mousemove", handleMouseMove);
+    }
+
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, [isInSection, isOverNavButton, showDragBtn, updateDragButtonPosition]);
 
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!isInSection || !showDragBtn) {
+      document.body.style.cursor = "default";
+    }
+  }, [isInSection, showDragBtn]);
 
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || !finePointer.matches) return;
-      pointerRef.current = { x: e.clientX, y: e.clientY };
-      const overControl = !!(e.target as Element).closest("a, button");
-      setDragMode(!overControl);
-      placeDragBtn();
+  // Check if mouse is over navigation buttons and slide buttons
+  useEffect(() => {
+    const handleButtonEnter = () => {
+      setIsOverNavButton(true);
+      setShowDragBtn(false);
+      document.body.style.cursor = "pointer"; // Show pointer for buttons
     };
-    const onLeave = () => {
-      setDragMode(false);
-      setDragging(false);
-    };
-    const onDown = (e: PointerEvent) => {
-      if (e.pointerType === "mouse" && !(e.target as Element).closest("a, button")) setDragging(true);
-    };
-    const onUp = () => setDragging(false);
 
-    stage.addEventListener("pointermove", onMove);
-    stage.addEventListener("pointerleave", onLeave);
-    stage.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointercancel", onUp);
+    const handleButtonLeave = () => {
+      setIsOverNavButton(false);
+      if (isInSection) {
+        setShowDragBtn(true);
+        document.body.style.cursor = "none"; // Hide cursor again
+      } else {
+        document.body.style.cursor = "default"; // Restore cursor
+      }
+    };
+
+    const nextButton = document.querySelector(".mss-swiper-button-next");
+    const prevButton = document.querySelector(".mss-swiper-button-prev");
+    const slideButtons = document.querySelectorAll(
+      ".mss-creative-slide--btn, .mss-creative-btn--circle, .mss-cta, .home-benefits-cta"
+    );
+
+    // Navigation buttons
+    if (nextButton) {
+      nextButton.addEventListener("mouseenter", handleButtonEnter);
+      nextButton.addEventListener("mouseleave", handleButtonLeave);
+    }
+    if (prevButton) {
+      prevButton.addEventListener("mouseenter", handleButtonEnter);
+      prevButton.addEventListener("mouseleave", handleButtonLeave);
+    }
+
+    // Slide buttons
+    slideButtons.forEach((button) => {
+      button.addEventListener("mouseenter", handleButtonEnter);
+      button.addEventListener("mouseleave", handleButtonLeave);
+    });
+
     return () => {
-      stage.removeEventListener("pointermove", onMove);
-      stage.removeEventListener("pointerleave", onLeave);
-      stage.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onUp);
+      if (nextButton) {
+        nextButton.removeEventListener("mouseenter", handleButtonEnter);
+        nextButton.removeEventListener("mouseleave", handleButtonLeave);
+      }
+      if (prevButton) {
+        prevButton.removeEventListener("mouseenter", handleButtonEnter);
+        prevButton.removeEventListener("mouseleave", handleButtonLeave);
+      }
+
+      slideButtons.forEach((button) => {
+        button.removeEventListener("mouseenter", handleButtonEnter);
+        button.removeEventListener("mouseleave", handleButtonLeave);
+      });
     };
-  }, [placeDragBtn]);
+  }, [isInSection]);
+
+  // Keep drag button visibility in sync with slider bounds even without mouse movement
+  useEffect(() => {
+    const checkPointerInSection = () => {
+      const section = sliderSectionRef.current;
+      if (!section) return;
+
+      const rect = section.getBoundingClientRect();
+      const outOfView = rect.bottom <= 0 || rect.top >= window.innerHeight;
+
+      if (outOfView) {
+        setIsInSection(false);
+        setShowDragBtn(false);
+        setIsDragging(false);
+        document.body.style.cursor = "default";
+        return;
+      }
+
+      const pointer = lastPointerRef.current;
+      const px = pointer?.x ?? window.innerWidth / 2;
+      const py = pointer?.y ?? window.innerHeight / 2;
+
+      const inside =
+        px >= rect.left &&
+        px <= rect.right &&
+        py >= rect.top &&
+        py <= rect.bottom;
+
+      if (inside && !isOverNavButton) {
+        setIsInSection(true);
+        setShowDragBtn(true);
+        document.body.style.cursor = "none";
+        updateDragButtonPosition(px, py);
+      } else if (!inside) {
+        setIsInSection(false);
+        setShowDragBtn(false);
+        setIsDragging(false);
+        document.body.style.cursor = "default";
+      }
+    };
+
+    window.addEventListener("scroll", checkPointerInSection, { passive: true });
+    window.addEventListener("resize", checkPointerInSection);
+    checkPointerInSection();
+
+    return () => {
+      window.removeEventListener("scroll", checkPointerInSection);
+      window.removeEventListener("resize", checkPointerInSection);
+    };
+  }, [isOverNavButton, updateDragButtonPosition]);
+
+  // Observer to hide drag button when slider leaves viewport without needing mouse movement
+  useEffect(() => {
+    const section = sliderSectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            setIsInSection(false);
+            setShowDragBtn(false);
+            setIsDragging(false);
+            document.body.style.cursor = "default";
+          }
+        });
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      document.body.style.cursor = "default";
+    };
+  }, []);
+
+  // Drag functionality
+  const handleDragStart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+
+    // Stop autoplay when dragging starts
+    if (swiperRef.current) {
+      swiperRef.current.autoplay.stop();
+    }
+  };
+
+  const handleDragMove = useCallback((e: MouseEvent) => {
+    if (!isDragging || !swiperRef.current) return;
+
+    const deltaX = e.movementX;
+    if (Math.abs(deltaX) > 2) {
+      if (deltaX > 0) {
+        swiperRef.current.slidePrev();
+      } else {
+        swiperRef.current.slideNext();
+      }
+    }
+
+    // Update position during drag
+    setDragPosition({ x: e.clientX, y: e.clientY });
+    updateDragButtonPosition(e.clientX, e.clientY);
+  }, [isDragging, updateDragButtonPosition]);
+
+  const handleDragEnd = useCallback(() => {
+    setIsDragging(false);
+
+    // Restart autoplay after a delay if not in section
+    setTimeout(() => {
+      if (swiperRef.current && !isInSection) {
+        swiperRef.current.autoplay.start();
+      }
+    }, 2000);
+  }, [isInSection]);
+
+  // Global mouse event listeners for drag
+  useEffect(() => {
+    if (isDragging) {
+      document.addEventListener("mousemove", handleDragMove);
+      document.addEventListener("mouseup", handleDragEnd);
+      document.body.style.userSelect = "none";
+    } else {
+      document.removeEventListener("mousemove", handleDragMove);
+      document.removeEventListener("mouseup", handleDragEnd);
+      document.body.style.userSelect = "";
+    }
+
+    return () => {
+      document.removeEventListener("mousemove", handleDragMove);
+      document.removeEventListener("mouseup", handleDragEnd);
+      document.body.style.userSelect = "";
+    };
+  }, [isDragging, handleDragMove, handleDragEnd]);
+
+  useEffect(() => {
+    const section = sliderSectionRef.current;
+    if (!section) return;
+
+    if (showDragBtn && isInSection && !isOverNavButton) {
+      section.classList.add("mss-hide-cursor");
+      document.body.style.cursor = "none";
+    } else {
+      section.classList.remove("mss-hide-cursor");
+      document.body.style.cursor = "default";
+    }
+
+    return () => {
+      section.classList.remove("mss-hide-cursor");
+      document.body.style.cursor = "default";
+    };
+  }, [showDragBtn, isInSection, isOverNavButton]);
 
   return (
-    <section ref={sectionRef} className="ed svs" aria-labelledby="svs-title">
-      <div className="ed-top">
-        <div className="ed-axis" aria-hidden="true" />
-
-        <div className="ed-head t-label">
-          <span>01 · Services</span>
-          <span>Five disciplines</span>
-        </div>
-
-        <div className="ed-intro">
-          <h2 id="svs-title" className="ed-title" data-rv="up">
-            Explore our
-            <br />
-            services.
-          </h2>
-          <div className="ed-aside">
-            <p className="ed-lede" data-rv="up" style={delay(0.12)}>
-              Tailored residential and development services, from feasibility
-              and planning to interiors and aftercare, delivered by
-              Shambala’s integrated team.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div
-        ref={stageRef}
-        className={`svs-stage${dragMode ? " is-dragmode" : ""}`}
-        data-rv="img"
-      >
+    <section className="mss-creative-fullpage--slider" ref={sliderSectionRef}>
+      <div className="mss-banner-horizental">
         <Swiper
           modules={[Autoplay, Parallax, Navigation, Pagination, Keyboard]}
-          speed={reduced ? 0 : 1400}
-          parallax={!reduced}
-          autoplay={reduced ? false : { delay: 8000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-          navigation={{ nextEl: ".svs-next", prevEl: ".svs-prev" }}
-          pagination={{ el: ".svs-progress", type: "progressbar" }}
-          keyboard={{ enabled: true, onlyInViewport: true }}
-          loop
-          className="svs-swiper"
+          speed={1600}
+          parallax={true}
+          autoplay={{
+            delay: 10000,
+            disableOnInteraction: false,
+          }}
+          navigation={{
+            nextEl: ".mss-swiper-button-next",
+            prevEl: ".mss-swiper-button-prev",
+          }}
+          pagination={{
+            el: ".mss-swiper-pagination",
+            type: "progressbar",
+          }}
+          keyboard={{
+            enabled: true,
+            onlyInViewport: true,
+          }}
+          loop={true}
+          className="mss-swiper-container-h"
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
+          onSlideChange={() => {
+            if (isInSection && !isOverNavButton) {
+              setShowDragBtn(true);
+            }
+          }}
         >
-          {services.map((service, i) => (
-            <SwiperSlide key={service.id} className="svs-slide">
-              <picture className="svs-picture" data-swiper-parallax="35%">
-                <source media="(max-width: 767px)" srcSet={image(service.id, "mobile")} />
-                <img
-                  src={image(service.id, "desktop")}
-                  alt={service.alt}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              </picture>
-              <div className="svs-shade" aria-hidden="true" />
-              <div className="svs-panel" data-swiper-parallax="-160" data-swiper-parallax-opacity="0">
-                <div className="t-label svs-tag">
-                  <span>{pad(i + 1)}</span>
-                  <span>{service.tag}</span>
+          {slidesData.map((slide) => (
+            <SwiperSlide key={slide.id} className="mss-swiper-slide">
+              <div className="mss-slider-inner" data-swiper-parallax="100">
+                <picture className="mss-slide-picture">
+                  <source
+                    media="(max-width: 767px)"
+                    srcSet={slide.mobileImage}
+                  />
+                  <img
+                    src={slide.desktopImage}
+                    alt={slide.imageAlt}
+                    width="1600"
+                    height="900"
+                    className="mss-slide-image"
+                    loading={slide.id === 1 ? "eager" : "lazy"}
+                    fetchPriority={slide.id === 1 ? "high" : "auto"}
+                    decoding="async"
+                  />
+                </picture>
+                <div
+                  className="mss-swiper-content"
+                  data-swiper-parallax="2000"
+                >
+                  <div
+                    className="mss-service-box"
+                    style={{ backgroundColor: slide.boxColor }}
+                  >
+                  <div className="mss-title-area">
+                    {slide.tag && <p className="mss-tag">{slide.tag}</p>}
+                    {slide.id === 1 ? (
+                      <TiltTextGsap
+                        tag="h3"
+                        startTrigger="top 80%"
+                        endTrigger="bottom -1000%"
+                        className="mss-title mss-title-tilt"
+                      >
+                        {slide.title}
+                      </TiltTextGsap>
+                    ) : (
+                      <a href="#" className="mss-title">
+                        {slide.title}
+                      </a>
+                    )}
+                  </div>
+                  <p className="mss-disc">{slide.description}</p>
+                  <div className="mss-cta-wrap">
+                    <AestheticButton href="/contact-us#contact-form" text={slide.buttonText} />
+                  </div>
+                  </div>
                 </div>
-                <h3 className="svs-name">{service.title}</h3>
-                <p className="svs-desc">{service.description}</p>
-                <Link to="/contact-us#contact-form" className="t-label ed-btn svs-cta">
-                  {service.cta}
-                  <span aria-hidden="true">→</span>
-                </Link>
               </div>
             </SwiperSlide>
           ))}
-        </Swiper>
 
-        {dragMode && <DragBtn ref={dragRef} dragging={dragging} onMouseDown={() => {}} />}
-      </div>
+          <div className="mss-swiper-button-wrapper mss-creative-button--wrapper">
+            <div
+              className="mss-swiper-button-next"
+              tabIndex={0}
+              role="button"
+              aria-label="Next slide"
+            ></div>
+            <div
+              className="mss-swiper-button-prev"
+              tabIndex={0}
+              role="button"
+              aria-label="Previous slide"
+            ></div>
+          </div>
 
-      <div className="svs-controls" data-rv="up">
-        <span className="t-label">{pad(1)}</span>
-        <div className="svs-progress" />
-        <span className="t-label">{pad(services.length)}</span>
-        <div className="svs-arrows">
-          <button type="button" className="svs-arrow svs-prev" aria-label="Previous service">
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M14 8H3M7 4L3 8l4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          <button type="button" className="svs-arrow svs-next" aria-label="Next service">
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
+            <div className="mss-slider-pagination-area">
+              <p className="mss-slide-range mss-one">01</p>
+              <div className="mss-swiper-pagination mss-swiper-pagination-progressbar mss-swiper-pagination-horizontal"></div>
+              <p className="mss-slide-range mss-three">05</p>
+            </div>
+          </Swiper>
         </div>
-      </div>
+
+      {/* Drag Button */}
+      {showDragBtn && (
+        <DragBtn
+          ref={dragBtnRef}
+          dragging={isDragging}
+          onMouseDown={handleDragStart}
+        />
+      )}
     </section>
   );
 };

@@ -1,0 +1,334 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 650px;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 1;
+}
+
+.about-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0);
+  z-index: 1;
+  display: block;
+}
+
+.about-hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(24, 35, 28, 0.4) 0%,
+    rgba(24, 35, 28, 0.32) 50%,
+    rgba(24, 35, 28, 0.28) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(100px, 15vh, 120px) var(--gutter) clamp(40px, 8vh, 60px);
+  pointer-events: auto;
+}
+
+.hero-text-wrapper {
+  max-width: 100%;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.hero-main-title {
+  font-size: var(--fs-display);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.55);
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  margin: 0 0 1rem;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+}
+
+.hero-title-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title-line {
+  display: block;
+}
+
+.hero-highlight {
+  background: linear-gradient(to bottom, #fff7d6 0%, #ffd45a 48%, #ffad33 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.24));
+  font-weight: 400;
+  display: inline-block;
+  text-transform: none;
+}
+
+.hero-description {
+  font-size: var(--page-hero-body-size);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  font-family: "nunito", sans-serif;
+  font-weight: 300;
+  margin: 0 auto 1.5rem;
+  max-width: 700px;
+}
+
+.hero-values {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero-value-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  text-align: left;
+  transition: transform 0.3s ease;
+  cursor: default;
+}
+
+.hero-value-item:hover {
+  transform: translateY(-5px);
+}
+
+.hero-value-item:nth-child(n + 4) {
+  display: none;
+}
+
+.hero-value-icon {
+  font-size: var(--fs-h4);
+  color: #d4af37;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  text-shadow: 0 2px 12px rgba(212, 175, 55, 0.6);
+}
+
+.hero-value-content {
+  flex: 1;
+}
+
+.hero-value-title {
+  font-size: var(--fs-h3);
+  font-weight: 400;
+  background: linear-gradient(to bottom, #fff7d6 0%, #ffd45a 48%, #ffad33 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.24));
+  margin-bottom: 0.3rem;
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+}
+
+.hero-value-description {
+  font-size: var(--fs-body-4);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.5;
+  font-family: "nunito", sans-serif;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.hero-scroll-down-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.hero-scroll-down-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  min-height: var(--tap-size);
+  transition: transform 0.3s ease;
+}
+
+.hero-scroll-down-btn:hover {
+  transform: translateY(5px);
+}
+
+.hero-scroll-circle {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-circle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-green), var(--color-gold));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero-scroll-down-btn:hover .hero-scroll-circle {
+  border-color: var(--color-gold);
+  background: rgba(230, 126, 34, 0.1);
+  box-shadow: 0 0 20px rgba(230, 126, 34, 0.3);
+}
+
+.hero-scroll-down-btn:hover .hero-scroll-circle::before {
+  opacity: 0.15;
+}
+
+.hero-scroll-arrow {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #ffffff;
+  animation: heroScrollBounce 2s ease-in-out infinite;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.hero-scroll-down-btn:hover .hero-scroll-arrow {
+  color: var(--color-gold);
+}
+
+.hero-scroll-text {
+  font-family: "Nunito", sans-serif;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  transition: color 0.3s ease;
+}
+
+.hero-scroll-down-btn:hover .hero-scroll-text {
+  color: var(--color-gold);
+}
+
+@keyframes heroScrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-section {
+    height: 100svh;
+    min-height: 0;
+  }
+
+  .hero-content {
+    padding-top: clamp(80px, 12vh, 120px);
+  }
+
+  .hero-text-wrapper {
+    max-width: 750px;
+  }
+
+  .hero-main-title {
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-description {
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-values {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem 2rem;
+    max-width: 900px;
+    margin-bottom: 5rem;
+    padding-bottom: 2rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-text-wrapper {
+    max-width: 900px;
+  }
+
+  .hero-main-title {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-description {
+    max-width: 700px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-values {
+    gap: 1.5rem 2rem;
+    max-width: 1000px;
+    margin-bottom: 2rem;
+    padding-bottom: 0;
+  }
+
+  .hero-scroll-down-wrapper {
+    margin-top: 6rem;
+  }
+
+  .hero-scroll-circle {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .hero-scroll-arrow {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}

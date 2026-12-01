@@ -1,87 +1,290 @@
-.phl-quote {
-  margin: 0;
-  padding: 2rem 0 2.5rem;
-  border-top: 1px solid var(--ed-line);
+.phl {
+  --phl-ink: #1f1b16;
+  --phl-muted: rgba(31, 27, 22, 0.62);
+  --phl-line: rgba(31, 27, 22, 0.14);
+  --phl-gold: #d4af37;
+  --phl-green: var(--color-green, #47614d);
+
+  padding: 4rem var(--gutter);
+  color: var(--phl-ink);
+  font-family: "Nunito", sans-serif;
 }
 
-.phl-quote blockquote {
-  margin: 0;
+.phl__shell {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 
-.phl-quote p {
-  max-width: 22em;
-  margin: 0 0 1.25rem;
+.phl__masthead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.phl__eyebrow,
+.phl__count {
+  font-size: var(--fs-label);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.phl__eyebrow {
+  color: var(--phl-green);
+}
+
+.phl__count {
+  display: none;
+  color: var(--phl-muted);
+  font-weight: 600;
+}
+
+.phl__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    var(--phl-line),
+    var(--phl-line) 70%,
+    rgba(212, 175, 55, 0.55)
+  );
+}
+
+.phl__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.phl__statement {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* TiltTextGsap centres its flex items by default. */
+.phl__title {
+  justify-content: flex-start !important;
+  text-align: left !important;
+  color: var(--phl-ink);
+}
+
+.phl__lead {
+  font-size: var(--fs-body-2);
+  line-height: 1.85;
+  color: var(--phl-muted);
+  margin: 0;
+  max-width: 46ch;
+}
+
+.phl__quote {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--phl-gold);
+}
+
+.phl__quote p {
+  margin: 0 0 0.9rem;
   font-family: var(--font-heading);
-  font-size: var(--fs-h2-sm);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--ed-fg);
+  font-synthesis: none;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--phl-ink);
 }
 
-.phl-list {
+.phl__quote cite {
+  font-style: normal;
+  font-size: var(--fs-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--phl-muted);
+}
+
+.phl__list {
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--ed-line);
+  border-top: 1px solid var(--phl-line);
 }
 
-.phl-item {
+.phl__item {
+  position: relative;
   display: grid;
-  gap: 0.6rem;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--ed-line);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.85rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--phl-line);
 }
 
-.phl-name {
-  margin: 0;
+.phl__item::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.75rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.1),
+    rgba(212, 175, 55, 0.03) 55%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.phl__item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--phl-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.phl__item:hover::before {
+  opacity: 1;
+}
+
+.phl__item:hover::after {
+  transform: scaleX(1);
+}
+
+/* Positioned so the ::before wash paints behind the text. */
+.phl__n,
+.phl__item-body {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.phl__item:hover .phl__n {
+  transform: translateX(0.2rem);
+}
+
+.phl__item:hover .phl__item-body {
+  transform: translateX(0.45rem);
+}
+
+.phl__n {
   font-family: var(--font-heading);
-  font-size: var(--fs-h3);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.015em;
+  font-synthesis: none;
+  font-size: var(--fs-body-1);
+  line-height: 1.4;
+  color: var(--phl-gold);
+  letter-spacing: 0.04em;
+  min-width: 2.25rem;
 }
 
-.phl-text {
-  max-width: 26rem;
+.phl__item-body {
+  min-width: 0;
+}
+
+.phl__item-title {
+  margin: 0 0 0.4rem;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--phl-ink);
+}
+
+.phl__item-copy {
   margin: 0;
-  font-family: var(--font-body);
   font-size: var(--fs-body-3);
-  line-height: var(--leading-body);
-  color: var(--ed-body);
+  line-height: 1.75;
+  color: var(--phl-muted);
+  max-width: 52ch;
+}
+
+@media (min-width: 576px) {
+  .phl__item {
+    gap: 1rem;
+  }
 }
 
 @media (min-width: 768px) {
-  .phl-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--gutter);
+  .phl {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .phl__masthead {
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .phl__grid {
+    gap: 3.5rem;
+  }
+
+  .phl__item {
+    padding: 1.6rem 0;
   }
 }
 
 @media (min-width: 992px) {
-  .phl-quote {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    padding: 4rem 0 5rem;
+  .phl {
+    padding: 8rem 4.5rem;
   }
 
-  .phl-quote blockquote {
-    grid-column: 1 / 10;
+  .phl__masthead {
+    margin-bottom: 4.5rem;
   }
 
-  .phl-quote figcaption {
-    grid-column: 1 / 10;
+  .phl__count {
+    display: block;
   }
 
-  .phl-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .phl__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 5.5rem;
   }
 
-  .phl-item {
-    align-content: start;
-    padding: 1.75rem 0 0;
-    border-bottom: 0;
+  .phl__statement {
+    gap: 2.25rem;
+  }
+
+  .phl__quote {
+    padding-left: 1.75rem;
+  }
+
+  .phl__item {
+    gap: 1.75rem;
+    padding: 1.85rem 0;
+  }
+
+  .phl__item::before {
+    inset: 0 -1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phl__item::before,
+  .phl__item::after,
+  .phl__n,
+  .phl__item-body {
+    transition: none;
+  }
+
+  .phl__item:hover .phl__n,
+  .phl__item:hover .phl__item-body {
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .phl__item::before,
+  .phl__item::after {
+    display: none;
   }
 }

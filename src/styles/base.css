@@ -1,25 +1,4 @@
-/* ===========================================================================
-   BASE RESET
-   ===========================================================================
-   This file replaces the reset the site used to get from the Tailwind CDN
-   (`cdn.tailwindcss.com` injected Preflight into every page). None of the
-   Tailwind *utilities* were ever used — a scan of src/ found zero utility
-   classes — but every component was authored against Preflight's base layer,
-   so removing the CDN silently removed:
-
-     - `a { color: inherit; text-decoration: none }`  → links went blue + underlined
-     - `line-height: 1.5` on the root               → text density changed everywhere
-     - zeroed h1–h6 / p / ul / ol margins           → UA margins reappeared
-     - `img { display: block; max-width: 100% }`    → inline-image baseline gaps
-     - form controls inheriting font + zero border  → UA fonts and inset borders
-
-   What follows is Preflight, vendored. It is deliberately a faithful copy so
-   that removing the CDN is a no-op visually. Keep selector specificity at 0,0,1
-   (bare elements only) — every component stylesheet outranks it.
-
-   Do NOT re-add the CDN script to index.html. It is a dev-only tool that ships
-   a full JIT compiler to the browser and warns in the console in production.
-   =========================================================================== */
+/* Preflight-style reset; keep specificity at bare elements so components outrank it. */
 
 *,
 ::before,

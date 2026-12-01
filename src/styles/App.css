@@ -1,26 +1,64 @@
 @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap");
 
+:root {
+  --accent: #5b7c4f;
+  --text: #2c2c2c;
+  --light-bg: #f5f3ee;
+  --cream: #faf8f3;
+}
+
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  caret-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
+  caret-color: transparent !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
 }
 
-/* clip, not hidden: overflow on html/body turns them into scrollers and breaks position: sticky. !important beats index.html's preloader styles. */
+h1::after,
+h1::before,
+h2::after,
+h2::before,
+h3::after,
+h3::before,
+h4::after,
+h4::before,
+h5::after,
+h5::before,
+h6::after,
+h6::before {
+  display: none !important;
+}
+
 body {
   margin: 0;
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  overflow-x: hidden !important;
-  overflow-x: clip !important;
-  overflow-y: visible !important;
+  color: var(--text);
+  font-family: "Nunito", sans-serif;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
-* {
-  box-sizing: border-box;
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-slide {
+  position: relative;
+  text-align: center;
+  font-size: var(--fs-body-2);
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
 }

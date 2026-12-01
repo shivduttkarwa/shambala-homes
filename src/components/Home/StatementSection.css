@@ -1,10 +1,14 @@
 .stm {
+  --stm-ink: #26231f;
+  --stm-muted: #8b857b;
+  --stm-line: rgba(38, 35, 31, 0.18);
+  --stm-light: #f3efe8;
+  --stm-pad: 1rem;
   position: relative;
   height: 320vh;
-  color: var(--color-ink);
+  color: var(--stm-ink);
 }
 
-/* Native sticky keeps the stage pinned without JS pin jitter. */
 .stm-stage {
   position: sticky;
   top: 0;
@@ -12,11 +16,20 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: var(--gutter);
+  padding: var(--stm-pad);
+}
+
+.stm-label {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: var(--fs-label);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .stm-muted {
-  color: var(--color-ink-muted);
+  color: var(--stm-muted);
 }
 
 .stm-head {
@@ -33,7 +46,7 @@
   bottom: 0;
   left: 50%;
   width: 1px;
-  background: var(--color-ink-line);
+  background: var(--stm-line);
   -webkit-mask-image: linear-gradient(
     #000 0,
     #000 var(--gap-top, 0px),
@@ -54,14 +67,14 @@
 .stm-display {
   position: relative;
   z-index: 1;
-  margin: 2.5rem 0 0;
+  margin: clamp(2.5rem, 9vh, 6.5rem) 0 0;
   font-family: var(--font-heading);
   font-synthesis: none;
   font-weight: 400;
   font-size: var(--fs-display);
   line-height: 1.02;
   letter-spacing: -0.025em;
-  color: var(--color-ink);
+  color: var(--stm-ink);
 }
 
 .stm-pill {
@@ -71,7 +84,7 @@
   border-radius: 999px;
   overflow: hidden;
   vertical-align: -0.06em;
-  background: var(--color-bronze);
+  background: #7a6c5d;
 }
 
 .stm-pill--l {
@@ -102,28 +115,31 @@
   grid-template-columns: 1fr;
   gap: 1rem;
   margin-top: auto;
-  margin-bottom: 1.5rem;
+  margin-bottom: clamp(1.5rem, 6vh, 4.5rem);
   padding-top: 1rem;
   padding-right: 3.5rem;
-  border-top: 1px solid var(--color-ink-line);
+  border-top: 1px solid var(--stm-line);
 }
 
 .stm-body {
   margin: 0;
   max-width: 34rem;
-  font-family: var(--font-body);
-  font-size: var(--fs-body-2);
-  line-height: var(--leading-body);
-  color: var(--color-ink);
+  font-family: "Nunito", sans-serif;
+  font-size: var(--fs-body-3);
+  line-height: 1.55;
+  color: var(--stm-ink);
 }
 
 .stm-meta-link {
-  color: var(--color-ink);
+  color: var(--stm-ink);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
-/* Expanding layer */
+.stm-meta-link:hover {
+  color: var(--color-green);
+}
+
 .stm-layer {
   position: absolute;
   inset: 0;
@@ -147,7 +163,7 @@
 .stm-shade {
   position: absolute;
   inset: 0;
-  background: var(--color-night);
+  background: #15120f;
   opacity: 0;
   pointer-events: none;
 }
@@ -158,8 +174,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: var(--gutter);
-  color: var(--color-paper);
+  padding: var(--stm-pad);
+  color: var(--stm-light);
 }
 
 .stm-split {
@@ -171,10 +187,9 @@
 
 .stm-display--over {
   margin: 0;
-  color: var(--color-paper);
+  color: var(--stm-light);
 }
 
-/* Phones: stack the bottom labels and keep them clear of the floating contact buttons. */
 .stm-over .stm-split:last-child {
   flex-direction: column;
   align-items: flex-start;
@@ -183,26 +198,24 @@
 }
 
 .stm-tone {
-  opacity: 0.6;
+  color: rgba(243, 239, 232, 0.6);
 }
 
 .stm-over-link {
-  color: var(--color-paper);
+  color: var(--stm-light);
   text-decoration: none;
   white-space: nowrap;
 }
 
-@media (hover: hover) {
-  .stm-meta-link:hover {
-    color: var(--color-green);
-  }
-
-  .stm-over-link:hover {
-    color: var(--color-white);
-  }
+.stm-over-link:hover {
+  color: #fff;
 }
 
 @media (min-width: 768px) {
+  .stm {
+    --stm-pad: 1.5rem;
+  }
+
   .stm-over .stm-split:last-child {
     flex-direction: row;
     align-items: flex-end;
@@ -211,7 +224,7 @@
 
   .stm-meta {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
+    column-gap: var(--stm-pad);
     padding-right: 0;
   }
 
@@ -231,12 +244,8 @@
   }
 }
 
-@media (min-width: 992px) {
-  .stm-display {
-    margin-top: 4.5rem;
-  }
-
-  .stm-meta {
-    margin-bottom: 3.5rem;
+@media (min-width: 1200px) {
+  .stm {
+    --stm-pad: 1.75rem;
   }
 }

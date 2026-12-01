@@ -1,94 +1,202 @@
-import React, { useRef, type CSSProperties } from "react";
-import { Link } from "react-router-dom";
-import { useReveal } from "../../lib/useReveal";
-import "./ServiceTestimonials.css";
+// ServiceTestimonials.tsx
+import React, { useEffect, useRef, type MouseEvent as ReactMouseEvent } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import "./ServicePage.css";
+import TiltTextGsap from "../UI/TiltTextGsap";
 
-const voices = [
-  {
-    headline: "Absolutely exceptional work",
-    quote:
-      "shambala completely transformed our home. Every detail was considered, from the natural light flow to the choice of materials. Our space now feels calm, functional, and truly reflects who we are as a family.",
-    name: "Sarah & Michael Chen",
-    place: "Modern Family Home, Melbourne",
-  },
-  {
-    headline: "Beyond our expectations",
-    quote:
-      "The team at shambala didn't just design our office space—they understood our brand and created an environment where creativity flows naturally. Our clients are always impressed.",
-    name: "James Rodriguez",
-    place: "Creative Studio, Sydney",
-  },
-  {
-    headline: "Visionary design meets reality",
-    quote:
-      "shambala took our vision and brought it to life in ways we never imagined. The attention to detail and innovative solutions made our dream home a reality. Every day feels like a luxury retreat.",
-    name: "Emma & David Thompson",
-    place: "Luxury Residence, Brisbane",
-  },
-  {
-    headline: "Sustainable elegance",
-    quote:
-      "We wanted an eco-friendly home without compromising on style. shambala delivered perfectly with sustainable materials and smart design that reduces our environmental footprint while looking absolutely stunning.",
-    name: "Lisa Park",
-    place: "Eco Home, Perth",
-  },
-];
-
-const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
+gsap.registerPlugin(ScrollTrigger);
 
 const ServiceTestimonials: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  useReveal(sectionRef);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
+    const ctx = gsap.context(() => {
+      // Scroll reveal only for elements in this section
+      gsap.utils.toArray<HTMLElement>(".ser-animate-in").forEach((elem) => {
+        gsap.fromTo(
+          elem,
+          { autoAlpha: 0, y: 60 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 1,
+            ease: "power4.out",
+            scrollTrigger: {
+              trigger: elem,
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      });
+    }, sectionEl);
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
+
+  const handleCardMouseMove = (e: ReactMouseEvent<HTMLDivElement>) => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) return;
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const { width, height } = rect;
+
+    const rotateX = gsap.utils.mapRange(0, height, -10, 10)(y);
+    const rotateY = gsap.utils.mapRange(0, width, 10, -10)(x);
+
+    gsap.to(card, {
+      duration: 0.7,
+      rotationX: rotateX,
+      rotationY: rotateY,
+      transformPerspective: 1000,
+      ease: "power2.out",
+    });
+  };
+
+  const handleCardMouseLeave = (e: ReactMouseEvent<HTMLDivElement>) => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) return;
+    const card = e.currentTarget;
+    gsap.to(card, {
+      duration: 1,
+      rotationX: 0,
+      rotationY: 0,
+      ease: "elastic.out(1, 0.5)",
+    });
+  };
 
   return (
-    <section ref={sectionRef} className="ed ed--stone vox" aria-labelledby="vox-title">
-      <div className="ed-top">
-        <div className="ed-axis" aria-hidden="true" />
-
-        <div className="ed-head t-label">
-          <span>03 · Voices</span>
-          <span>Client stories</span>
-        </div>
-
-        <div className="ed-intro">
-          <h2 id="vox-title" className="ed-title" data-rv="up">
-            What our clients
-            <br />
-            say.
-          </h2>
-          <div className="ed-aside">
-            <p className="ed-lede" data-rv="up" style={delay(0.12)}>
-              Real stories from real people who’ve transformed their spaces
-              with Shambala’s thoughtful design approach.
-            </p>
-          </div>
-        </div>
+    <section className="ser-testimonials-section" ref={sectionRef}>
+      <div className="ser-testimonials-header ser-animate-in">
+        <TiltTextGsap
+          tag="h2"
+          className="ser-serif ser-process-title"
+          startTrigger="top 90%"
+          endTrigger="top 70%"
+        >
+          What our clients say
+        </TiltTextGsap>
+        <p className="ser-animate-in">
+          Real stories from real people who&apos;ve transformed their spaces
+          with shambala&apos;s thoughtful design approach.
+        </p>
       </div>
 
-      <ul className="vox-list">
-        {voices.map((voice, i) => (
-          <li key={voice.name} className="vox-item" data-rv="up" style={delay(0.08 * (i % 2))}>
-            <figure className="vox-figure">
-              <span className="t-label ed-muted">{String(i + 1).padStart(2, "0")}</span>
-              <blockquote className="vox-quote">
-                <p className="vox-headline">“{voice.headline}”</p>
-                <p className="vox-text">{voice.quote}</p>
-              </blockquote>
-              <figcaption className="t-label vox-cite">
-                <span>{voice.name}</span>
-                <span className="ed-muted">{voice.place}</span>
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
+      <div className="ser-features-grid">
+        {/* Testimonial 1 */}
+        <div
+          className="ser-card ser-animate-in ser-interactive-card"
+          style={{ backgroundColor: "#ffe66d" }}
+          onMouseMove={handleCardMouseMove}
+          onMouseLeave={handleCardMouseLeave}
+        >
+          <p className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
+            "Absolutely{" "}
+            {/* Green, not gold: this card is #ffe66d, and --ser-color-gold
+                (#d9b57d) is lighter than it — 1.57:1, effectively invisible.
+                On a light card the accent has to go darker than the
+                background, the mirror of the white-on-dark cards below. */}
+            <span style={{ color: "var(--ser-color-green)" }}>exceptional</span>{" "}
+            work"
+          </p>
+          <p className="ser-mb-8" style={{ color: "#333" }}>
+            "shambala completely transformed our home. Every detail was considered,
+            from the natural light flow to the choice of materials. Our space
+            now feels calm, functional, and truly reflects who we are as a
+            family."
+          </p>
+          <div className="ser-testimonial-author">
+            <strong>Sarah &amp; Michael Chen</strong>
+            <br />
+            <small style={{ color: "var(--ser-color-tertiary-brown)" }}>
+              Modern Family Home, Melbourne
+            </small>
+          </div>
+        </div>
 
-      <div className="ed-foot vox-foot" data-rv="up">
-        <span className="t-label ed-muted">Your home could be next</span>
-        <Link to="/contact-us#contact-form" className="t-label ed-btn">
-          Start a project
-          <span aria-hidden="true">→</span>
-        </Link>
+        {/* Testimonial 2 */}
+        <div
+          className="ser-card ser-animate-in ser-interactive-card"
+          style={{ backgroundColor: "#a8e6cf" }}
+          onMouseMove={handleCardMouseMove}
+          onMouseLeave={handleCardMouseLeave}
+        >
+          <p className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
+            Beyond our
+            <br />
+            expectations
+          </p>
+          <p className="ser-mb-8" style={{ color: "#333" }}>
+            "The team at shambala didn&apos;t just design our office space—they
+            understood our brand and created an environment where creativity
+            flows naturally. Our clients are always impressed."
+          </p>
+          <div className="ser-testimonial-author">
+            <strong>James Rodriguez</strong>
+            <br />
+            <small style={{ color: "var(--ser-color-tertiary-brown)" }}>
+              Creative Studio, Sydney
+            </small>
+          </div>
+        </div>
+
+        {/* Testimonial 3 */}
+        <div
+          className="ser-card ser-animate-in ser-interactive-card"
+          style={{ backgroundColor: "#ff6b6b" }}
+          onMouseMove={handleCardMouseMove}
+          onMouseLeave={handleCardMouseLeave}
+        >
+          <p className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
+            "Visionary{" "}
+            <span style={{ color: "#fff" }}>design</span>{" "}
+            meets reality"
+          </p>
+          <p className="ser-mb-8" style={{ color: "#fff" }}>
+            "shambala took our vision and brought it to life in ways we never
+            imagined. The attention to detail and innovative solutions made our
+            dream home a reality. Every day feels like a luxury retreat."
+          </p>
+          <div className="ser-testimonial-author">
+            <strong>Emma &amp; David Thompson</strong>
+            <br />
+            <small style={{ color: "rgba(255, 255, 255, 0.8)" }}>
+              Luxury Residence, Brisbane
+            </small>
+          </div>
+        </div>
+
+        {/* Testimonial 4 */}
+        <div
+          className="ser-card ser-animate-in ser-interactive-card"
+          style={{ backgroundColor: "#4ecdc4" }}
+          onMouseMove={handleCardMouseMove}
+          onMouseLeave={handleCardMouseLeave}
+        >
+          <p className="ser-text-4xl" style={{ fontFamily: "'Nunito', sans-serif" }}>
+            "Sustainable{" "}
+            <span style={{ color: "#fff" }}>elegance</span>
+          </p>
+          <p className="ser-mb-8" style={{ color: "#fff" }}>
+            "We wanted an eco-friendly home without compromising on style.
+            shambala delivered perfectly with sustainable materials and smart
+            design that reduces our environmental footprint while looking
+            absolutely stunning."
+          </p>
+          <div className="ser-testimonial-author">
+            <strong>Lisa Park</strong>
+            <br />
+            <small style={{ color: "rgba(255, 255, 255, 0.8)" }}>
+              Eco Home, Perth
+            </small>
+          </div>
+        </div>
       </div>
     </section>
   );

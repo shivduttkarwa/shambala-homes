@@ -1,89 +1,111 @@
-import React, { useRef, type CSSProperties } from "react";
-import { useReveal } from "../../lib/useReveal";
+import React, { useEffect, useRef } from "react";
 import "./Philosophy.css";
+import TiltTextGsap from "../UI/TiltTextGsap";
+import { initGsapSwitchAnimations } from "../../lib/gsapSwitchAnimations";
 
 type Principle = {
+  n: string;
   title: string;
   body: string;
 };
 
 const PRINCIPLES: Principle[] = [
   {
+    n: "01",
     title: "Human-scaled planning",
-    body: "Rooms proportioned around how you actually move, gather and rest, not around a floor-plan template.",
+    body: "Rooms proportioned around how you actually move, gather and rest — not around a floor-plan template.",
   },
   {
+    n: "02",
     title: "Natural light first",
     body: "Orientation, openings and shade are resolved before anything else. Everything downstream is easier for it.",
   },
   {
+    n: "03",
     title: "Materials that age well",
     body: "Warm, durable surfaces chosen because they improve with time rather than merely survive it.",
   },
   {
+    n: "04",
     title: "Detailed early, built once",
     body: "Junctions and finishes resolved on paper, so the build protects the design intent instead of negotiating it.",
   },
 ];
 
-const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
-
 const Philosophy: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  useReveal(sectionRef);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => initGsapSwitchAnimations(sectionRef.current || undefined), []);
 
   return (
-    <section ref={sectionRef} className="ed phl" aria-labelledby="phl-title">
-      <div className="ed-top">
-        <div className="ed-axis" aria-hidden="true" />
-
-        <div className="ed-head t-label">
-          <span>01 · Philosophy</span>
-          <span>Four principles</span>
+    <section className="phl" ref={sectionRef}>
+      <div className="phl__shell">
+        {/* Masthead rule — eyebrow on the left, hairline running to the edge */}
+        <div className="phl__masthead">
+          <span data-gsap="fade-up" className="phl__eyebrow">
+            Company Philosophy
+          </span>
+          <span className="phl__rule" aria-hidden="true" />
+          <span data-gsap="fade-up" data-gsap-delay="0.1" className="phl__count">
+            {PRINCIPLES.length} principles
+          </span>
         </div>
 
-        <div className="ed-intro">
-          <h2 id="phl-title" className="ed-title" data-rv="up">
-            Quietly bold,
-            <br />
-            built for life.
-          </h2>
-          <div className="ed-aside">
-            <p className="ed-lede" data-rv="up" style={delay(0.12)}>
-              We believe architecture should feel effortless: calm light,
-              intuitive flow and materials that age beautifully. Every decision
-              is guided by real life, how you move, gather and rest.
+        <div className="phl__grid">
+          {/* ---------- Statement ---------- */}
+          <div className="phl__statement">
+            <TiltTextGsap
+              tag="h2"
+              className="phl__title"
+              startTrigger="top 85%"
+            >
+              Quietly bold, built for life
+            </TiltTextGsap>
+
+            <p
+              data-gsap="fade-up"
+              data-gsap-delay="0.1"
+              className="phl__lead"
+            >
+              We believe architecture should feel effortless — calm light,
+              intuitive flow, and materials that age beautifully. Every decision
+              is guided by real life: how you move, gather, and rest.
             </p>
+
+            <blockquote
+              data-gsap="fade-up"
+              data-gsap-delay="0.2"
+              className="phl__quote"
+            >
+              <p>
+                Design is the quiet craft of making daily life feel clear,
+                generous, and grounded.
+              </p>
+              <cite>Shambala Homes — Architecture &amp; Build</cite>
+            </blockquote>
           </div>
+
+          {/* ---------- Principles ledger ---------- */}
+          <ol className="phl__list">
+            {PRINCIPLES.map((p, i) => (
+              <li
+                key={p.n}
+                className="phl__item"
+                data-gsap="fade-up"
+                data-gsap-delay={`${0.1 + i * 0.08}`}
+              >
+                <span className="phl__n" aria-hidden="true">
+                  {p.n}
+                </span>
+                <div className="phl__item-body">
+                  <h3 className="phl__item-title">{p.title}</h3>
+                  <p className="phl__item-copy">{p.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-
-      <figure className="phl-quote" data-rv="up">
-        <blockquote>
-          <p>
-            “Design is the quiet craft of making daily life feel clear,
-            generous and grounded.”
-          </p>
-        </blockquote>
-        <figcaption className="t-label ed-muted">
-          Shambala Homes — Architecture &amp; Build
-        </figcaption>
-      </figure>
-
-      <ol className="phl-list">
-        {PRINCIPLES.map((principle, i) => (
-          <li
-            key={principle.title}
-            className="phl-item"
-            data-rv="up"
-            style={delay(0.08 * i)}
-          >
-            <span className="t-label ed-muted">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="phl-name">{principle.title}</h3>
-            <p className="phl-text">{principle.body}</p>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 };

@@ -1,0 +1,38 @@
+.tilt-text-heading {
+  font-family: var(--font-heading) !important;
+  font-synthesis: none;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.04 !important;
+  white-space: normal !important;
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  color: var(--text);
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22em;
+  position: relative;
+  visibility: hidden;
+  justify-content: center;
+  width: 100%;
+}
+
+.tilt-text-word {
+  display: inline-block;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.tilt-text-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-text-char {
+    will-change: auto;
+  }
+}

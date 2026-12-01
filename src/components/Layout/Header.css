@@ -4,23 +4,23 @@ header {
 
 .header-inner {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   height: 5.65rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem;
 }
 
 .header-logo-container {
   display: flex;
   align-items: center;
-  margin-top: -0.525rem;
   margin-left: -1.95rem;
+  margin-top: -0.525rem;
   cursor: pointer;
 }
 
 .header-logo {
-  width: auto;
   height: 9.088rem;
+  width: auto;
   transform: translateY(0.8rem) translateX(-0.5rem);
   transform-origin: left center;
 }
@@ -31,7 +31,13 @@ header {
   transform: translateY(0.28rem) translateX(-0.5rem);
 }
 
-@media (min-width: 768px) and (min-height: 640px) {
+@media (min-width: 576px) {
+  .header-inner {
+    padding: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) {
   header,
   .header-inner {
     height: 7.25rem;
@@ -39,23 +45,6 @@ header {
 
   .header-logo {
     height: 10rem;
-  }
-}
-
-@media (min-width: 992px) {
-  header,
-  .header-inner {
-    height: 5.25rem;
-  }
-
-  .header-logo {
-    height: 9rem;
-    transform: translateY(0.6875rem);
-  }
-
-  #toggle-btn.olm-btn {
-    scale: 0.8;
-    transform: translateY(-1rem) translateX(-0.2375rem);
   }
 }
 
@@ -73,5 +62,22 @@ header {
   #toggle-btn.olm-btn {
     scale: 0.9;
     transform: translateY(-0.5rem) translateX(-0.2375rem);
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  header,
+  .header-inner {
+    height: 5.94rem;
+  }
+
+  .header-logo {
+    height: 9.375rem;
+    transform: translateY(0.5rem);
+  }
+
+  #toggle-btn.olm-btn {
+    scale: 1;
+    transform: translateY(-0.38rem) translateX(-0.5rem);
   }
 }

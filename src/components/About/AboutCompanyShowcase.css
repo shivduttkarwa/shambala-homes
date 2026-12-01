@@ -1,160 +1,394 @@
-.abt-list {
+.company-showcase * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  list-style: none;
 }
 
-.abt-ch {
-  padding: 1.25rem 0 3rem;
-  border-top: 1px solid var(--ed-line);
+body.about-showcase-active {
+  overflow-x: hidden !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
 }
 
-.abt-ch-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+.company-showcase,
+.company-showcase * {
+  contain: none !important;
+  isolation: auto !important;
 }
 
-.abt-ch-grid {
-  display: grid;
-  gap: 1.75rem;
-}
-
-.abt-media {
+.company-showcase {
   position: relative;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--color-paper);
+  z-index: 0;
+  /* No bottom padding: the last panel is full-bleed and must meet the footer. */
+  padding: 3rem 0 0;
+  font-family: "Nunito", sans-serif;
 }
 
-.abt-media picture,
-.abt-media img {
+.company-showcase-heading {
+  width: calc(100% - 2 * var(--gutter));
+  text-align: center;
+  margin: 0 auto 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.company-showcase-heading h2 {
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  font-weight: 400;
+  font-size: var(--fs-h2);
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: #1f1b16;
+}
+
+.company-showcase-subtitle {
+  max-width: 620px;
+  margin: 0.75rem auto 0;
+  font-size: var(--fs-body-3);
+  line-height: 1.7;
+  color: rgba(31, 27, 22, 0.7);
+}
+
+.company-panels .company-panel {
   display: block;
+  position: relative;
+  min-height: 100vh;
+  overflow: clip;
+}
+
+.company-panel > figure {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.company-panel > figure,
+.company-panel > figure > .company-panel-picture,
+.company-panel > figure > .company-panel-picture > img {
   width: 100%;
   height: 100%;
+}
+
+.company-panel-picture {
+  display: block;
+}
+
+.company-panel > figure > .company-panel-picture > img {
+  display: block;
   object-fit: cover;
+  object-position: center;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1.05);
 }
 
-.abt-media img {
-  transform: scale(1.1);
+.company-panel-content {
+  position: relative;
+  z-index: 2;
 }
 
-@supports (animation-timeline: view()) {
-  .abt-media img {
-    animation: abt-drift linear both;
-    animation-timeline: view();
-    animation-range: cover;
-  }
-}
-
-@keyframes abt-drift {
-  from {
-    transform: scale(1.1) translateY(-4%);
-  }
-
-  to {
-    transform: scale(1.1) translateY(4%);
-  }
-}
-
-.abt-name {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: var(--fs-h2-sm);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.abt-desc {
-  max-width: 30rem;
-  margin: 1rem 0 0;
-  font-family: var(--font-body);
-  font-size: var(--fs-body-2);
-  line-height: var(--leading-body);
-  color: var(--ed-body);
-}
-
-.abt-note {
-  max-width: 30rem;
-  margin: 0.75rem 0 0;
-  font-family: var(--font-body);
-  font-size: var(--fs-body-3);
-  line-height: var(--leading-body);
-  color: var(--ed-muted);
-}
-
-.abt-points {
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--ed-line);
-}
-
-.abt-points li {
+.company-panel-sticky {
   display: flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--ed-line);
-  font-family: var(--font-body);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 5rem var(--gutter) 4rem;
+}
+
+.company-panel-cards {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.company-card {
+  border-radius: 1.2rem;
+  padding: 1.25rem;
+  color: #1a1a1a;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+
+.company-card-left {
+  align-self: flex-start;
+}
+
+.company-card h3 {
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  font-size: var(--fs-h3);
+  text-transform: none;
+  margin-bottom: 0.6rem;
+}
+
+.company-card p {
+  font-size: var(--fs-body-4);
+  line-height: 1.6;
+}
+
+.company-panel-side {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  color: #fff;
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  background: rgba(12, 12, 24, 0.68);
+  backdrop-filter: blur(26px) saturate(1.3);
+  -webkit-backdrop-filter: blur(26px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.company-panel-side::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.7),
+    transparent
+  );
+}
+
+.company-panel-side h3 {
+  font-family: var(--font-heading);
+  font-synthesis: none;
+  font-size: var(--fs-h2-sm);
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.company-panel-side p {
   font-size: var(--fs-body-3);
-  line-height: var(--leading-body);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.abt-cta {
-  margin-top: 1rem;
+.company-panel-kicker {
+  font-size: var(--fs-label);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #d4af37;
 }
 
-.abt .abt-foot {
-  margin-top: 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--ed-line);
+.company-panel-side ul {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.company-panel-side li {
+  font-size: var(--fs-body-4);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0.6rem 0.9rem 0.6rem 1.2rem;
+  position: relative;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  cursor: default;
+}
+
+.company-panel-side li:hover {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.3);
+  transform: translateX(6px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 14px rgba(212, 175, 55, 0.18);
+}
+
+.company-panel-side li::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #d4af37;
+  transition: box-shadow 0.35s ease;
+}
+
+.company-panel-side li:hover::before {
+  box-shadow: 0 0 7px 1px rgba(212, 175, 55, 0.55);
+}
+
+.company-panel-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.8rem;
+}
+
+/* Double class outranks .read-more-button's own media queries. */
+.company-panel-ctas .company-panel-cta {
+  min-height: var(--tap-size);
+  padding: 1rem 2rem;
+  font-size: var(--fs-body-4);
+  letter-spacing: 0.1em;
+  background: #d4af37;
+  color: #14140f;
+  text-decoration: none;
+  box-shadow:
+    0 0.25rem 1rem rgba(212, 175, 55, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.company-panel-ctas .company-panel-cta:hover {
+  background: #e3c359;
+  color: #14140f;
+  box-shadow:
+    0 0.5rem 1.5rem rgba(212, 175, 55, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+@media (min-width: 576px) {
+  .company-card,
+  .company-panel-side {
+    padding: 1.4rem;
+  }
 }
 
 @media (min-width: 768px) {
-  .abt-media {
-    aspect-ratio: 16 / 10;
+  .company-showcase-heading {
+    width: 60%;
+  }
+
+  .company-panel-sticky {
+    align-items: center;
+    gap: 2.5rem;
+    padding-top: 6.5rem;
+    padding-bottom: 5rem;
+    text-align: center;
+  }
+
+  .company-panel-cards {
+    max-width: 550px;
+  }
+
+  .company-card,
+  .company-panel-side {
+    padding: 1.6rem;
+  }
+
+  .company-panel-side {
+    max-width: 580px;
+    align-items: center;
+  }
+
+  .company-panel-side ul {
+    text-align: left;
   }
 }
 
 @media (min-width: 992px) {
-  .abt-ch {
-    padding: 1.5rem 0 5rem;
+  .company-showcase {
+    padding-top: 5.5rem;
   }
 
-  .abt-ch-head {
-    margin-bottom: 2.5rem;
-  }
-
-  .abt-ch-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    align-items: start;
-  }
-
-  .abt-media {
-    grid-column: 1 / 8;
-    grid-row: 1;
-  }
-
-  .abt-text {
-    grid-column: 9 / 13;
-    grid-row: 1;
-  }
-
-  .abt-ch:nth-child(even) .abt-media {
-    grid-column: 6 / 13;
-  }
-
-  .abt-ch:nth-child(even) .abt-text {
-    grid-column: 1 / 5;
+  .company-showcase-heading {
+    margin-bottom: 3.5rem;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .abt-media img {
-    animation: none;
+@media (min-width: 1200px) {
+  .company-panels .company-panel {
+    height: 100vh;
+    min-height: 0;
+  }
+
+  .company-panel > figure {
+    position: relative;
+    inset: auto;
+    height: 100vh;
+  }
+
+  .company-panel > figure > .company-panel-picture,
+  .company-panel > figure > .company-panel-picture > img {
+    height: 100vh;
+  }
+
+  .company-panel-content {
+    position: absolute;
+    top: -100vh;
+    left: 0;
+    right: 0;
+    height: 300vh;
+  }
+
+  .company-panels .company-panel:first-child .company-panel-content {
+    top: 0;
+  }
+
+  .company-panels .company-panel:first-child .company-panel-content,
+  .company-panels .company-panel:last-child .company-panel-content {
+    height: 200vh;
+  }
+
+  .company-panel-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 3rem;
+    text-align: left;
+  }
+
+  .company-panel-cards {
+    width: 400px;
+    max-width: none;
+  }
+
+  .company-card,
+  .company-panel-side {
+    padding: 1.5rem;
+  }
+
+  .company-panel-side {
+    width: 37vw;
+    max-width: none;
+    align-items: stretch;
+  }
+}
+
+@media (min-width: 1400px) {
+  .company-panel-sticky {
+    padding: 4rem;
+    gap: 4rem;
+  }
+
+  .company-panel-cards {
+    width: 420px;
+  }
+
+  .company-card,
+  .company-panel-side {
+    padding: 1.6rem;
   }
 }
