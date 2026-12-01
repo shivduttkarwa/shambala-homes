@@ -176,7 +176,7 @@ const StatementSection: React.FC = () => {
       <div ref={stageRef} className="stm-stage">
         <div ref={axisRef} className="stm-axis" aria-hidden="true" />
 
-        <div className="stm-head stm-label">
+        <div className="stm-head t-label">
           <span>01 · Our Essence</span>
           <span>Shambala Homes</span>
         </div>
@@ -218,7 +218,7 @@ const StatementSection: React.FC = () => {
         </h2>
 
         <div ref={metaRef} className="stm-meta">
-          <span className="stm-label stm-meta-label">
+          <span className="t-label stm-meta-label">
             Climate-responsive design
             <br />
             <span className="stm-muted">Built for Queensland living</span>
@@ -229,7 +229,7 @@ const StatementSection: React.FC = () => {
             light moves through a room to the textures you brush past each
             morning.
           </p>
-          <Link to="/about" className="stm-label stm-meta-link">
+          <Link to="/about" className="t-label stm-meta-link">
             Get to know us →
           </Link>
         </div>
@@ -248,7 +248,7 @@ const StatementSection: React.FC = () => {
           </video>
           <div ref={shadeRef} className="stm-shade" />
           <div ref={overRef} className="stm-over">
-            <div className="stm-label stm-split">
+            <div className="t-label stm-split">
               <span>Shambala Homes · Queensland</span>
               <span>Precision · Artistry</span>
             </div>
@@ -257,7 +257,7 @@ const StatementSection: React.FC = () => {
               <br />
               <span className="stm-tone">It is a feeling.</span>
             </p>
-            <div className="stm-label stm-split">
+            <div className="t-label stm-split">
               <span>Light · Texture · Proportion · How a room makes you feel</span>
               <Link to="/services" className="stm-over-link">
                 Explore our services →

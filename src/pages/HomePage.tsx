@@ -4,11 +4,10 @@ import { QualityHomes } from "../components/Home";
 import StatementSection from "../components/Home/StatementSection";
 
 import CTASection from "../components/Home/CTASection";
-import ServicesSection from "../components/Home/ServicesSection";
+import FoundationSection from "../components/Home/FoundationSection";
 
 import ProjectModernSlider from "../components/Projects/ProjectModernSlider";
-import ShambalaServices from
-  "../components/Home/ShambalaServices";
+import HowWeBuild from "../components/Home/HowWeBuild";
 import IWantToSection from "@/components/Home/IWantToSection";
 import AncientHero from "@/components/Home/AncientHero";
 
@@ -24,28 +23,25 @@ const HomePage: React.FC = () => {
         <StatementSection />
       </section>
 
-      <section className="home-section home-section--iwant">
+      <div className="home-section">
         <IWantToSection />
-      </section>
-      <section className="home-section home-section--shambala-services">
-        <ShambalaServices />
-      </section>
-      <div id="services" className="home-section home-section--services">
-        <ServicesSection />
       </div>
-      
-      
-      
+      <div className="home-section">
+        <HowWeBuild />
+      </div>
+      <div id="services" className="home-section">
+        <FoundationSection />
+      </div>
+
       <section className="home-section home-section--projects">
         <ProjectModernSlider />
       </section>
-      
 
-      <section>
+      <div className="home-section">
         <QualityHomes />
-      </section>
+      </div>
 
-      <div id="contact" className="home-section home-section--contact">
+      <div id="contact" className="home-section">
         <CTASection />
       </div>
     </>

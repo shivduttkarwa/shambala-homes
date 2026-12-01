@@ -1,12 +1,7 @@
 .stm {
-  --stm-ink: #26231f;
-  --stm-muted: #8b857b;
-  --stm-line: rgba(38, 35, 31, 0.18);
-  --stm-light: #f3efe8;
-  --stm-pad: clamp(1rem, calc(1.6 * var(--vw)), 1.75rem);
   position: relative;
   height: 320vh;
-  color: var(--stm-ink);
+  color: var(--color-ink);
 }
 
 /* Native sticky keeps the stage pinned without JS pin jitter. */
@@ -17,20 +12,11 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: var(--stm-pad);
-}
-
-.stm-label {
-  font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.6875rem;
-  font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: var(--gutter);
 }
 
 .stm-muted {
-  color: var(--stm-muted);
+  color: var(--color-ink-muted);
 }
 
 .stm-head {
@@ -47,7 +33,7 @@
   bottom: 0;
   left: 50%;
   width: 1px;
-  background: var(--stm-line);
+  background: var(--color-ink-line);
   -webkit-mask-image: linear-gradient(
     #000 0,
     #000 var(--gap-top, 0px),
@@ -68,14 +54,14 @@
 .stm-display {
   position: relative;
   z-index: 1;
-  margin: clamp(2.5rem, 9vh, 6.5rem) 0 0;
+  margin: 2.5rem 0 0;
   font-family: var(--font-heading);
   font-synthesis: none;
   font-weight: 400;
   font-size: var(--fs-display);
   line-height: 1.02;
   letter-spacing: -0.025em;
-  color: var(--stm-ink);
+  color: var(--color-ink);
 }
 
 .stm-pill {
@@ -85,7 +71,7 @@
   border-radius: 999px;
   overflow: hidden;
   vertical-align: -0.06em;
-  background: #7a6c5d;
+  background: var(--color-bronze);
 }
 
 .stm-pill--l {
@@ -116,29 +102,25 @@
   grid-template-columns: 1fr;
   gap: 1rem;
   margin-top: auto;
-  margin-bottom: clamp(1.5rem, 6vh, 4.5rem);
+  margin-bottom: 1.5rem;
   padding-top: 1rem;
   padding-right: 3.5rem;
-  border-top: 1px solid var(--stm-line);
+  border-top: 1px solid var(--color-ink-line);
 }
 
 .stm-body {
   margin: 0;
   max-width: 34rem;
-  font-family: "Nunito", sans-serif;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--stm-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-2);
+  line-height: var(--leading-body);
+  color: var(--color-ink);
 }
 
 .stm-meta-link {
-  color: var(--stm-ink);
+  color: var(--color-ink);
   text-decoration: none;
   transition: color 0.3s ease;
-}
-
-.stm-meta-link:hover {
-  color: var(--color-green);
 }
 
 /* Expanding layer */
@@ -165,7 +147,7 @@
 .stm-shade {
   position: absolute;
   inset: 0;
-  background: #15120f;
+  background: var(--color-night);
   opacity: 0;
   pointer-events: none;
 }
@@ -176,8 +158,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: var(--stm-pad);
-  color: var(--stm-light);
+  padding: var(--gutter);
+  color: var(--color-paper);
 }
 
 .stm-split {
@@ -189,8 +171,7 @@
 
 .stm-display--over {
   margin: 0;
-  color: var(--stm-light);
-  font-size: var(--fs-display);
+  color: var(--color-paper);
 }
 
 /* Phones: stack the bottom labels and keep them clear of the floating contact buttons. */
@@ -202,28 +183,26 @@
 }
 
 .stm-tone {
-  color: rgba(243, 239, 232, 0.6);
+  opacity: 0.6;
 }
 
 .stm-over-link {
-  color: var(--stm-light);
+  color: var(--color-paper);
   text-decoration: none;
   white-space: nowrap;
 }
 
-.stm-over-link:hover {
-  color: #fff;
+@media (hover: hover) {
+  .stm-meta-link:hover {
+    color: var(--color-green);
+  }
+
+  .stm-over-link:hover {
+    color: var(--color-white);
+  }
 }
 
 @media (min-width: 768px) {
-  .stm-label {
-    font-size: 0.75rem;
-  }
-
-  .stm-display {
-    font-size: var(--fs-display);
-  }
-
   .stm-over .stm-split:last-child {
     flex-direction: row;
     align-items: flex-end;
@@ -232,7 +211,7 @@
 
   .stm-meta {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--stm-pad);
+    column-gap: var(--gutter);
     padding-right: 0;
   }
 
@@ -242,7 +221,6 @@
 
   .stm-body {
     grid-column: 7 / 11;
-    font-size: 1.05rem;
   }
 
   .stm-meta-link {
@@ -251,14 +229,14 @@
     margin-right: 4.5rem;
     white-space: nowrap;
   }
-
-  .stm-display--over {
-    font-size: var(--fs-display);
-  }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 992px) {
   .stm-display {
-    font-size: var(--fs-display);
+    margin-top: 4.5rem;
+  }
+
+  .stm-meta {
+    margin-bottom: 3.5rem;
   }
 }
